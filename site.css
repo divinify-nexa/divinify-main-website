@@ -1,24 +1,25 @@
 /* Divinify 2027: shared base, type, buttons, header, mobile menu and footer.
    Used by index.html and contact.html. */
+:root{--accent:#F5C842;--accent-2:#E8960A;--accent-grad:linear-gradient(135deg,#F5C842 0%,#E8960A 100%)}/* same accent as work.css */
 html{scroll-behavior:smooth}
 body{margin:0;background:#000}
 [data-sec],section[id]{scroll-margin-top:76px}
-a{color:#EDE7DA;text-decoration:none}a:hover{color:#F2B33D}
-a:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
-button:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
+a{color:#EDE7DA;text-decoration:none}a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .f0{--dsp:'Archivo',system-ui,sans-serif;--body:'Archivo',system-ui,sans-serif;--dw:800;--dls:-.02em;--dst:125%}
 .page{background:#000;color:#EDE7DA;font-family:var(--body,'Archivo',system-ui,sans-serif);overflow-x:clip}
 .dsp{margin:0;font-family:var(--dsp,'Archivo',system-ui,sans-serif);font-stretch:var(--dst,125%);font-weight:var(--dw,800);letter-spacing:var(--dls,-.02em);text-wrap:balance}
-.pill{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#F2B33D;color:#000;font-size:16px;font-weight:600;letter-spacing:-.005em;transition:background .2s ease}
-.pill:hover{background:#FFD98A;color:#000}
+.pill{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--accent-grad);color:#000;font-size:16px;font-weight:600;letter-spacing:-.005em;transition:opacity .2s ease,transform .2s ease}
+.pill:hover{color:#000;opacity:.88;transform:translateY(-1px)}
 .ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid #3A362E;font-size:16px;font-weight:500;transition:border-color .2s ease}
-.ghost:hover{border-color:#F2B33D;color:#EDE7DA}
+.ghost:hover{border-color:var(--accent);color:#EDE7DA}
 .nl{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;color:#BDB6A8}
 .ic20{width:20px;height:20px}
 .sec{position:relative;border-top:1px solid #16140F;padding:120px clamp(24px,5.5vw,80px)}
 .h2{font-size:clamp(34px,4.1vw,58px);line-height:1.02}
 .lede{margin:20px 0 0;max-width:520px;font-size:19px;line-height:1.5;color:#D8D2C5}
-.eyebrow{margin:0 0 18px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#F2B33D}
+.eyebrow{margin:0 0 18px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 
 /* Header */
 .hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;margin-bottom:-76px;padding:0 40px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05);box-sizing:border-box}
@@ -26,18 +27,18 @@ button:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
 .logo img{display:block;height:20px;width:auto}
 .nav{display:flex;gap:34px}
 .hdr-r{display:flex;align-items:center;gap:10px}
-.hdr-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(242,179,61,.7);font-size:15px;font-weight:500}
+.hdr-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(245,200,66,.7);font-size:15px;font-weight:500}
 
 /* Mobile menu (below 820px) */
 .menu-btn{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #3A362E;background:none;cursor:pointer;transition:border-color .2s ease}
-.menu-btn:hover{border-color:#F2B33D}
+.menu-btn:hover{border-color:var(--accent)}
 .menu-btn svg{display:block}
 .menu-btn .mi-close,.menu-btn[aria-expanded="true"] .mi-open{display:none}
 .menu-btn[aria-expanded="true"] .mi-close{display:inline}
 .mnav{display:none}
 .mnav a{display:flex;align-items:center;min-height:52px;font-size:19px;font-weight:500;color:#EDE7DA;border-top:1px solid #26221A}
 .mnav a:first-child{border-top:0}
-.mnav a:hover{color:#F2B33D}
+.mnav a:hover{color:var(--accent)}
 
 /* Footer */
 .site-ftr{border-top:1px solid #16140F;padding:40px clamp(24px,5.5vw,80px) 32px}

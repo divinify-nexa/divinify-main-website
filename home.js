@@ -3,8 +3,8 @@
   if (!root) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Floating glow: one slow light per engraved section. It writes --px/--py (the
-        mask that reveals the line art) and --hx/--hy (the lit gradient in the headline). */
+  /* 1. Floating glow: one slow light per engraved section. It writes --px/--py, the
+        mask that reveals the line art. */
   var lights = [
     { sec: 'hero',  cx: 0.55, ax: 0.14, cy: 0.46, ay: 0.20, x: 0.55, y: 0.44 },
     { sec: 'build', cx: 0.10, ax: 0.05, cy: 0.50, ay: 0.20, x: 0.10, y: 0.50 },
@@ -23,17 +23,17 @@
       var tx = L.cx + L.ax * Math.cos(t * 0.17), ty = L.cy + L.ay * Math.sin(t * 0.26);
       L.x += (tx - L.x) * 0.05;
       L.y += (ty - L.y) * 0.05;
-      var r = el.getBoundingClientRect();
       var X = L.x * el.offsetWidth, Y = L.y * el.offsetHeight;
       el.style.setProperty('--px', X.toFixed(1) + 'px');
       el.style.setProperty('--py', Y.toFixed(1) + 'px');
-      var h = el.querySelector('[data-lit="1"]');
-      if (h) {
-        var hr = h.getBoundingClientRect();
-        h.style.setProperty('--hx', (X - (hr.left - r.left)).toFixed(1) + 'px');
-        h.style.setProperty('--hy', (Y - (hr.top - r.top)).toFixed(1) + 'px');
-      }
     });
+
+    /* The hero headline has its own light, so it is always lit whatever the dial is doing. */
+    var lit = root.querySelector('[data-lit="1"]');
+    if (lit && !reduce) {
+      lit.style.setProperty('--hx', ((0.5 + 0.36 * Math.cos(t * 0.23)) * lit.offsetWidth).toFixed(1) + 'px');
+      lit.style.setProperty('--hy', ((0.5 + 0.28 * Math.sin(t * 0.31)) * lit.offsetHeight).toFixed(1) + 'px');
+    }
 
     var hero = root.querySelector('[data-sec="hero"]');
     if (hero) {
@@ -77,41 +77,4 @@
     el.addEventListener('mouseenter', nudge);
     el.addEventListener('focus', nudge);
   });
-
-  /* 4. Reviews: arrows, click-and-drag, and "Read more" only on reviews that overflow seven lines. */
-  var track = root.querySelector('[data-track]');
-  if (track) {
-    root.querySelectorAll('[data-rv]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        track.scrollBy({ left: b.getAttribute('data-rv') === 'prev' ? -460 : 460, behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-    var drag = null;
-    track.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button')) return;
-      drag = { x: e.pageX, left: track.scrollLeft };
-      track.classList.add('dragging');
-    });
-    window.addEventListener('mousemove', function (e) { if (drag) track.scrollLeft = drag.left - (e.pageX - drag.x); });
-    window.addEventListener('mouseup', function () { drag = null; track.classList.remove('dragging'); });
-
-    function fitReviews() {
-      track.querySelectorAll('.rv-card').forEach(function (card) {
-        var q = card.querySelector('.rv-text'), btn = card.querySelector('.rv-more');
-        if (!q || !btn || card.classList.contains('open')) return;
-        btn.hidden = !(q.scrollHeight > q.clientHeight + 2);
-      });
-    }
-    track.querySelectorAll('.rv-more').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var open = btn.closest('.rv-card').classList.toggle('open');
-        btn.textContent = open ? 'Show less' : 'Read more';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
-    fitReviews();
-    window.addEventListener('load', fitReviews);
-    window.addEventListener('resize', fitReviews);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitReviews);
-  }
 })();
