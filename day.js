@@ -62,16 +62,33 @@ function fromPointer(e) {
   t = Math.max(0, Math.min(1, (x - X0) / (X1 - X0)));
   target = t;
 }
-stage.addEventListener('pointerdown', function (e) {
-  if (e.target.closest('.cxc-mark')) return;
+/* On touch, wait to see which way the finger goes: sideways moves the sun, up or down is a page scroll and changes nothing. */
+var press = null;
+function begin(e) {
   stopAuto(); dragging = true; stage.classList.add('dragging');
   if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (err) { dragging = true; } }
   fromPointer(e);
-});
-stage.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
+}
 function release() { if (!dragging) return; dragging = false; stage.classList.remove('dragging'); go(nearest()); }
-stage.addEventListener('pointerup', release);
-stage.addEventListener('pointercancel', release);
+stage.addEventListener('pointerdown', function (e) {
+  if (e.target.closest('.cxc-mark')) return;
+  if (e.pointerType === 'touch') { press = { x: e.clientX, y: e.clientY }; return; }
+  begin(e);
+});
+stage.addEventListener('pointermove', function (e) {
+  if (press && !dragging) {
+    var dx = Math.abs(e.clientX - press.x), dy = Math.abs(e.clientY - press.y);
+    if (dx > 8 && dx > dy) { press = null; begin(e); }
+    else if (dy > 8) { press = null; }
+    return;
+  }
+  if (dragging) fromPointer(e);
+});
+stage.addEventListener('pointerup', function (e) {
+  if (press) { press = null; begin(e); }   /* a tap with no movement jumps the sun there */
+  release();
+});
+stage.addEventListener('pointercancel', function () { press = null; release(); });
 marks.forEach(function (m, i) { m.addEventListener('click', function () { stopAuto(); go(i); }); });
 [].forEach.call(root.querySelectorAll('[data-step]'), function (b) {
   b.addEventListener('click', function () { stopAuto(); go(idx + Number(b.getAttribute('data-step'))); });
