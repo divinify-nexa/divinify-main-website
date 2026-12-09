@@ -51,9 +51,9 @@
             '</li>' +
             '<li><a href="index.html#why">Why Us</a></li>' +
             '<li><a href="index.html#founders">Founders</a></li>' +
-            '<li><a href="index.html#contact">Contact</a></li>' +
+            '<li><a href="contact.html">Contact</a></li>' +
           '</ul>' +
-          '<a href="index.html#contact" class="nav-cta">Start a Project</a>' +
+          '<a href="contact.html" class="nav-cta">Start a Project</a>' +
         '</div>' +
       '</nav>';
   }
@@ -417,7 +417,7 @@
           '<span class="section-tag reveal">Let\'s talk</span>' +
           '<h2 class="section-h2 reveal reveal-d1">Want work that<br>looks like this?</h2>' +
           '<p class="sub reveal reveal-d2">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
-          '<a href="index.html#contact" class="btn-primary reveal reveal-d3">Start a Project</a>' +
+          '<a href="contact.html" class="btn-primary reveal reveal-d3">Start a Project</a>' +
         '</div>' +
       '</section>';
   }
