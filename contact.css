@@ -1,0 +1,40 @@
+/* Divinify 2027: contact page. Built only from the shared tokens in site.css. */
+.sec.ct-sec{padding-top:196px}/* 120px section padding plus the 76px header that overlaps the page */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px 64px;align-items:start;max-width:1120px;margin:0 auto}
+.ct-h1{font-size:clamp(34px,4.3vw,62px);line-height:1}
+.ct-lines{margin:32px 0 0;padding:0;list-style:none;font-size:18px;line-height:1.5;color:#CFC8BA}
+.ct-lines li{display:flex;align-items:center;min-height:44px}
+.ct-lines a{display:inline-flex;align-items:center;min-height:44px}
+
+.ct-card{background:#0C0B09;border:1px solid #26221A;border-radius:20px;padding:36px}
+.ct-form{margin:0}
+.fld{margin:22px 0 0;min-width:0}
+.fld-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.fld-row .fld{margin-top:0}
+fieldset.fld{padding:0;border:0}
+.lbl{display:block;margin:0 0 8px;padding:0;font-size:15px;line-height:1.4;color:#CFC8BA}
+.inp{display:block;width:100%;min-height:52px;margin:0;padding:0 16px;box-sizing:border-box;border:1px solid #3A362E;border-radius:12px;background:transparent;color:#EDE7DA;font-family:inherit;font-size:16px;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease}
+.inp:focus{outline:none;border-color:#F2B33D;box-shadow:0 0 0 1px #F2B33D}
+select.inp{color-scheme:dark;cursor:pointer}
+select.inp option{background:#0C0B09;color:#EDE7DA}
+textarea.inp{min-height:160px;padding:14px 16px;resize:vertical}
+
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3A362E;border-radius:6px;background:none;color:#CFC8BA;font-family:inherit;font-size:15px;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.opt:hover{border-color:#F2B33D;color:#EDE7DA}
+.opt[aria-pressed="true"]{border-color:#F2B33D;background:rgba(242,179,61,.12);color:#EDE7DA}
+
+.ct-submit{margin-top:30px;border:0;font-family:inherit;cursor:pointer}
+.ct-submit:disabled{opacity:.7;cursor:progress}
+.ct-status{margin:20px 0 0;font-size:17px;line-height:1.5;color:#CFC8BA}
+.ct-status:empty{display:none}
+.ct-status a,.ct-done a{color:#F2B33D}
+.ct-done{margin:0;font-size:19px;line-height:1.5;color:#EDE7DA}
+.ct-done:focus{outline:none}
+
+/* Honeypot: off screen for people, still in the form for bots. */
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){.inp,.opt{transition:none}}
+@media(max-width:820px){.sec.ct-sec{padding-top:156px}.ct{grid-template-columns:minmax(0,1fr)}.ct-card{padding:28px 24px}}
+@media(max-width:560px){.fld-row{grid-template-columns:minmax(0,1fr)}.fld-row .fld+.fld{margin-top:22px}}
