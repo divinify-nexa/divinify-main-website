@@ -11,24 +11,30 @@
 .fld{margin:22px 0 0;min-width:0}
 .fld-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .fld-row .fld{margin-top:0}
+.fld-row+.fld-row{margin-top:22px}
 fieldset.fld{padding:0;border:0}
 .lbl{display:block;margin:0 0 8px;padding:0;font-size:15px;line-height:1.4;color:#CFC8BA}
+.lbl-opt{color:#A8A192}
+/* Inline validation: shown only after a blocked submit. */
+.fld-err{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--accent)}
+.fld-err[hidden]{display:none}
+.inp[aria-invalid="true"],[role="group"][aria-invalid="true"] .opt{border-color:var(--accent-2)}
 .inp{display:block;width:100%;min-height:52px;margin:0;padding:0 16px;box-sizing:border-box;border:1px solid #3A362E;border-radius:12px;background:transparent;color:#EDE7DA;font-family:inherit;font-size:16px;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease}
-.inp:focus{outline:none;border-color:#F2B33D;box-shadow:0 0 0 1px #F2B33D}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 select.inp{color-scheme:dark;cursor:pointer}
 select.inp option{background:#0C0B09;color:#EDE7DA}
 textarea.inp{min-height:160px;padding:14px 16px;resize:vertical}
 
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opt{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3A362E;border-radius:6px;background:none;color:#CFC8BA;font-family:inherit;font-size:15px;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
-.opt:hover{border-color:#F2B33D;color:#EDE7DA}
-.opt[aria-pressed="true"]{border-color:#F2B33D;background:rgba(242,179,61,.12);color:#EDE7DA}
+.opt:hover{border-color:var(--accent);color:#EDE7DA}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:rgba(245,200,66,.11);color:#EDE7DA}
 
 .ct-submit{margin-top:30px;border:0;font-family:inherit;cursor:pointer}
 .ct-submit:disabled{opacity:.7;cursor:progress}
 .ct-status{margin:20px 0 0;font-size:17px;line-height:1.5;color:#CFC8BA}
 .ct-status:empty{display:none}
-.ct-status a,.ct-done a{color:#F2B33D}
+.ct-status a,.ct-done a{color:var(--accent)}
 .ct-done{margin:0;font-size:19px;line-height:1.5;color:#EDE7DA}
 .ct-done:focus{outline:none}
 

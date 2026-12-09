@@ -9,14 +9,73 @@ const CONTACT_ENDPOINT = '';
   var form = document.getElementById('contactForm');
   if (!form) return;
 
+  // With JavaScript on, this script checks the fields and shows its own messages.
+  // Without it, the browser's built-in checks on the required fields still apply.
+  form.noValidate = true;
+
   var status = form.querySelector('.ct-status');
   var submit = form.querySelector('.ct-submit');
+  var group = document.getElementById('interests');
   var chips = Array.prototype.slice.call(form.querySelectorAll('[data-interest]'));
+
+  function value(name) { return (form.elements[name] && form.elements[name].value || '').trim(); }
+  function selected() { return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }); }
+
+  // ---- Inline errors ----
+  function setError(el, errId, message) {
+    var err = document.getElementById(errId);
+    if (message) {
+      el.setAttribute('aria-invalid', 'true');
+      err.textContent = message;
+      err.hidden = false;
+    } else {
+      el.removeAttribute('aria-invalid');
+      err.textContent = '';
+      err.hidden = true;
+    }
+  }
+
+  function phoneOk(v) {
+    return /^[0-9\s+\-().]+$/.test(v) && v.replace(/\D/g, '').length >= 10;
+  }
+
+  // Each rule returns an error message, or '' when the field is fine.
+  var rules = [
+    { el: form.elements.firstName, err: 'firstName-err', check: function () { return value('firstName') ? '' : 'Enter your first name.'; } },
+    { el: form.elements.lastName, err: 'lastName-err', check: function () { return value('lastName') ? '' : 'Enter your last name.'; } },
+    { el: form.elements.email, err: 'email-err', check: function () {
+        return value('email') && form.elements.email.validity.valid ? '' : 'Enter an email address we can reply to.'; } },
+    { el: form.elements.phone, err: 'phone-err', check: function () { return phoneOk(value('phone')) ? '' : 'Enter a phone number we can reach you on.'; } },
+    { el: group, err: 'interests-err', focus: function () { chips[0].focus(); }, check: function () { return selected().length ? '' : 'Pick at least one.'; } },
+    { el: form.elements.engagement, err: 'engagement-err', check: function () { return value('engagement') ? '' : 'Choose one.'; } }
+  ];
+
+  function validate() {
+    var first = null;
+    rules.forEach(function (r) {
+      var msg = r.check();
+      setError(r.el, r.err, msg);
+      if (msg && !first) first = r;
+    });
+    if (first) { if (first.focus) first.focus(); else first.el.focus(); }
+    return !first;
+  }
+
+  // Once a field has been flagged, clear its message as soon as it is fixed.
+  rules.forEach(function (r) {
+    if (r.el === group) return;
+    ['input', 'change'].forEach(function (type) {
+      r.el.addEventListener(type, function () {
+        if (r.el.getAttribute('aria-invalid') === 'true' && !r.check()) setError(r.el, r.err, '');
+      });
+    });
+  });
 
   // Multi-select chips. They are <button>s, so Enter and Space work from the keyboard.
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      if (group.getAttribute('aria-invalid') === 'true' && selected().length) setError(group, 'interests-err', '');
     });
   });
 
@@ -26,16 +85,14 @@ const CONTACT_ENDPOINT = '';
     if (chip.getAttribute('data-interest') === wanted.toLowerCase()) chip.setAttribute('aria-pressed', 'true');
   });
 
-  function value(name) { return (form.elements[name] && form.elements[name].value || '').trim(); }
-
   function collect() {
     return {
       firstName: value('firstName'),
       lastName: value('lastName'),
       email: value('email'),
+      phone: value('phone'),
       company: value('company'),
-      interests: chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
-        .map(function (c) { return c.textContent.trim(); }),
+      interests: selected().map(function (c) { return c.textContent.trim(); }),
       engagement: value('engagement'),
       message: value('message')
     };
@@ -58,9 +115,10 @@ const CONTACT_ENDPOINT = '';
     var lines = [
       'Name: ' + name,
       'Email: ' + d.email,
+      'Phone: ' + d.phone,
       'Company: ' + (d.company || '-'),
-      'What can we help with: ' + (d.interests.length ? d.interests.join(', ') : '-'),
-      'How would you like to work together: ' + (d.engagement || '-'),
+      'What can we help with: ' + d.interests.join(', '),
+      'How would you like to work together: ' + d.engagement,
       '',
       d.message
     ];
@@ -96,10 +154,11 @@ const CONTACT_ENDPOINT = '';
     });
   }
 
-  // The browser checks required fields and the email format before this runs.
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (value('website')) return; // Honeypot filled in: a bot. Send nothing.
+    status.textContent = '';
+    if (!validate()) return;
     var d = collect();
     if (CONTACT_ENDPOINT) send(d);
     else openEmail(d);
