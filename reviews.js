@@ -10,7 +10,7 @@
   if (track) {
     root.querySelectorAll('[data-rv]').forEach(function (b) {
       b.addEventListener('click', function () {
-        track.scrollBy({ left: b.getAttribute('data-rv') === 'prev' ? -460 : 460, behavior: reduce ? 'auto' : 'smooth' });
+        track.scrollBy({ left: b.getAttribute('data-rv') === 'prev' ? -472 : 472, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
     var drag = null;
@@ -32,7 +32,7 @@
     track.querySelectorAll('.rv-more').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var open = btn.closest('.rv-card').classList.toggle('open');
-        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.textContent = open ? 'Show less' : 'Read the full review';
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
