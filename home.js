@@ -78,3 +78,22 @@
     el.addEventListener('focus', nudge);
   });
 })();
+
+/* Core values compass: the needle swings and settles on north (Excellence) the first time
+   the dial scrolls into view. With reduced motion, or without IntersectionObserver, it
+   simply rests on north. */
+(function () {
+  var cv = document.querySelector('[data-cv]');
+  var dial = cv && cv.querySelector('.cv-dial');
+  if (!dial || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.classList.add('cv-anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cv.classList.add('is-in');
+      io.disconnect();
+    });
+  }, { threshold: 0.6 });
+  io.observe(dial);
+})();

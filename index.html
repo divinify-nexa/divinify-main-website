@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="./site.css?v=4">
 <link rel="stylesheet" href="./header-footer.css?v=1">
 <link rel="stylesheet" href="./reviews.css?v=1">
-<link rel="stylesheet" href="./home.css?v=3">
+<link rel="stylesheet" href="./home.css?v=4">
 <link rel="stylesheet" href="./day.css?v=1">
 <script type="application/ld+json">
 {
@@ -215,14 +215,24 @@
 <section id="values" class="sec" data-sec="values">
 <p class="eyebrow">Our core values</p>
 <h2 class="dsp h2">Seek Excellence.</h2>
-<div class="vc-wrap">
-<div class="vc-line" aria-hidden="true"></div>
-<div class="vc-row">
-<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Excellence</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We hold every project to the standard we'd want for our own business. Good enough is never the goal.</p></article>
-<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Communication</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">You always know where things stand. We answer, we update and we tell you the truth.</p></article>
-<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Quality</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We ship work we'd put our name on. Because we do, every time.</p></article>
-<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Simplicity</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We turn complex tech into something clear. Simple to understand, simple to use.</p></article>
-</div>
+<!-- Compass: Excellence is north. The needle swings and settles on it the first time the dial is seen (home.js). -->
+<div class="cv" data-cv>
+<article class="cv-v cv-n"><h3 class="cv-t">Excellence</h3><p class="cv-d">We hold every project to the standard we'd want for our own business. Good enough is never the goal.</p></article>
+<span class="cv-ln cv-ln-n" aria-hidden="true"></span>
+<article class="cv-v cv-w"><h3 class="cv-t">Communication</h3><p class="cv-d">You always know where things stand. We answer, we update and we tell you the truth.</p></article>
+<span class="cv-ln cv-ln-w" aria-hidden="true"></span>
+<div class="cv-dial" aria-hidden="true"><svg viewBox="0 0 148 148" width="148" height="148" fill="none">
+<defs><linearGradient id="cv-needle" x1="74" y1="20" x2="74" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5C842"></stop><stop offset="1" stop-color="#E8960A"></stop></linearGradient></defs>
+<circle cx="74" cy="74" r="73" stroke="#F5C842" stroke-opacity=".9"></circle>
+<circle cx="74" cy="74" r="54" stroke="#F5C842" stroke-opacity=".2"></circle>
+<path d="M74 12V4M105 20.3L109 13.4M127.7 43L134.6 39M136 74H144M127.7 105L134.6 109M105 127.7L109 134.6M74 136V144M43 127.7L39 134.6M20.3 105L13.4 109M12 74H4M20.3 43L13.4 39M43 20.3L39 13.4" stroke="#F5C842" stroke-opacity=".7" stroke-linecap="round"></path>
+<g class="cv-needle"><path d="M74 20L83 74H65L74 20Z" fill="url(#cv-needle)"></path><path d="M65 74H83L74 128L65 74Z" fill="#F5C842" fill-opacity=".12" stroke="#F5C842" stroke-opacity=".4"></path></g>
+<circle cx="74" cy="74" r="5" fill="#000" stroke="#F5C842"></circle>
+</svg></div>
+<span class="cv-ln cv-ln-e" aria-hidden="true"></span>
+<article class="cv-v cv-e"><h3 class="cv-t">Quality</h3><p class="cv-d">We ship work we'd put our name on. Because we do, every time.</p></article>
+<span class="cv-ln cv-ln-s" aria-hidden="true"></span>
+<article class="cv-v cv-s"><h3 class="cv-t">Simplicity</h3><p class="cv-d">We turn complex tech into something clear. Simple to understand, simple to use.</p></article>
 </div>
 </section>
 
@@ -320,7 +330,7 @@
 </div>
 <script src="./site.js?v=3"></script>
 <script src="./reviews.js?v=1"></script>
-<script src="./home.js?v=2"></script>
+<script src="./home.js?v=3"></script>
 <script src="./day.js?v=2" defer></script>
 </body>
 </html>
