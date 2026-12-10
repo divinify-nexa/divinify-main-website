@@ -84,7 +84,7 @@ a.sv-also-i:hover .sv-also-n,a.sv-also-i:focus-visible .sv-also-n{color:var(--ac
 /* Core values */
 #values{text-align:center;padding-top:140px;padding-bottom:150px}/* was inline */
 /* Compass (round 6): the four values sit at north, west, east and south of a small dial.
-   Reading order in the HTML is Excellence, Communication, Quality, Simplicity. */
+   Reading order in the HTML is Excellence, Simplicity, Quality, Communication. */
 .cv{--cv-ln:clamp(40px,6.6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) var(--cv-ln) auto var(--cv-ln) minmax(0,1fr);column-gap:24px;row-gap:22px;align-items:center;max-width:1160px;margin:64px auto 0}
 .cv-v{min-width:0}
 .cv-t{display:inline-block;margin:0;font-family:var(--body,'Archivo',system-ui,sans-serif);font-size:clamp(28px,2.6vw,36px);font-weight:700;font-stretch:112%;letter-spacing:-.015em;line-height:1.17;color:var(--accent);background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
