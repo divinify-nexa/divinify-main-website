@@ -321,56 +321,7 @@
     });
   }
 
-  /* ── SHARED NAV BEHAVIOR (inherited from homepage) ── */
-  function initNav() {
-    var navEl = document.getElementById('mainNav');
-    if (navEl) {
-      window.addEventListener('scroll', function () {
-        navEl.classList.toggle('scrolled', window.scrollY > 40);
-      });
-      var toggle = document.getElementById('navToggle');
-      if (toggle) {
-        toggle.addEventListener('click', function () {
-          var open = navEl.classList.toggle('open');
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        navEl.querySelectorAll('.nav-links a, .nav-cta').forEach(function (a) {
-          a.addEventListener('click', function () {
-            navEl.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-      initWorkDropdown(navEl);
-    }
-  }
-
-  /* "Work" is a toggle, not a link: clicking it opens/closes the menu. */
-  function initWorkDropdown(navEl) {
-    var dropdown = navEl.querySelector('.nav-dropdown');
-    if (!dropdown) return;
-    var trigger = dropdown.querySelector('.nav-dropdown-trigger');
-    if (!trigger) return;
-
-    function close() {
-      dropdown.classList.remove('open');
-      trigger.setAttribute('aria-expanded', 'false');
-    }
-
-    trigger.addEventListener('click', function (e) {
-      e.preventDefault();
-      var open = dropdown.classList.toggle('open');
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    // Close when clicking outside the dropdown (desktop).
-    document.addEventListener('click', function (e) {
-      if (!dropdown.contains(e.target)) close();
-    });
-    // Close on Escape, returning focus to the trigger.
-    dropdown.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { close(); trigger.focus(); }
-    });
-  }
+  /* Header behavior (mobile menu, Work dropdown) lives in site.js. */
 
   function initReveal() {
     var revealEls = document.querySelectorAll('.reveal');
@@ -387,7 +338,6 @@
   }
 
   function init() {
-    initNav();
     initReveal();
     var category = document.body.getAttribute('data-work-category');
     if (category) renderWork(category);

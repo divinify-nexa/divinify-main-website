@@ -19,75 +19,81 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* ── Work categories (back link + nav highlight) ── */
+  /* ── Work categories (back link + current page in the header) ── */
   var WORK = {
     software: { page: 'work-software.html', label: 'Software &amp; Web Development', back: 'Software & Web', tagLabel: 'Software & Web' },
     ai:       { page: 'work-ai.html',       label: 'AI &amp; Automation',           back: 'AI & Automation', tagLabel: 'AI & Automation' },
     video:    { page: 'work-video.html',    label: 'Video Production',               back: 'Video Work',      tagLabel: 'Video Production' }
   };
 
-  /* ── Shared chrome ── */
+  /* ── Shared header and footer (same markup as index.html; styles in header-footer.css) ── */
   function navHTML(cat) {
     cat = WORK[cat] ? cat : 'video';
-    function sub(key, page, label) {
-      return '<a href="' + page + '"' + (key === cat ? ' class="active"' : '') + '>' + label + '</a>';
+    function sub(key, label) {
+      return '<a href="./' + WORK[key].page + '"' + (key === cat ? ' aria-current="page"' : '') + '>' + label + '</a>';
     }
     return '' +
-      '<nav id="mainNav">' +
-        '<a href="index.html" class="nav-logo"><img src="./Assets/divinify-logo-white.png" alt="Divinify"></a>' +
-        '<button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
-        '<div class="nav-menu" id="navMenu">' +
-          '<ul class="nav-links">' +
-            '<li><a href="index.html#services">Services</a></li>' +
-            '<li class="nav-dropdown">' +
-              '<button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">Work' +
-                '<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
-              '</button>' +
-              '<div class="nav-dropdown-menu">' +
-                sub('software', 'work-software.html', 'Software &amp; Web Development') +
-                sub('ai', 'work-ai.html', 'AI &amp; Automation') +
-                sub('video', 'work-video.html', 'Video Production') +
-              '</div>' +
-            '</li>' +
-            '<li><a href="index.html#why">Why Us</a></li>' +
-            '<li><a href="index.html#founders">Founders</a></li>' +
-            '<li><a href="contact.html">Contact</a></li>' +
-          '</ul>' +
-          '<a href="contact.html" class="nav-cta">Start a Project</a>' +
-        '</div>' +
-      '</nav>';
+      '<header class="hd">' +
+      '<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
+      '<nav class="hd-nav" aria-label="Main">' +
+      '<a class="hd-l" href="./index.html#services">Services</a>' +
+      '<div class="hd-dd" data-dd="1">' +
+      '<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
+      '<div class="hd-menu">' +
+      sub('software', 'Software and web') +
+      sub('ai', 'AI and automation') +
+      sub('video', 'Video production') +
+      '</div>' +
+      '</div>' +
+      '<a class="hd-l" href="./index.html#founders">About</a>' +
+      '</nav>' +
+      '<div class="hdr-r">' +
+      '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>' +
+      '<a class="hd-cta" href="./contact.html">Contact us</a>' +
+      '</div>' +
+      '<nav class="mnav" id="mnav" aria-label="Menu">' +
+      '<a href="./index.html#services">Services</a>' +
+      '<p class="mnav-lbl is-current" id="mnav-work">Work</p>' +
+      '<div class="mnav-sub" role="group" aria-labelledby="mnav-work">' + sub('software', 'Software and web') + sub('ai', 'AI and automation') + sub('video', 'Video production') + '</div>' +
+      '<a href="./index.html#founders">About</a>' +
+      '<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>' +
+      '</nav>' +
+      '</header>';
   }
 
   function footerHTML() {
     return '' +
-      '<footer>' +
-        '<div class="footer-inner">' +
-          '<div class="footer-brand">' +
-            '<a href="index.html" class="footer-logo"><img src="./Assets/divinify-logo-white.png" alt="Divinify"></a>' +
-            '<p class="footer-tagline">Custom software, backend AI automation, and video production — built in-house.</p>' +
-            '<p class="footer-location">Atlanta, Georgia</p>' +
-          '</div>' +
-          '<div class="footer-col">' +
-            '<h4 class="footer-heading">Contact</h4>' +
-            '<a href="mailto:info@divinify.io" class="footer-contact">info@divinify.io</a>' +
-            '<a href="tel:+14707064715" class="footer-contact">470-706-4715</a>' +
-          '</div>' +
-          '<div class="footer-col">' +
-            '<h4 class="footer-heading">Work</h4>' +
-            '<a href="work-software.html">Software &amp; Web</a>' +
-            '<a href="work-ai.html">AI &amp; Automation</a>' +
-            '<a href="work-video.html">Video Production</a>' +
-          '</div>' +
-          '<div class="footer-col">' +
-            '<h4 class="footer-heading">Follow</h4>' +
-            '<div class="footer-socials">' +
-              '<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>' +
-              '<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"/></svg></a>' +
-              '<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="footer-bottom"><span class="footer-copy">© 2026 Divinify Productions LLC. All rights reserved.</span></div>' +
+      '<footer class="ft">' +
+      '<div class="ft-grid">' +
+      '<div class="ft-brand">' +
+      '<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
+      '<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>' +
+      '<p class="ft-loc">Atlanta, Georgia</p>' +
+      '</div>' +
+      '<div class="ft-col">' +
+      '<p class="ft-h">Contact</p>' +
+      '<a href="mailto:info@divinify.io">info@divinify.io</a>' +
+      '</div>' +
+      '<nav class="ft-col" aria-label="Footer">' +
+      '<p class="ft-h">Services</p>' +
+      '<a href="./work-software.html">Websites</a>' +
+      '<a href="./work-software.html">Software</a>' +
+      '<a href="./work-software.html">Dashboards</a>' +
+      '<a href="./work-ai.html">Automation</a>' +
+      '<a href="./work-ai.html">AI</a>' +
+      '<a href="./work-video.html">Video and social content</a>' +
+      '<a href="./contact.html">Contact</a>' +
+      '</nav>' +
+      '<div class="ft-col">' +
+      '<p class="ft-h">Follow</p>' +
+      '<div class="ft-soc">' +
+      '<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>' +
+      '<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>' +
+      '<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>' +
       '</footer>';
   }
 
@@ -417,7 +423,7 @@
           '<span class="section-tag reveal">Let\'s talk</span>' +
           '<h2 class="section-h2 reveal reveal-d1">Want work that<br>looks like this?</h2>' +
           '<p class="sub reveal reveal-d2">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
-          '<a href="contact.html" class="btn-primary reveal reveal-d3">Start a Project</a>' +
+          '<a href="contact.html" class="btn-primary reveal reveal-d3">Start a conversation</a>' +
         '</div>' +
       '</section>';
   }
@@ -505,50 +511,6 @@
       '</main>';
   }
 
-  /* ── Shared nav behavior (mirrors work.js) ── */
-  function initNav(root) {
-    var navEl = document.getElementById('mainNav');
-    if (!navEl) return;
-    window.addEventListener('scroll', function () {
-      navEl.classList.toggle('scrolled', window.scrollY > 40);
-    });
-    navEl.classList.toggle('scrolled', window.scrollY > 40);
-
-    var toggle = document.getElementById('navToggle');
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        var open = navEl.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navEl.querySelectorAll('.nav-links a, .nav-cta').forEach(function (a) {
-        a.addEventListener('click', function () {
-          navEl.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    var dropdown = navEl.querySelector('.nav-dropdown');
-    var trigger = dropdown && dropdown.querySelector('.nav-dropdown-trigger');
-    if (dropdown && trigger) {
-      var closeDropdown = function () {
-        dropdown.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
-      };
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault();
-        var open = dropdown.classList.toggle('open');
-        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.addEventListener('click', function (e) {
-        if (!dropdown.contains(e.target)) closeDropdown();
-      });
-      dropdown.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { closeDropdown(); trigger.focus(); }
-      });
-    }
-  }
-
   function initReveal() {
     var revealEls = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -617,7 +579,7 @@
 
     if (p && p.name && !document.title) document.title = p.name + ' — Divinify';
 
-    initNav();
+    if (window.initSiteHeader) window.initSiteHeader(); // site.js: mobile menu and Work dropdown
     initReveal();
     initVideoEmbed();
     initWalkthrough();

@@ -1,6 +1,6 @@
 /* ───────────────────────────────────────────────
    Divinify — Work pages (shared styles)
-   Inherits the homepage design system (tokens, nav, footer).
+   Page content only. The header and footer come from header-footer.css.
 ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -48,159 +48,7 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* ─── NAV (inherited from homepage) ─── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 48px;
-  height: 76px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(8,9,9,0.0);
-  border-bottom: 1px solid transparent;
-  transition: background 0.4s ease, border-color 0.4s ease;
-}
-nav.scrolled { background: rgba(8,9,9,0.82); border-color: var(--border); }
-.nav-logo { display: flex; align-items: center; text-decoration: none; }
-.nav-logo img { height: 46px; width: auto; display: block; }
-.nav-links {
-  display: flex;
-  gap: 36px;
-  list-style: none;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.nav-links a {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--sub);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--text); }
-.nav-links a.active { color: var(--accent); }
-.nav-cta {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--bg);
-  background: var(--accent-grad);
-  border: none;
-  padding: 10px 22px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: opacity 0.2s, transform 0.2s;
-}
-.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
-.nav-menu { display: contents; }
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  z-index: 101;
-}
-.nav-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-#mainNav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-#mainNav.open .nav-toggle span:nth-child(2) { opacity: 0; }
-#mainNav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ─── NAV DROPDOWN (Work) ─── */
-.nav-dropdown { position: relative; }
-.nav-dropdown-trigger {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--sub);
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s;
-}
-.nav-dropdown-trigger:hover { color: var(--text); }
-.nav-dropdown-trigger.active { color: var(--accent); }
-.nav-caret {
-  width: 9px; height: 9px;
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-}
-.nav-dropdown:hover .nav-caret,
-.nav-dropdown.open .nav-caret { transform: rotate(180deg); }
-.nav-dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  min-width: 248px;
-  background: rgba(8,9,9,0.95);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-}
-/* invisible bridge so the menu doesn't drop while crossing the gap */
-.nav-dropdown-menu::before {
-  content: '';
-  position: absolute;
-  top: -12px; left: 0; right: 0; height: 12px;
-}
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown.open .nav-dropdown-menu {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(4px);
-}
-.nav-dropdown-menu a {
-  position: static;
-  white-space: nowrap;
-  padding: 11px 14px;
-  border-radius: 7px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--sub);
-  transition: color 0.18s ease, background 0.18s ease;
-}
-.nav-dropdown-menu a:hover { color: var(--text); background: rgba(255,255,255,0.045); }
-.nav-dropdown-menu a.active { color: var(--accent); }
+/* The header, mobile menu and footer are styled in header-footer.css (shared with the homepage). */
 
 /* ─── SECTION HELPERS (inherited) ─── */
 .section-tag {
@@ -625,86 +473,13 @@ nav.scrolled { background: rgba(8,9,9,0.82); border-color: var(--border); }
   max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.7;
 }
 
-/* ─── FOOTER (inherited from homepage) ─── */
-footer { border-top: 1px solid var(--border); padding: 64px 80px 32px; background: var(--bg); }
-.footer-inner { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-.footer-logo { display: inline-flex; align-items: center; text-decoration: none; }
-.footer-logo img { height: 42px; width: auto; display: block; margin-left: -25px; }
-.footer-tagline { font-size: 13px; color: var(--sub); line-height: 1.65; margin-top: 18px; max-width: 260px; }
-.footer-location {
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--dim); margin-top: 16px;
-  display: flex; align-items: center; gap: 7px;
-}
-.footer-heading {
-  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 400;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); margin-bottom: 18px;
-}
-.footer-col a {
-  display: block; font-size: 13px; color: var(--sub); text-decoration: none;
-  margin-bottom: 11px; transition: color 0.2s;
-}
-.footer-col a:hover { color: var(--text); }
-.footer-contact { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.03em; }
-.footer-socials { display: flex; gap: 12px; }
-.footer-socials a {
-  width: 38px; height: 38px; margin: 0; border: 1px solid var(--border); border-radius: 8px;
-  display: flex; align-items: center; justify-content: center; color: var(--sub);
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
-}
-.footer-socials a:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateY(-2px); }
-.footer-socials svg { width: 18px; height: 18px; }
-.footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; }
-.footer-copy { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 300; letter-spacing: 0.14em; color: var(--dim); }
-
 /* ─── RESPONSIVE ─── */
 @media (max-width: 880px) {
-  nav { padding: 0 20px; }
-  .nav-toggle { display: flex; }
-  .nav-menu {
-    display: flex; flex-direction: column; align-items: flex-start;
-    position: fixed; top: 76px; left: 0; right: 0;
-    background: rgba(8,9,9,0.97);
-    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 24px 24px;
-    transform: translateY(-12px); opacity: 0; pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-  #mainNav.open .nav-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .nav-links { position: static; transform: none; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; }
-  .nav-links a { display: block; padding: 13px 0; font-size: 13px; }
-  .nav-cta { margin-top: 14px; }
-
-  /* Work dropdown → tap-to-expand accordion in the mobile menu */
-  .nav-dropdown-trigger { width: 100%; justify-content: space-between; padding: 13px 0; font-size: 13px; }
-  .nav-caret { display: block; width: 12px; height: 12px; }
-  .nav-dropdown-menu {
-    position: static;
-    min-width: 0;
-    background: none; border: none; box-shadow: none;
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-    gap: 0; padding: 0 0 0 16px;
-    opacity: 1; pointer-events: auto;
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.28s ease;
-  }
-  .nav-dropdown-menu::before { display: none; }
-  /* cancel the desktop centering transform when stacked on mobile */
-  .nav-dropdown:hover .nav-dropdown-menu,
-  .nav-dropdown.open .nav-dropdown-menu { transform: none; }
-  .nav-dropdown.open .nav-dropdown-menu { max-height: 240px; padding-bottom: 6px; }
-  .nav-dropdown-menu a { padding: 11px 0; font-size: 12px; }
-
   #work-hero { padding: 150px 24px 48px; }
   #work-grid-section { padding: 48px 24px 80px; }
   .work-grid { grid-template-columns: 1fr; gap: 20px; }
 
   #work-cta { padding: 96px 24px; }
-  footer { padding: 56px 24px 28px; }
-  .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px 24px; margin-bottom: 36px; }
-  .footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 520px) {

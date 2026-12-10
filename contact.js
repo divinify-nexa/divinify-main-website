@@ -1,9 +1,11 @@
+// The GoHighLevel "Inbound Webhook" URL for the contact form workflow. Paste it between the quotes.
 const CONTACT_ENDPOINT = '';
 
 /* Divinify 2027: contact form.
-   - CONTACT_ENDPOINT set: POST the fields as JSON. Success is shown only after a 2xx response.
+   - CONTACT_ENDPOINT set: POST the fields as JSON to GoHighLevel. Success is shown only after a 2xx response.
    - CONTACT_ENDPOINT empty: open the visitor's email app with the message filled in.
-   The form never claims a message was sent unless the endpoint confirmed it. */
+   The form never claims a message was sent unless the endpoint confirmed it.
+   Every field is sent as plain text (no lists), because GoHighLevel cannot map lists to contact fields. */
 (function () {
   var EMAIL = 'info@divinify.io';
   var form = document.getElementById('contactForm');
@@ -86,15 +88,19 @@ const CONTACT_ENDPOINT = '';
   });
 
   function collect() {
+    var first = value('firstName'), last = value('lastName');
     return {
-      firstName: value('firstName'),
-      lastName: value('lastName'),
+      firstName: first,
+      lastName: last,
+      fullName: (first + ' ' + last).trim(),
       email: value('email'),
       phone: value('phone'),
       company: value('company'),
-      interests: selected().map(function (c) { return c.textContent.trim(); }),
+      interests: selected().map(function (c) { return c.textContent.trim(); }).join(', '),
       engagement: value('engagement'),
-      message: value('message')
+      message: value('message'),
+      source: 'Divinify website contact form',
+      page: window.location.href
     };
   }
 
@@ -110,14 +116,14 @@ const CONTACT_ENDPOINT = '';
   }
 
   function openEmail(d) {
-    var name = (d.firstName + ' ' + d.lastName).trim();
+    var name = d.fullName;
     var subject = 'New inquiry from ' + name + (d.company ? ' (' + d.company + ')' : '');
     var lines = [
       'Name: ' + name,
       'Email: ' + d.email,
       'Phone: ' + d.phone,
       'Company: ' + (d.company || '-'),
-      'What can we help with: ' + d.interests.join(', '),
+      'What can we help with: ' + d.interests,
       'How would you like to work together: ' + d.engagement,
       '',
       d.message
