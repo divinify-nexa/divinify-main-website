@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=Jost:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=2">
+<link rel="stylesheet" href="./site.css?v=3">
 <link rel="stylesheet" href="./reviews.css?v=1">
-<link rel="stylesheet" href="./home.css?v=2">
+<link rel="stylesheet" href="./home.css?v=3">
 <link rel="stylesheet" href="./day.css?v=1">
 <script type="application/ld+json">
 {
@@ -27,7 +27,6 @@
   "legalName": "Divinify, LLC",
   "description": "Divinify is a tech agency in Atlanta. We build websites, custom software and dashboards, and automation and AI for businesses that don't have a tech team.",
   "email": "info@divinify.io",
-  "telephone": "+1-678-551-5513",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1954 Airport Rd, Unit 990",
@@ -60,15 +59,34 @@
 <body>
 <div data-home="v2" class="f0 page">
 
-<header class="hdr">
-<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="140" height="20"></a>
-<nav class="nav" aria-label="Main"><a class="nl" href="#services">Services</a><a class="nl" href="./work-software.html">Work</a><a class="nl" href="#founders">About</a></nav>
+<!-- ===== HEADER: START ===== -->
+<header class="hd">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<nav class="hd-nav" aria-label="Main">
+<a class="hd-l" href="#services">Services</a>
+<div class="hd-dd" data-dd="1">
+<button type="button" class="hd-l hd-ddb" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="hd-menu">
+<a href="./work-software.html">Software and web</a>
+<a href="./work-ai.html">AI and automation</a>
+<a href="./work-video.html">Video production</a>
+</div>
+</div>
+<a class="hd-l" href="#founders">About</a>
+</nav>
 <div class="hdr-r">
 <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-<a class="hdr-cta" href="./contact.html">Contact</a>
+<a class="hd-cta" href="./contact.html">Contact us</a>
 </div>
-<nav class="mnav" id="mnav" aria-label="Menu"><a href="#services">Services</a><a href="./work-software.html">Work</a><a href="#founders">About</a></nav>
+<nav class="mnav" id="mnav" aria-label="Menu">
+<a href="#services">Services</a>
+<p class="mnav-lbl" id="mnav-work">Work</p>
+<div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-software.html">Software and web</a><a href="./work-ai.html">AI and automation</a><a href="./work-video.html">Video production</a></div>
+<a href="#founders">About</a>
+<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
+</nav>
 </header>
+<!-- ===== HEADER: END ===== -->
 <main>
 
 <section id="top" class="sk dl hero-x hero" data-sec="hero">
@@ -183,13 +201,13 @@
 <section id="values" class="sec" data-sec="values">
 <p class="eyebrow">Our core values</p>
 <h2 class="dsp h2">Seek Excellence.</h2>
-<div class="vb">
-<div class="vb-line" aria-hidden="true"></div>
-<div class="vb-row">
-<div><div class="vb-dot" aria-hidden="true"></div><div class="vb-b" aria-hidden="true"></div><div class="vb-h"><h3 class="vb-n">Excellence</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vb-t">We hold every project to the standard we'd want for our own business. Good enough is never the goal.</p></div>
-<div><div class="vb-dot" aria-hidden="true"></div><div class="vb-b" aria-hidden="true"></div><div class="vb-h"><h3 class="vb-n">Communication</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vb-t">You always know where things stand. We answer, we update and we tell you the truth.</p></div>
-<div><div class="vb-dot" aria-hidden="true"></div><div class="vb-b" aria-hidden="true"></div><div class="vb-h"><h3 class="vb-n">Quality</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vb-t">We ship work we'd put our name on. Because we do, every time.</p></div>
-<div><div class="vb-dot" aria-hidden="true"></div><div class="vb-b" aria-hidden="true"></div><div class="vb-h"><h3 class="vb-n">Simplicity</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vb-t">We turn complex tech into something clear. Simple to understand, simple to use.</p></div>
+<div class="vc-wrap">
+<div class="vc-line" aria-hidden="true"></div>
+<div class="vc-row">
+<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Excellence</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We hold every project to the standard we'd want for our own business. Good enough is never the goal.</p></article>
+<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Communication</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">You always know where things stand. We answer, we update and we tell you the truth.</p></article>
+<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Quality</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We ship work we'd put our name on. Because we do, every time.</p></article>
+<article class="vc"><span class="vc-dot" aria-hidden="true"></span><div class="vb-h"><h3 class="vb-n">Simplicity</h3></div><div class="vb-r" aria-hidden="true"></div><p class="vc-t">We turn complex tech into something clear. Simple to understand, simple to use.</p></article>
 </div>
 </div>
 </section>
@@ -245,26 +263,48 @@
 <div class="sk-glow" aria-hidden="true"></div>
 <div class="sk-ros" aria-hidden="true"><div class="sk-rosw sk-rosw3"><svg class="ros-svg" aria-hidden="true" viewBox="-640 -640 1280 1280"><g fill="none" stroke="#F5C842" stroke-width=".8"><ellipse rx="620" ry="176" transform="rotate(0)"></ellipse><ellipse rx="620" ry="176" transform="rotate(5)"></ellipse><ellipse rx="620" ry="176" transform="rotate(10)"></ellipse><ellipse rx="620" ry="176" transform="rotate(15)"></ellipse><ellipse rx="620" ry="176" transform="rotate(20)"></ellipse><ellipse rx="620" ry="176" transform="rotate(25)"></ellipse><ellipse rx="620" ry="176" transform="rotate(30)"></ellipse><ellipse rx="620" ry="176" transform="rotate(35)"></ellipse><ellipse rx="620" ry="176" transform="rotate(40)"></ellipse><ellipse rx="620" ry="176" transform="rotate(45)"></ellipse><ellipse rx="620" ry="176" transform="rotate(50)"></ellipse><ellipse rx="620" ry="176" transform="rotate(55)"></ellipse><ellipse rx="620" ry="176" transform="rotate(60)"></ellipse><ellipse rx="620" ry="176" transform="rotate(65)"></ellipse><ellipse rx="620" ry="176" transform="rotate(70)"></ellipse><ellipse rx="620" ry="176" transform="rotate(75)"></ellipse><ellipse rx="620" ry="176" transform="rotate(80)"></ellipse><ellipse rx="620" ry="176" transform="rotate(85)"></ellipse><ellipse rx="620" ry="176" transform="rotate(90)"></ellipse><ellipse rx="620" ry="176" transform="rotate(95)"></ellipse><ellipse rx="620" ry="176" transform="rotate(100)"></ellipse><ellipse rx="620" ry="176" transform="rotate(105)"></ellipse><ellipse rx="620" ry="176" transform="rotate(110)"></ellipse><ellipse rx="620" ry="176" transform="rotate(115)"></ellipse><ellipse rx="620" ry="176" transform="rotate(120)"></ellipse><ellipse rx="620" ry="176" transform="rotate(125)"></ellipse><ellipse rx="620" ry="176" transform="rotate(130)"></ellipse><ellipse rx="620" ry="176" transform="rotate(135)"></ellipse><ellipse rx="620" ry="176" transform="rotate(140)"></ellipse><ellipse rx="620" ry="176" transform="rotate(145)"></ellipse><ellipse rx="620" ry="176" transform="rotate(150)"></ellipse><ellipse rx="620" ry="176" transform="rotate(155)"></ellipse><ellipse rx="620" ry="176" transform="rotate(160)"></ellipse><ellipse rx="620" ry="176" transform="rotate(165)"></ellipse><ellipse rx="620" ry="176" transform="rotate(170)"></ellipse><ellipse rx="620" ry="176" transform="rotate(175)"></ellipse><ellipse rx="430" ry="250" transform="rotate(2.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(7.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(12.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(17.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(22.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(27.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(32.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(37.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(42.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(47.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(52.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(57.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(62.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(67.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(72.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(77.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(82.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(87.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(92.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(97.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(102.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(107.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(112.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(117.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(122.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(127.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(132.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(137.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(142.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(147.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(152.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(157.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(162.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(167.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(172.5)"></ellipse><ellipse rx="430" ry="250" transform="rotate(177.5)"></ellipse><circle r="620"></circle><circle r="630"></circle><circle r="250"></circle><circle r="176"></circle><circle r="60"></circle></g></svg></div></div>
 <h2 class="dsp h2 cta-h2">Tell us what you're trying to build.</h2>
-<p class="lede cta-lede">No pitch deck, no pressure. A real conversation with the two people who would do the work.</p>
+<p class="lede cta-lede">Wherever you're starting from, we'll help you figure out the next step.</p>
 <a class="pill cta-btn" href="./contact.html">Start a conversation</a>
 </section>
 </main>
 
-<footer class="site-ftr">
-<div class="ftr">
-<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="140" height="20"></a>
-<nav class="ftr-nav" aria-label="Footer"><a class="nl" href="#services">Services</a><a class="nl" href="./work-software.html">Work</a><a class="nl" href="#founders">About</a><a class="nl" href="./contact.html">Contact</a><a class="nl" href="https://zerva.us">Zerva</a></nav>
-<div class="ftr-ct"><a class="nl" href="mailto:info@divinify.io">info@divinify.io</a><a class="nl" href="tel:+16785515513">+1 678-551-5513</a></div>
+<!-- ===== FOOTER: START ===== -->
+<footer class="ft">
+<div class="ft-grid">
+<div class="ft-brand">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
+<p class="ft-loc">Atlanta, Georgia</p>
 </div>
-<div class="ftr ftr-fine">
-<span>© 2027 Divinify, LLC. Seek Excellence.</span>
-<span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span>
-<span class="ftr-soc"><a class="nl" href="https://www.instagram.com/divinify.io">Instagram</a><a class="nl" href="https://www.facebook.com/divinify.io">Facebook</a><a class="nl" href="https://www.tiktok.com/@divinify.io">TikTok</a></span>
+<div class="ft-col">
+<p class="ft-h">Contact</p>
+<a href="mailto:info@divinify.io">info@divinify.io</a>
 </div>
+<nav class="ft-col" aria-label="Footer">
+<p class="ft-h">Services</p>
+<a href="./work-software.html">Websites</a>
+<a href="./work-software.html">Software</a>
+<a href="./work-software.html">Dashboards</a>
+<a href="./work-ai.html">Automation</a>
+<a href="./work-ai.html">AI</a>
+<a href="./work-video.html">Video and social content</a>
+<a href="./contact.html">Contact</a>
+</nav>
+<div class="ft-col">
+<p class="ft-h">Follow</p>
+<div class="ft-soc">
+<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
+<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
 </footer>
+<!-- ===== FOOTER: END ===== -->
 
 </div>
-<script src="./site.js?v=1"></script>
+<script src="./site.js?v=2"></script>
 <script src="./reviews.js?v=1"></script>
 <script src="./home.js?v=2"></script>
 <script src="./day.js?v=2" defer></script>
