@@ -89,6 +89,8 @@ a.sv-also-i:hover .sv-also-n,a.sv-also-i:focus-visible .sv-also-n{color:var(--ac
 .cv-v{min-width:0}
 .cv-t{display:inline-block;margin:0;font-family:var(--body,'Archivo',system-ui,sans-serif);font-size:clamp(28px,2.6vw,36px);font-weight:700;font-stretch:112%;letter-spacing:-.015em;line-height:1.17;color:var(--accent);background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .cv-d{margin:12px auto 0;max-width:440px;font-size:18px;line-height:28px;color:#CFC8BA}
+.cv-nb{white-space:nowrap}/* keeps the second sentence on its own line */
+@media(max-width:380px){.cv-nb{white-space:normal}}
 .cv-n,.cv-s{grid-column:1 / -1;justify-self:center}
 .cv-w,.cv-e{align-self:start}
 .cv-w{grid-column:1;text-align:right}
@@ -121,7 +123,7 @@ a.sv-also-i:hover .sv-also-n,a.sv-also-i:focus-visible .sv-also-n{color:var(--ac
 .f-role{margin:8px 0 0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .f-bio{margin:16px 0 0;font-size:17px;line-height:1.6;color:#CFC8BA}
 .chips{display:flex;flex-wrap:nowrap;gap:8px;margin-top:22px}
-.chip{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 10px;border:1px solid #3A362E;border-radius:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#A8A192}
+.chip{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 8px;border:1px solid #3A362E;border-radius:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#A8A192}
 @media(max-width:1180px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Reviews (the shared card and row styles live in reviews.css) */

@@ -73,6 +73,7 @@
       '<div class="ft-col">' +
       '<p class="ft-h">Contact</p>' +
       '<a href="mailto:info@divinify.io">info@divinify.io</a>' +
+      '<a href="./contact.html">Send us a message</a>' +
       '</div>' +
       '<nav class="ft-col" aria-label="Footer">' +
       '<p class="ft-h">Services</p>' +
@@ -82,7 +83,6 @@
       '<a href="./work-ai.html">Automation</a>' +
       '<a href="./work-ai.html">AI</a>' +
       '<a href="./work-video.html">Video and social content</a>' +
-      '<a href="./contact.html">Contact</a>' +
       '</nav>' +
       '<div class="ft-col">' +
       '<p class="ft-h">Follow</p>' +
