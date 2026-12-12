@@ -41,3 +41,42 @@
 .approved-page .rv-more[hidden]{display:none}
 @media(max-width:620px){.approved-page .contact-area .interest-content{scroll-margin-top:95px}}
 @media(prefers-reduced-motion:reduce){.approved-page *, .approved-page *::before,.approved-page *::after{animation:none!important;transition:none!important}}
+
+/* Contact: continuous form, with no progressive step or divider. */
+.contact-a .contact-form .interest-group{margin-top:24px}
+.contact-a .contact-form .interest-label{font-size:14px;font-weight:400;color:#d1cabe;line-height:1.5}
+.contact-a .contact-form .interests{margin:12px 0 24px}
+.contact-a .contact-form .send-row{flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-top:30px;text-align:center}
+.contact-a .contact-form .ct-status{max-width:100%;overflow-wrap:anywhere}
+.contact-a .contact-area{padding-bottom:52px}
+.contact-a #reviews{border-top:0;padding-top:64px}
+@media(max-width:620px){.contact-a .contact-area{padding-bottom:36px}.contact-a #reviews{padding-top:48px}}
+
+/* Balance the five interest options across two full-width rows. */
+.contact-a .contact-form .interests{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.contact-a .contact-form .interest{grid-column:span 2;position:relative;min-width:0;min-height:48px;padding:12px 23px;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.contact-a .contact-form .interest:nth-child(n+4){grid-column:span 3}
+.contact-a .contact-form .interest[aria-pressed=true]::before{content:'✓';position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--gold)}
+@media(max-width:520px){
+  .contact-a .contact-form .interests{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-a .contact-form .interest,.contact-a .contact-form .interest:nth-child(n+4){grid-column:span 1;padding:10px 20px}
+  .contact-a .contact-form .interest:last-child{grid-column:1/-1}
+}
+
+/* Contact: clearly distinguish editable fields from the black page, without adding sections. */
+.contact-a .contact-form .field{align-content:start;gap:8px}
+.contact-a .contact-form .field label,.contact-a .contact-form .interest-label{color:#EDE7DA;font-weight:500;line-height:1.5}
+.contact-a .contact-form .lbl-opt{color:#B8B1A3;font-weight:400}
+.contact-a .contact-form .field .inp{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;background:#171512;border:1px solid #746958;border-radius:12px;color:#EDE7DA;font-size:16px;line-height:1.5}
+.contact-a .contact-form .field input.inp,.contact-a .contact-form .field select.inp{height:52px}
+.contact-a .contact-form .field textarea.inp{min-height:112px;resize:vertical}
+.contact-a .contact-form .field select.inp{appearance:none;-webkit-appearance:none;color-scheme:dark;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%23D9AD67' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.contact-a .contact-form .field select.inp option{background:#171512;color:#EDE7DA}
+.contact-a .contact-form .field select.inp:invalid{color:#B8B1A3}
+.contact-a .contact-form .field .inp:hover{border-color:#A28D6C;background-color:#1C1915}
+.contact-a .contact-form .field .inp:focus{border-color:var(--gold);background-color:#1C1915;outline:2px solid var(--gold);outline-offset:2px;box-shadow:none}
+.contact-a .contact-form .field .inp[aria-invalid="true"]{border-color:var(--amber)}
+.contact-a .contact-form .interest{background:#13110E;border-color:#746958;color:#EDE7DA}
+.contact-a .contact-form .interest:hover{border-color:var(--gold);background:#1C1915}
+.contact-a .contact-form .interest[aria-pressed="true"]{background:#302416;border-color:var(--gold);color:var(--champ)}
+@media(forced-colors:active){.contact-a .contact-form .field select.inp{appearance:auto;-webkit-appearance:auto;background-image:none}}

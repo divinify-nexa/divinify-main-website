@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="./site.css?v=5">
 <link rel="stylesheet" href="./header-footer.css?v=3">
 <link rel="stylesheet" href="./reviews.css?v=6">
-<link rel="stylesheet" href="./approved-pages.css?v=1">
+<link rel="stylesheet" href="./approved-pages.css?v=4">
 </head>
 <body>
 <div class="f0 page">
@@ -63,15 +63,12 @@
 <!-- ===== HEADER: END ===== -->
 
 <main class="approved-page contact-a" data-page="contact" id="contact-1"><header class="hero contact-hero"><div class="wrap"><p class="eyebrow">Contact</p><h1>Start a <span class="lit">conversation.</span></h1><p class="lead">Tell us what you’re working toward and we’ll tell you how we’d approach it.</p></div></header><section class="contact-area"><div class="wrap"><form id="contactForm" class="contact-form" action="mailto:info@divinify.io" method="post" enctype="text/plain">
-<div class="formtop"><span class="stepname">Your information</span><span class="counter">01 / 02</span></div><div class="progress" aria-hidden="true"><span></span><span></span></div>
-<div class="fields"><div class="field"><label class="lbl" for="firstName">First name</label><input class="inp" data-core="" id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstName-err" required><p class="fld-err" id="firstName-err" hidden></p></div>
-<div class="field"><label class="lbl" for="lastName">Last name</label><input class="inp" data-core="" id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastName-err" required><p class="fld-err" id="lastName-err" hidden></p></div>
-<div class="field"><label class="lbl" for="phone">Phone number</label><input class="inp" data-core="" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="fld-err" id="phone-err" hidden></p></div>
-<div class="field"><label class="lbl" for="email">Email</label><input class="inp" data-core="" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="fld-err" id="email-err" hidden></p></div></div>
-<div class="interest-reveal"><div class="interest-inner"><div class="interest-content">
-<div class="formtop"><span class="stepname">Your project</span><span class="counter">02 / 02</span></div>
+<div class="fields"><div class="field"><label class="lbl" for="firstName">First name</label><input class="inp" id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstName-err" required><p class="fld-err" id="firstName-err" hidden></p></div>
+<div class="field"><label class="lbl" for="lastName">Last name</label><input class="inp" id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastName-err" required><p class="fld-err" id="lastName-err" hidden></p></div>
+<div class="field"><label class="lbl" for="phone">Phone number</label><input class="inp" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="fld-err" id="phone-err" hidden></p></div>
+<div class="field"><label class="lbl" for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="fld-err" id="email-err" hidden></p></div></div>
 <div class="interest-group" role="group" id="interests" aria-labelledby="interests-lbl" aria-describedby="interests-err">
-<h2 id="interests-lbl">What are you looking toward?</h2><p class="subtle">Select anything you’d like help with.</p>
+<p class="interest-label" id="interests-lbl">Select anything that you’d like help with.</p>
 <div class="interests">
 <button type="button" class="interest" aria-pressed="false" data-interest="websites">Websites</button>
 <button type="button" class="interest" aria-pressed="false" data-interest="software">Software and dashboards</button>
@@ -91,8 +88,8 @@
 </select><p class="fld-err" id="engagement-err" hidden></p></div>
 <div class="field full"><label class="lbl" for="message">Message <span class="lbl-opt">(optional)</span></label><textarea class="inp" id="message" name="message" rows="4"></textarea></div></div>
 <div class="send-row"><button class="pill ct-submit" type="submit">Send message</button><p class="status ct-status" role="status" aria-live="polite"></p></div>
-</div></div></div>
-<p class="subtle formhint" style="margin-top:17px" hidden>Complete the four fields to continue.</p><div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div></form><div class="contact-bottom"><a href="mailto:info@divinify.io">info@divinify.io</a><span>Atlanta, Georgia</span></div></div></section><section id="reviews" class="sec" data-sec="reviews">
+
+<div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div></form></div></section><section id="reviews" class="sec" data-sec="reviews">
 <div class="rv-head">
 <div><p class="eyebrow">Reviews</p><h2 class="dsp h2">What clients actually say.</h2></div>
 <div class="rv-arrows"><button class="ab" type="button" aria-label="Previous reviews" data-rv="prev"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M12 4 6 10l6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="ab" type="button" aria-label="More reviews" data-rv="next"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M8 4l6 6-6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
@@ -150,7 +147,6 @@
 </div>
 <script src="./site.js?v=3"></script>
 <script src="./reviews.js?v=2"></script>
-<script src="./approved-pages.js?v=1"></script>
 <script src="./contact.js?v=4"></script>
 </body>
 </html>
