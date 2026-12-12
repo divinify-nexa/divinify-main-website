@@ -1,0 +1,17 @@
+/* Approved centered editorial story. Scoped exclusively to About. */
+.about-a .founder-intro{margin:0 0 36px}
+.about-a .story.section{padding:clamp(64px,7vw,98px) 0 32px}
+.about-a .story-wrap{max-width:860px}
+.about-a .story-intro{margin:0 auto 28px;text-align:center}
+.about-a .story-intro .eyebrow{margin:0}
+.about-a .story-intro h2{font-size:clamp(30px,3.45vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-top:14px;text-wrap:balance}
+.about-a .story-date{margin-top:13px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.about-a .story-body{display:block;max-width:800px;margin:0 auto;padding:25px 0 0;position:relative;text-align:left}
+.about-a .story-body::before{content:'';height:1px;position:absolute;left:0;right:0;top:0;background:linear-gradient(90deg,transparent,#D9AD67 50%,transparent);transform-origin:center}
+.about-a .story-body.draw::before{animation:about-story-draw 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes about-story-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.about-a .story-body>p{font-size:16px;line-height:1.65;color:#D2CABD;margin:0 0 13px;font-weight:400}
+.about-a .story-body>p.story-motto{text-align:center;margin:20px 0 17px;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.035em}
+.about-a .story-body>p.story-signoff{margin:19px 0 0;text-align:center;color:#EDE7DA;font-weight:600;font-size:14px;letter-spacing:.01em}
+@media(max-width:760px){.about-a .founder-intro{margin-bottom:28px}.about-a .story.section{padding:56px 0 20px}.about-a .story-intro{margin-bottom:21px}.about-a .story-body{padding-top:21px}.about-a .story-body>p{font-size:16px;line-height:1.65;margin-bottom:14px}.about-a .story-body>p.story-motto{margin:19px 0 16px}}
+@media(prefers-reduced-motion:reduce){.about-a .story-body.draw::before{animation:none}}
