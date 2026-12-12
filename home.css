@@ -40,7 +40,7 @@
 .dl-col::before{content:"";position:absolute;z-index:-1;left:-14%;top:50%;width:min(940px,96vw);height:620px;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(201,137,61,.11),rgba(201,137,61,0));pointer-events:none}
 
 /* Services */
-.svc{position:relative;min-height:900px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #16140F}/* was inline */
+.svc{position:relative;min-height:900px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-top:0}/* was inline */
 .bl-col{position:relative;z-index:2;width:min(880px,60vw);margin-left:auto;margin-right:clamp(0px,5.5vw,80px);padding:80px clamp(24px,5.5vw,80px);box-sizing:content-box}/* was inline */
 .lede-w{max-width:560px}/* was inline */
 .lede-c{margin-left:auto;margin-right:auto}/* was inline */
