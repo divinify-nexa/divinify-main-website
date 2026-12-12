@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="./site.css?v=5">
 <link rel="stylesheet" href="./header-footer.css?v=3">
 <link rel="stylesheet" href="./reviews.css?v=6">
-<link rel="stylesheet" href="./contact.css?v=3">
+<link rel="stylesheet" href="./approved-pages.css?v=1">
 </head>
 <body>
 <div class="f0 page">
@@ -37,7 +37,7 @@
 <header class="hd">
 <a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
 <nav class="hd-nav" aria-label="Main">
-<a class="hd-l" href="./index.html#services">Services</a>
+<a class="hd-l" href="./services.html">Services</a>
 <div class="hd-dd" data-dd="1">
 <button type="button" class="hd-l hd-ddb" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
 <div class="hd-menu">
@@ -46,77 +46,53 @@
 <a href="./work-video.html">Video production</a>
 </div>
 </div>
-<a class="hd-l" href="./index.html#founders">About</a>
+<a class="hd-l" href="./about.html">About</a>
 </nav>
 <div class="hdr-r">
 <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
 <a class="hd-cta" href="./contact.html" aria-current="page">Contact us</a>
 </div>
 <nav class="mnav" id="mnav" aria-label="Menu">
-<a href="./index.html#services">Services</a>
+<a href="./services.html">Services</a>
 <p class="mnav-lbl" id="mnav-work">Work</p>
 <div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-software.html">Software and web</a><a href="./work-ai.html">AI and automation</a><a href="./work-video.html">Video production</a></div>
-<a href="./index.html#founders">About</a>
+<a href="./about.html">About</a>
 <a class="hd-cta mnav-cta" href="./contact.html" aria-current="page">Contact us</a>
 </nav>
 </header>
 <!-- ===== HEADER: END ===== -->
 
-<main>
-<section class="sec ct-sec" aria-labelledby="ct-title">
-<div class="ct">
-
-<div class="ct-intro">
-<p class="eyebrow">Contact</p>
-<h1 class="dsp ct-h1" id="ct-title">Start a conversation.</h1>
-<p class="lede">Tell us what you're working toward and we'll tell you how we'd approach it.</p>
-<ul class="ct-lines">
-<li><a href="mailto:info@divinify.io">info@divinify.io</a></li>
-<li><span>Atlanta, Georgia</span></li>
-</ul>
-</div>
-
-<div class="ct-card" data-form-wrap>
-<form id="contactForm" class="ct-form" action="mailto:info@divinify.io" method="post" enctype="text/plain">
-<div class="fld-row">
-<div class="fld"><label class="lbl" for="firstName">First name</label><input class="inp" id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstName-err" required><p class="fld-err" id="firstName-err" hidden></p></div>
-<div class="fld"><label class="lbl" for="lastName">Last name</label><input class="inp" id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastName-err" required><p class="fld-err" id="lastName-err" hidden></p></div>
-</div>
-<div class="fld-row">
-<div class="fld"><label class="lbl" for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="fld-err" id="email-err" hidden></p></div>
-<div class="fld"><label class="lbl" for="phone">Phone number</label><input class="inp" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="fld-err" id="phone-err" hidden></p></div>
-</div>
-<div class="fld"><label class="lbl" for="company">Company <span class="lbl-opt">(optional)</span></label><input class="inp" id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-err"><p class="fld-err" id="company-err" hidden></p></div>
-<div class="fld" role="group" id="interests" aria-labelledby="interests-lbl" aria-describedby="interests-err">
-<p class="lbl" id="interests-lbl">What can we help with?</p>
-<div class="opts">
-<button type="button" class="opt" aria-pressed="false" data-interest="websites">Websites</button>
-<button type="button" class="opt" aria-pressed="false" data-interest="software">Software and dashboards</button>
-<button type="button" class="opt" aria-pressed="false" data-interest="automation">Automation and AI</button>
-<button type="button" class="opt" aria-pressed="false" data-interest="content">Video or social content</button>
-<button type="button" class="opt" aria-pressed="false" data-interest="unsure">Not sure yet</button>
+<main class="approved-page contact-a" data-page="contact" id="contact-1"><header class="hero contact-hero"><div class="wrap"><p class="eyebrow">Contact</p><h1>Start a <span class="lit">conversation.</span></h1><p class="lead">Tell us what you’re working toward and we’ll tell you how we’d approach it.</p></div></header><section class="contact-area"><div class="wrap"><form id="contactForm" class="contact-form" action="mailto:info@divinify.io" method="post" enctype="text/plain">
+<div class="formtop"><span class="stepname">Your information</span><span class="counter">01 / 02</span></div><div class="progress" aria-hidden="true"><span></span><span></span></div>
+<div class="fields"><div class="field"><label class="lbl" for="firstName">First name</label><input class="inp" data-core="" id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstName-err" required><p class="fld-err" id="firstName-err" hidden></p></div>
+<div class="field"><label class="lbl" for="lastName">Last name</label><input class="inp" data-core="" id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastName-err" required><p class="fld-err" id="lastName-err" hidden></p></div>
+<div class="field"><label class="lbl" for="phone">Phone number</label><input class="inp" data-core="" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="fld-err" id="phone-err" hidden></p></div>
+<div class="field"><label class="lbl" for="email">Email</label><input class="inp" data-core="" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="fld-err" id="email-err" hidden></p></div></div>
+<div class="interest-reveal"><div class="interest-inner"><div class="interest-content">
+<div class="formtop"><span class="stepname">Your project</span><span class="counter">02 / 02</span></div>
+<div class="interest-group" role="group" id="interests" aria-labelledby="interests-lbl" aria-describedby="interests-err">
+<h2 id="interests-lbl">What are you looking toward?</h2><p class="subtle">Select anything you’d like help with.</p>
+<div class="interests">
+<button type="button" class="interest" aria-pressed="false" data-interest="websites">Websites</button>
+<button type="button" class="interest" aria-pressed="false" data-interest="software">Software and dashboards</button>
+<button type="button" class="interest" aria-pressed="false" data-interest="automation">Automation and AI</button>
+<button type="button" class="interest" aria-pressed="false" data-interest="content">Video or social content</button>
+<button type="button" class="interest" aria-pressed="false" data-interest="unsure">Not sure yet</button>
 </div>
 <p class="fld-err" id="interests-err" hidden></p>
 </div>
-<div class="fld"><label class="lbl" for="engagement">How would you like to work together?</label>
+<div class="fields"><div class="field"><label class="lbl" for="company">Company <span class="lbl-opt">(optional)</span></label><input class="inp" id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-err"><p class="fld-err" id="company-err" hidden></p></div>
+<div class="field"><label class="lbl" for="engagement">How would you like to work together?</label>
 <select class="inp" id="engagement" name="engagement" aria-describedby="engagement-err" required>
 <option value="" disabled selected>Select one</option>
 <option>One project</option>
 <option>Ongoing partnership</option>
 <option>Not sure yet</option>
 </select><p class="fld-err" id="engagement-err" hidden></p></div>
-<div class="fld"><label class="lbl" for="message">Message <span class="lbl-opt">(optional)</span></label><textarea class="inp" id="message" name="message" rows="6"></textarea></div>
-<div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<button class="pill ct-submit" type="submit">Send message</button>
-<p class="ct-status" role="status" aria-live="polite"></p>
-</form>
-</div>
-
-</div>
-</section>
-
-<!-- Reviews: this section is copied from index.html. Keep the two copies identical. -->
-<section id="reviews" class="sec" data-sec="reviews">
+<div class="field full"><label class="lbl" for="message">Message <span class="lbl-opt">(optional)</span></label><textarea class="inp" id="message" name="message" rows="4"></textarea></div></div>
+<div class="send-row"><button class="pill ct-submit" type="submit">Send message</button><p class="status ct-status" role="status" aria-live="polite"></p></div>
+</div></div></div>
+<p class="subtle formhint" style="margin-top:17px" hidden>Complete the four fields to continue.</p><div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div></form><div class="contact-bottom"><a href="mailto:info@divinify.io">info@divinify.io</a><span>Atlanta, Georgia</span></div></div></section><section id="reviews" class="sec" data-sec="reviews">
 <div class="rv-head">
 <div><p class="eyebrow">Reviews</p><h2 class="dsp h2">What clients actually say.</h2></div>
 <div class="rv-arrows"><button class="ab" type="button" aria-label="Previous reviews" data-rv="prev"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M12 4 6 10l6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="ab" type="button" aria-label="More reviews" data-rv="next"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M8 4l6 6-6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
@@ -134,8 +110,7 @@
 <figure class="rv-card"><svg class="rv-stars" role="img" aria-label="5 out of 5 stars" viewBox="0 0 116 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9 4.8 17.7l1-5.9L1.5 7.7l5.9-.8z" transform="translate(0 0)" fill="#F5C842"></path><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9 4.8 17.7l1-5.9L1.5 7.7l5.9-.8z" transform="translate(24 0)" fill="#F5C842"></path><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9 4.8 17.7l1-5.9L1.5 7.7l5.9-.8z" transform="translate(48 0)" fill="#F5C842"></path><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9 4.8 17.7l1-5.9L1.5 7.7l5.9-.8z" transform="translate(72 0)" fill="#F5C842"></path><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9 4.8 17.7l1-5.9L1.5 7.7l5.9-.8z" transform="translate(96 0)" fill="#F5C842"></path></svg><blockquote class="rv-text">Carter and Merritt traveled to FL to film a promotional video for me, turnaround time was excellent and their work is top notch! Very professional to work with and the end product is everything I was looking for!</blockquote><button class="rv-more" type="button" aria-expanded="false" hidden>Read the full review</button><figcaption class="rv-who">Melissa Nettesheim</figcaption></figure>
 </div>
 <p class="rv-hint">Drag, scroll or use the arrows to see more reviews.</p>
-</section>
-</main>
+</section></main>
 
 <!-- ===== FOOTER: START ===== -->
 <footer class="ft">
@@ -152,12 +127,12 @@
 </div>
 <nav class="ft-col" aria-label="Footer">
 <p class="ft-h">Services</p>
-<a href="./work-software.html">Websites</a>
-<a href="./work-software.html">Software</a>
-<a href="./work-software.html">Dashboards</a>
-<a href="./work-ai.html">Automation</a>
-<a href="./work-ai.html">AI</a>
-<a href="./work-video.html">Video and social content</a>
+<a href="./services.html#websites">Websites</a>
+<a href="./services.html#software">Software</a>
+<a href="./services.html#software">Dashboards</a>
+<a href="./services.html#automation">Automation</a>
+<a href="./services.html#automation">AI</a>
+<a href="./services.html#content">Video and social content</a>
 </nav>
 <div class="ft-col">
 <p class="ft-h">Follow</p>
@@ -175,6 +150,7 @@
 </div>
 <script src="./site.js?v=3"></script>
 <script src="./reviews.js?v=2"></script>
-<script src="./contact.js?v=3"></script>
+<script src="./approved-pages.js?v=1"></script>
+<script src="./contact.js?v=4"></script>
 </body>
 </html>
