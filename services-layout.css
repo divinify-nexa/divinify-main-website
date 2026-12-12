@@ -1,0 +1,16 @@
+/* Services: three primary offerings, followed by a compact, balanced content pair. */
+.services-new .services-layout{display:block;width:min(1120px,calc(100% - 96px));margin:0 auto;padding-bottom:72px}
+.services-new .main-offers{width:100%;margin:0}
+.services-new .main-offers .example{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px)}
+.services-new .support-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;max-width:none;margin:0 auto;border-top:1px solid var(--line);padding:40px max(0px,calc((100% - 760px)/2)) 0;align-items:stretch}
+.services-new .support-services>.eyebrow,.services-new .support-services>h2{grid-column:1/-1;text-align:center;margin:0}
+.services-new .support-services>h2{font-size:clamp(23px,2.5vw,30px);margin-bottom:10px}
+.services-new .support-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;margin:0;padding:24px 18px;border-radius:12px;background:#0b0a08}
+.services-new .support-card svg{width:28px;height:28px;margin:0 0 14px}
+.services-new .support-card h3{font-size:20px;line-height:1.2;text-wrap:balance}
+.services-new .support-card p{margin:10px 0 16px;line-height:1.5}
+.services-new .support-card .textlink{margin-top:auto}
+@media(max-width:950px){.services-new .services-layout{width:calc(100% - 56px)}}
+@media(max-width:820px){.services-new .main-offers .example{grid-template-columns:1fr;gap:26px}}
+@media(max-width:620px){.services-new .services-layout{width:calc(100% - 40px);padding-bottom:44px}.services-new .support-services{padding-top:30px;gap:10px}.services-new .support-card{padding:18px 12px}.services-new .support-card h3{font-size:18px}}
+@media(max-width:430px){.services-new .support-services{grid-template-columns:1fr}.services-new .support-card{padding:20px}}
