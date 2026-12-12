@@ -76,7 +76,10 @@ const CONTACT_ENDPOINT = '';
   // Multi-select chips. They are <button>s, so Enter and Space work from the keyboard.
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      var active = chip.getAttribute('aria-pressed') !== 'true';
+      if (active && chip.getAttribute('data-interest') === 'unsure') chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      else if(active) chips.forEach(function(c){if(c.getAttribute('data-interest')==='unsure')c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed', String(active));
       if (group.getAttribute('aria-invalid') === 'true' && selected().length) setError(group, 'interests-err', '');
     });
   });

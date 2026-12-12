@@ -36,7 +36,7 @@
       '<header class="hd">' +
       '<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
       '<nav class="hd-nav" aria-label="Main">' +
-      '<a class="hd-l" href="./index.html#services">Services</a>' +
+      '<a class="hd-l" href="./services.html">Services</a>' +
       '<div class="hd-dd" data-dd="1">' +
       '<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
       '<div class="hd-menu">' +
@@ -45,17 +45,17 @@
       sub('video', 'Video production') +
       '</div>' +
       '</div>' +
-      '<a class="hd-l" href="./index.html#founders">About</a>' +
+      '<a class="hd-l" href="./about.html">About</a>' +
       '</nav>' +
       '<div class="hdr-r">' +
       '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>' +
       '<a class="hd-cta" href="./contact.html">Contact us</a>' +
       '</div>' +
       '<nav class="mnav" id="mnav" aria-label="Menu">' +
-      '<a href="./index.html#services">Services</a>' +
+      '<a href="./services.html">Services</a>' +
       '<p class="mnav-lbl is-current" id="mnav-work">Work</p>' +
       '<div class="mnav-sub" role="group" aria-labelledby="mnav-work">' + sub('software', 'Software and web') + sub('ai', 'AI and automation') + sub('video', 'Video production') + '</div>' +
-      '<a href="./index.html#founders">About</a>' +
+      '<a href="./about.html">About</a>' +
       '<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>' +
       '</nav>' +
       '</header>';
@@ -77,12 +77,12 @@
       '</div>' +
       '<nav class="ft-col" aria-label="Footer">' +
       '<p class="ft-h">Services</p>' +
-      '<a href="./work-software.html">Websites</a>' +
-      '<a href="./work-software.html">Software</a>' +
-      '<a href="./work-software.html">Dashboards</a>' +
-      '<a href="./work-ai.html">Automation</a>' +
-      '<a href="./work-ai.html">AI</a>' +
-      '<a href="./work-video.html">Video and social content</a>' +
+      '<a href="./services.html#websites">Websites</a>' +
+      '<a href="./services.html#software">Software</a>' +
+      '<a href="./services.html#software">Dashboards</a>' +
+      '<a href="./services.html#automation">Automation</a>' +
+      '<a href="./services.html#automation">AI</a>' +
+      '<a href="./services.html#content">Video and social content</a>' +
       '</nav>' +
       '<div class="ft-col">' +
       '<p class="ft-h">Follow</p>' +
