@@ -41,3 +41,13 @@
 .approved-page .rv-more[hidden]{display:none}
 @media(max-width:620px){.approved-page .contact-area .interest-content{scroll-margin-top:95px}}
 @media(prefers-reduced-motion:reduce){.approved-page *, .approved-page *::before,.approved-page *::after{animation:none!important;transition:none!important}}
+
+/* Contact: continuous form, with no progressive step or divider. */
+.contact-a .contact-form .interest-group{margin-top:24px}
+.contact-a .contact-form .interest-label{font-size:14px;font-weight:400;color:#d1cabe;line-height:1.5}
+.contact-a .contact-form .interests{margin:12px 0 24px}
+.contact-a .contact-form .send-row{flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-top:30px;text-align:center}
+.contact-a .contact-form .ct-status{max-width:100%;overflow-wrap:anywhere}
+.contact-a .contact-area{padding-bottom:52px}
+.contact-a #reviews{border-top:0;padding-top:64px}
+@media(max-width:620px){.contact-a .contact-area{padding-bottom:36px}.contact-a #reviews{padding-top:48px}}
