@@ -24,7 +24,7 @@
   transform: translate(-50%, -50%);
   width: 760px; height: 420px; max-width: 92vw;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(245,200,66,0.13) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,137,61,0.13) 0%, transparent 70%);
   pointer-events: none;
   animation: pdGlow 5s ease-in-out infinite;
 }
@@ -260,7 +260,7 @@
   border-bottom: 1px solid var(--border);
 }
 .pd-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.14); flex-shrink: 0; }
-.pd-dot:nth-child(1) { background: rgba(245,200,66,0.5); }
+.pd-dot:nth-child(1) { background: rgba(201,137,61,0.5); }
 .pd-browser-url {
   margin-left: 10px; flex: 1;
   font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.02em;

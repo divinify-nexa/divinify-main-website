@@ -30,7 +30,7 @@
 .auto-uc-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
 .auto-uc-btn.active { color: var(--bg); background: var(--accent-grad); }
 .auto-uc-btn.custom-tab.active {
-  background: rgba(245,200,66,0.10); color: var(--accent);
+  background: rgba(201,137,61,0.10); color: var(--accent);
 }
 .auto-name-row {
   display: flex; align-items: center; gap: 10px;
@@ -39,7 +39,7 @@
 .auto-name-dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(245,200,66,0.55);
+  box-shadow: 0 0 8px rgba(201,137,61,0.55);
   animation: autoLivePulse 2s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -84,27 +84,27 @@
 .auto-node:hover { transform: translate(-50%, -50%) scale(1.07); }
 .auto-node-ring {
   width: 58px; height: 58px; border-radius: 50%;
-  border: 1.5px solid rgba(245,200,66,0.18);
+  border: 1.5px solid rgba(201,137,61,0.18);
   display: flex; align-items: center; justify-content: center;
-  background: rgba(245,200,66,0.05); position: relative;
+  background: rgba(201,137,61,0.05); position: relative;
   transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 .auto-node.active .auto-node-ring, .auto-node:hover .auto-node-ring {
-  border-color: rgba(245,200,66,0.78);
-  background: rgba(245,200,66,0.13);
-  box-shadow: 0 0 26px rgba(245,200,66,0.3), 0 0 8px rgba(245,200,66,0.14);
+  border-color: rgba(201,137,61,0.78);
+  background: rgba(201,137,61,0.13);
+  box-shadow: 0 0 26px rgba(201,137,61,0.3), 0 0 8px rgba(201,137,61,0.14);
 }
 .auto-node.idle-glow .auto-node-ring {
-  border-color: rgba(245,200,66,0.38);
-  box-shadow: 0 0 12px rgba(245,200,66,0.16);
+  border-color: rgba(201,137,61,0.38);
+  box-shadow: 0 0 12px rgba(201,137,61,0.16);
 }
 .auto-node-ring::after {
   content: ''; position: absolute; inset: -9px;
-  border-radius: 50%; border: 1px solid rgba(245,200,66,0.0);
+  border-radius: 50%; border: 1px solid rgba(201,137,61,0.0);
   pointer-events: none;
 }
 .auto-node.active .auto-node-ring::after {
-  border-color: rgba(245,200,66,0.28);
+  border-color: rgba(201,137,61,0.28);
   animation: autoRingPulse 1.3s ease-out infinite;
 }
 @keyframes autoRingPulse {
@@ -142,15 +142,15 @@
 .auto-cap-node:hover { transform: translate(-50%, -50%) scale(1.08); }
 .auto-cap-ring {
   width: 50px; height: 50px; border-radius: 12px;
-  border: 1px solid rgba(245,200,66,0.16);
+  border: 1px solid rgba(201,137,61,0.16);
   display: flex; align-items: center; justify-content: center;
-  background: rgba(245,200,66,0.04); position: relative;
+  background: rgba(201,137,61,0.04); position: relative;
   transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
 .auto-cap-node:hover .auto-cap-ring, .auto-cap-node.active .auto-cap-ring {
-  border-color: rgba(245,200,66,0.65);
-  background: rgba(245,200,66,0.10);
-  box-shadow: 0 0 20px rgba(245,200,66,0.22);
+  border-color: rgba(201,137,61,0.65);
+  background: rgba(201,137,61,0.10);
+  box-shadow: 0 0 20px rgba(201,137,61,0.22);
 }
 .auto-cap-icon { font-size: 18px; line-height: 1; }
 .auto-cap-label {
@@ -168,15 +168,15 @@
 .auto-custom-center.visible { opacity: 1; }
 .auto-custom-center-ring {
   width: 80px; height: 80px; border-radius: 50%;
-  border: 1px solid rgba(245,200,66,0.22);
-  background: rgba(245,200,66,0.05);
+  border: 1px solid rgba(201,137,61,0.22);
+  background: rgba(201,137,61,0.05);
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 10px;
   animation: autoCenterPulse 3s ease-in-out infinite;
 }
 @keyframes autoCenterPulse {
-  0%,100% { box-shadow: 0 0 30px rgba(245,200,66,0.08); }
-  50%      { box-shadow: 0 0 60px rgba(245,200,66,0.18); }
+  0%,100% { box-shadow: 0 0 30px rgba(201,137,61,0.08); }
+  50%      { box-shadow: 0 0 60px rgba(201,137,61,0.18); }
 }
 .auto-custom-center-icon { font-size: 28px; }
 .auto-custom-center-label {
@@ -187,7 +187,7 @@
   position: absolute; bottom: 18px; left: 50%;
   transform: translateX(-50%) translateY(10px);
   background: rgba(10,11,11,0.95);
-  border: 1px solid rgba(245,200,66,0.22);
+  border: 1px solid rgba(201,137,61,0.22);
   border-radius: 12px; padding: 16px 22px 18px;
   width: 370px; max-width: calc(100% - 32px);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);

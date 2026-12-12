@@ -1,6 +1,6 @@
 /* The Payoff — approved Typographic Index / Precision Draw.
    All selectors and keyframes are local to this homepage section. */
-.payoff{--gold:var(--accent,#F5C842);--cream:#EDE7DA;--muted:#bbb5a9;--ease:cubic-bezier(.22,1,.36,1);box-sizing:border-box;background:#080807;color:var(--cream);font-family:Archivo,Arial,sans-serif;position:relative;isolation:isolate;max-width:1600px;margin:auto;min-height:740px;padding:70px clamp(24px,6.2vw,100px) 54px;overflow:hidden}
+.payoff{--gold:var(--accent,#D9AD67);--cream:#EDE7DA;--muted:#bbb5a9;--ease:cubic-bezier(.22,1,.36,1);box-sizing:border-box;background:#080807;color:var(--cream);font-family:Archivo,Arial,sans-serif;position:relative;isolation:isolate;max-width:1600px;margin:auto;min-height:740px;padding:70px clamp(24px,6.2vw,100px) 54px;overflow:hidden}
 .payoff *, .payoff *::before, .payoff *::after{box-sizing:border-box}
 .payoff h2,.payoff p{margin:0}
 .payoff-eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:var(--gold);font-size:11px;letter-spacing:.18em;font-weight:600}
@@ -8,6 +8,7 @@
 .payoff-head{display:grid;grid-template-columns:1.65fr 1fr;align-items:end;gap:30px}
 .payoff-head h2{font-size:clamp(42px,6.6vw,92px);font-weight:800;font-stretch:115%;line-height:.99;letter-spacing:-.045em;max-width:1000px}
 .payoff-gold{color:var(--gold)}
+.payoff-head .payoff-gold,.payoff-footer .payoff-gold{background:linear-gradient(105deg,#F0D4A0 0%,#D9AD67 48%,#C88A3D 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .payoff .payoff-lead{font-size:17px;color:#bdb7aa;line-height:1.5;max-width:500px;margin:20px 0 0}
 .payoff-list{margin-top:55px;border-top:1px solid #3c382c;position:relative;--columns:65px minmax(0,1.25fr) minmax(0,1fr) 32px;--gap:24px}
 .payoff-tile{position:relative;border-bottom:1px solid #2c2921}
@@ -21,7 +22,7 @@
 .payoff-toggle::after{transform:rotate(90deg)}
 .payoff-tile.is-active .payoff-toggle{transform:rotate(45deg);background:#302509;border-color:#76622c}
 .payoff-tile.is-active .payoff-result,.payoff-tile.is-active .payoff-number{color:var(--gold)}
-.payoff-tile::after{content:'';position:absolute;height:1px;left:0;right:0;bottom:-1px;pointer-events:none;background:linear-gradient(90deg,var(--gold),#f5c84200 75%);transform:scaleX(0);transform-origin:left;transition:transform .75s var(--ease)}
+.payoff-tile::after{content:'';position:absolute;height:1px;left:0;right:0;bottom:-1px;pointer-events:none;background:linear-gradient(90deg,var(--gold),#D9AD6700 75%);transform:scaleX(0);transform-origin:left;transition:transform .75s var(--ease)}
 .payoff-tile.is-active::after,.payoff-tile:focus-within::after{transform:scaleX(1)}
 @media(hover:hover){
   .payoff-tile:hover::after{transform:scaleX(1)}
@@ -32,7 +33,7 @@
 .payoff-detail-inner{min-height:0;overflow:hidden;display:grid;grid-template-columns:var(--columns);column-gap:var(--gap)}
 .payoff-detail{grid-column:2/4;font-size:13px;line-height:1.5;color:#d6c89f;padding:0 0 24px}
 .payoff-tile.is-active .payoff-detail-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
-.payoff-draw-rule{position:absolute;bottom:-1px;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--gold),#f5c842a0 55%,#f5c84210 100%);opacity:0;transform-origin:left;z-index:2}
+.payoff-draw-rule{position:absolute;bottom:-1px;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--gold),#D9AD67a0 55%,#D9AD6710 100%);opacity:0;transform-origin:left;z-index:2}
 .payoff-footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .payoff-footer strong{font-size:16px}
 .payoff-small{font-size:13px;line-height:1.55;color:#a39c8f;text-align:right}

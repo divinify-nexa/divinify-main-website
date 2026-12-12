@@ -1,7 +1,7 @@
 /* Divinify 2027: header, mobile menu and footer. Loaded on every page.
    Self-contained: it sets its own font, colours and box sizing, so it looks the same
    on the new pages (site.css) and on the work and project pages (work.css). */
-.hd,.ft{--accent:#F5C842;--accent-grad:linear-gradient(135deg,#F5C842 0%,#E8960A 100%);font-family:'Archivo',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;color:#EDE7DA;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+.hd,.ft{--accent:#D9AD67;--accent-grad:linear-gradient(135deg,#F5C842 0%,#E8960A 100%);font-family:'Archivo',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;color:#EDE7DA;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
 .hd,.hd *,.ft,.ft *{box-sizing:border-box}
 .hd a,.ft a{text-decoration:none}
 
@@ -62,7 +62,7 @@ nav.ft-col{grid-column:2 / span 2;grid-row:1;min-width:0}
 .ft-col>a:hover{color:#F7F2E8}
 .ft-soc{display:flex;gap:12px;margin-top:12px}
 .ft-soc a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #26221A;border-radius:11px;color:#B8B1A3;transition:color .2s ease,border-color .2s ease,transform .2s ease}
-.ft-soc a:hover{color:var(--accent);border-color:rgba(245,200,66,.5);transform:translateY(-2px)}
+.ft-soc a:hover{color:var(--accent);border-color:rgba(201,137,61,.5);transform:translateY(-2px)}
 .ft-soc svg{width:19px;height:19px}
 .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:34px;padding-top:22px;border-top:1px solid #16140F;font-size:13px;letter-spacing:.04em;color:#8F897D}
 
