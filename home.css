@@ -24,10 +24,11 @@
 .dl-x svg{display:block;width:100%;height:100%}
 .dl-face{background:radial-gradient(closest-side,rgba(201,137,61,.07),transparent 72%),conic-gradient(from calc(var(--sheen)*1deg + 200deg),#1c170d,#030302 8%,#1f1a10 17%,#040403 25%,#17130b 33%,#030302 42%,#221c11 50%,#040403 58%,#19150c 67%,#030302 75%,#1f1a10 83%,#040403 92%,#1c170d);box-shadow:0 0 0 1px rgba(201,137,61,.45),0 0 140px rgba(201,137,61,.13),inset 0 0 120px #000}
 .dl-r1{transform:rotate(calc(var(--turn)*1deg))}
-.dl-r2{transform:rotate(calc(var(--turn)*-.7deg))}
+/* Counter-rotate the core-values ring at the outer ring's exact speed; keep its starting angle. */
+.dl-r2{transform:rotate(calc(27deg - var(--turn)*1deg))}
 .dl-r3{transform:rotate(calc(var(--turn)*1.5deg))}
 .dl-s{animation:spin 900s linear infinite}
-.dl-sr{animation:spin 600s linear infinite reverse}
+.dl-sr{animation:none}
 .hero{position:relative;min-height:clamp(700px,62.5vw,940px);padding-top:76px;box-sizing:border-box;display:flex;flex-direction:column}/* was inline */
 .dl-idx-line{position:absolute;left:0;top:50%;width:50%;height:1px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 3%,rgba(201,137,61,.2) 100%)}/* was inline */
 .dl-col{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:min(620px,44vw);padding:24px clamp(24px,5.5vw,80px) 32px;box-sizing:content-box}/* was inline */
