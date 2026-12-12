@@ -28,7 +28,7 @@ textarea.inp{min-height:160px;padding:14px 16px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opt{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3A362E;border-radius:6px;background:none;color:#CFC8BA;font-family:inherit;font-size:15px;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
 .opt:hover{border-color:var(--accent);color:#EDE7DA}
-.opt[aria-pressed="true"]{border-color:var(--accent);background:rgba(245,200,66,.11);color:#EDE7DA}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:rgba(201,137,61,.11);color:#EDE7DA}
 
 .ct-submit{margin-top:30px;border:0;font-family:inherit;cursor:pointer}
 .ct-submit:disabled{opacity:.7;cursor:progress}

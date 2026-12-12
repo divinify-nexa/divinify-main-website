@@ -49,7 +49,7 @@
   function videoVisual() {
     return '<div class="card-visual"><div class="visual-video">' +
       '<span class="play-btn">' +
-        '<svg viewBox="0 0 24 24" fill="#f5c842" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+        '<svg viewBox="0 0 24 24" fill="#D9AD67" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
       '</span>' +
     '</div></div>';
   }
@@ -64,7 +64,7 @@
       '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" decoding="async">' +
       (logo ? '' : '<span class="visual-shade" aria-hidden="true"></span>') +
       (withPlay
-        ? '<span class="play-btn"><svg viewBox="0 0 24 24" fill="#f5c842" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
+        ? '<span class="play-btn"><svg viewBox="0 0 24 24" fill="#D9AD67" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'
         : '') +
     '</div>';
   }

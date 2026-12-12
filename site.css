@@ -1,6 +1,6 @@
 /* Divinify 2027: shared base, type and buttons for index.html and contact.html.
    The header, mobile menu and footer live in header-footer.css, which every page loads. */
-:root{--accent:#F5C842;--accent-2:#E8960A;--accent-grad:linear-gradient(135deg,#F5C842 0%,#E8960A 100%)}/* same accent as work.css */
+:root{--accent:#D9AD67;--accent-2:#C88A3D;--accent-grad:linear-gradient(135deg,#F5C842 0%,#E8960A 100%)}/* same accent as work.css */
 html{scroll-behavior:smooth}
 body{margin:0;background:#000}
 [data-sec],section[id]{scroll-margin-top:76px}

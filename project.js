@@ -11,7 +11,7 @@
 
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
   var ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
-  var PLAY = '<svg viewBox="0 0 24 24" fill="#f5c842" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" fill="#D9AD67" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -194,7 +194,7 @@
 
   // Interface schematics — stand-ins until real screenshots are dropped
   // into each feature's `image`. Drawn dark-on-dark with accent highlights.
-  var ACC = '#f5c842';
+  var ACC = '#D9AD67';
   function rect(x, y, w, h, r, fill, stroke) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) +
       '" fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '"' : '') + '/>';
@@ -228,7 +228,7 @@
       var funnel = '';
       var ws = [320, 250, 180, 110], fy = 150;
       ws.forEach(function (w, i) {
-        funnel += rect(40 + (320 - w) / 2, fy + i * 30, w, 20, 4, i === 0 ? ACC : 'rgba(245,200,66,' + (0.5 - i * 0.1) + ')');
+        funnel += rect(40 + (320 - w) / 2, fy + i * 30, w, 20, 4, i === 0 ? ACC : 'rgba(201,137,61,' + (0.5 - i * 0.1) + ')');
       });
       var sidebar = rect(400, 140, 280, 270, 12, PANEL, LINE) + rect(420, 162, 120, 8, 3, INK2) +
         lines(420, 188, 240, 6, 34, INK);
@@ -244,7 +244,7 @@
           out += rect(x + 14, 74 + k * 86, 122, 72, 8, 'rgba(255,255,255,0.03)', LINE) +
             rect(x + 26, 92 + k * 86, 60, 7, 3, INK2) +
             rect(x + 26, 108 + k * 86, 92, 5, 2.5, INK) +
-            rect(x + 26, 124 + k * 86, 30, 12, 6, i === 3 ? 'rgba(245,200,66,0.5)' : INK);
+            rect(x + 26, 124 + k * 86, 30, 12, 6, i === 3 ? 'rgba(201,137,61,0.5)' : INK);
         }
       });
       return svgWrap(out);
@@ -276,7 +276,7 @@
         var col = i % 7, row = Math.floor(i / 7);
         var x = 60 + col * 86, y = 76 + row * 80;
         cells += rect(x, y, 70, 66, 8, 'rgba(255,255,255,0.02)', LINE) + rect(x + 10, y + 10, 16, 6, 3, INK);
-        if (events[i]) cells += rect(x + 10, y + 30, 50, 14, 4, i % 3 ? 'rgba(245,200,66,0.55)' : INK2);
+        if (events[i]) cells += rect(x + 10, y + 30, 50, 14, 4, i % 3 ? 'rgba(201,137,61,0.55)' : INK2);
       }
       return svgWrap(grid + heads + cells);
     },
@@ -284,7 +284,7 @@
       var win = rect(120, 40, 480, 360, 14, PANEL, LINE);
       var head = rect(120, 40, 480, 56, 14, 'rgba(255,255,255,0.03)') + rect(146, 62, 140, 10, 4, INK2);
       var toField = rect(146, 118, 428, 34, 8, 'rgba(255,255,255,0.03)', LINE) + rect(166, 130, 120, 8, 4, INK);
-      var chip = rect(146, 166, 110, 24, 12, 'rgba(245,200,66,0.16)', 'rgba(245,200,66,0.4)') + rect(162, 174, 70, 7, 3, ACC);
+      var chip = rect(146, 166, 110, 24, 12, 'rgba(201,137,61,0.16)', 'rgba(201,137,61,0.4)') + rect(162, 174, 70, 7, 3, ACC);
       var body = lines(146, 210, 428, 5, 26, INK);
       var send = rect(474, 346, 100, 34, 8, ACC) + rect(500, 358, 48, 9, 4, '#0b0b0b');
       return svgWrap(win + head + toField + chip + body + send);

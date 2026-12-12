@@ -14,11 +14,11 @@
   --text:       #eeeef0;
   --sub:        rgba(238,238,240,0.44);
   --dim:        rgba(238,238,240,0.22);
-  --accent:     #f5c842;
-  --accent-2:   #e8960a;
-  --accent-dim: rgba(245,200,66,0.11);
-  --accent-glow:rgba(245,200,66,0.20);
-  --accent-grad: linear-gradient(135deg, #f5c842 0%, #e8960a 100%);
+  --accent:     #D9AD67;
+  --accent-2:   #C88A3D;
+  --accent-dim: rgba(201,137,61,0.11);
+  --accent-glow:rgba(201,137,61,0.20);
+  --accent-grad: linear-gradient(135deg,#F5C842 0%,#E8960A 100%);
 }
 
 html { scroll-behavior: smooth; }
@@ -100,7 +100,7 @@ body {
   height: 460px;
   max-width: 90vw;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(245,200,66,0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,137,61,0.12) 0%, transparent 70%);
   pointer-events: none;
   animation: glowPulse 5s ease-in-out infinite;
 }
@@ -115,7 +115,7 @@ body {
   width: 160%;
   bottom: 8%;
   height: 38px;
-  background: linear-gradient(90deg, transparent 12%, rgba(232,150,10,0.10) 50%, transparent 88%);
+  background: linear-gradient(90deg, transparent 12%, rgba(181,111,42,0.10) 50%, transparent 88%);
   pointer-events: none;
   z-index: 0;
   filter: blur(16px);
@@ -177,7 +177,7 @@ body {
 .work-filter-btn.is-active {
   color: var(--bg);
   background: var(--accent-grad);
-  box-shadow: 0 6px 18px rgba(245,200,66,0.22);
+  box-shadow: 0 6px 18px rgba(201,137,61,0.22);
 }
 
 /* ─── PROJECT GRID ─── */
@@ -253,7 +253,7 @@ body {
   width: 62%; height: 86%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(245,200,66,0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,137,61,0.12) 0%, transparent 70%);
   pointer-events: none; z-index: 0;
 }
 
@@ -261,7 +261,7 @@ body {
 .visual-video {
   width: 100%; height: 100%;
   background:
-    radial-gradient(120% 90% at 70% 20%, rgba(245,200,66,0.16) 0%, transparent 55%),
+    radial-gradient(120% 90% at 70% 20%, rgba(201,137,61,0.16) 0%, transparent 55%),
     linear-gradient(135deg, #16130c 0%, #0c0d0d 60%, #0a0b0b 100%);
   display: flex; align-items: center; justify-content: center;
   position: relative;
@@ -296,7 +296,7 @@ body {
 /* Logo / wordmark thumbnail — centered and contained on a soft glow */
 .card-visual--logo {
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at center, rgba(245,200,66,0.07) 0%, var(--bg-lift2) 68%);
+  background: radial-gradient(ellipse at center, rgba(201,137,61,0.07) 0%, var(--bg-lift2) 68%);
 }
 .card-visual--logo img {
   width: auto; height: auto;
@@ -347,7 +347,7 @@ body {
   display: flex;
   padding: 16px 16px 0;
   background:
-    radial-gradient(120% 100% at 50% 0%, rgba(245,200,66,0.06) 0%, transparent 62%),
+    radial-gradient(120% 100% at 50% 0%, rgba(201,137,61,0.06) 0%, transparent 62%),
     var(--bg-lift2);
 }
 .browser-frame {
@@ -463,7 +463,7 @@ body {
   transform: translate(-50%, -50%);
   width: 600px; height: 400px; max-width: 90vw;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(245,200,66,0.10) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,137,61,0.10) 0%, transparent 70%);
   pointer-events: none;
 }
 #work-cta .inner { position: relative; z-index: 1; }

@@ -28,10 +28,10 @@ function draw() {
   X0 = pad; X1 = W - pad; YB = H - (small ? 34 : 44); PEAK = small ? 30 : 46; YC = 2 * PEAK - YB;
   svg.textContent = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   var defs = mk('defs', { });
-  var g1 = mk('radialGradient', { id: 'dp-sun' }, defs); mk('stop', { offset: '0', 'stop-color': '#F5C842', 'stop-opacity': '.3' }, g1); mk('stop', { offset: '1', 'stop-color': '#F5C842', 'stop-opacity': '0' }, g1);
-  var g2 = mk('radialGradient', { id: 'dp-dawn' }, defs); mk('stop', { offset: '0', 'stop-color': '#E8960A', 'stop-opacity': '.5' }, g2); mk('stop', { offset: '1', 'stop-color': '#E8960A', 'stop-opacity': '0' }, g2);
+  var g1 = mk('radialGradient', { id: 'dp-sun' }, defs); mk('stop', { offset: '0', 'stop-color': '#D9AD67', 'stop-opacity': '.3' }, g1); mk('stop', { offset: '1', 'stop-color': '#D9AD67', 'stop-opacity': '0' }, g1);
+  var g2 = mk('radialGradient', { id: 'dp-dawn' }, defs); mk('stop', { offset: '0', 'stop-color': '#C88A3D', 'stop-opacity': '.5' }, g2); mk('stop', { offset: '1', 'stop-color': '#C88A3D', 'stop-opacity': '0' }, g2);
   var cp = mk('clipPath', { id: 'dp-above' }, defs); mk('rect', { x: 0, y: 0, width: W, height: YB }, cp);
-  var g3 = mk('linearGradient', { id: 'dp-air', x1: 0, y1: 1, x2: 0, y2: 0 }, defs); mk('stop', { offset: '0', 'stop-color': '#F5C842', 'stop-opacity': '.11' }, g3); mk('stop', { offset: '1', 'stop-color': '#F5C842', 'stop-opacity': '0' }, g3);
+  var g3 = mk('linearGradient', { id: 'dp-air', x1: 0, y1: 1, x2: 0, y2: 0 }, defs); mk('stop', { offset: '0', 'stop-color': '#D9AD67', 'stop-opacity': '.11' }, g3); mk('stop', { offset: '1', 'stop-color': '#D9AD67', 'stop-opacity': '0' }, g3);
   G.air = mk('rect', { x: 0, y: 0, width: W, height: YB, fill: 'url(#dp-air)' });
   G.stars = mk('g', { });
   STARS.forEach(function (s, i) { mk('circle', { cx: (s[0] * W).toFixed(1), cy: (s[1] * YB).toFixed(1), r: s[2], fill: '#EDE7DA', 'class': i % 3 === 0 ? 'dp-star' : '', style: 'animation-delay:' + (i * .37).toFixed(2) + 's' }, G.stars); });
@@ -39,8 +39,8 @@ function draw() {
   G.dawnWrap = mk('g', { 'class': 'dp-dawn' }, sky);
   G.dawn = mk('ellipse', { cy: YB, rx: Math.max(150, W * .2), ry: small ? 56 : 84, fill: 'url(#dp-dawn)' }, G.dawnWrap);
   G.glow = mk('circle', { r: small ? 90 : 170, fill: 'url(#dp-sun)' }, sky);
-  mk('path', { d: 'M' + X0 + ' ' + YB + 'Q' + (W / 2) + ' ' + YC + ' ' + X1 + ' ' + YB, fill: 'none', stroke: '#F5C842', 'stroke-width': 1.2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: .5 });
-  G.trail = mk('path', { d: '', fill: 'none', stroke: '#F5C842', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+  mk('path', { d: 'M' + X0 + ' ' + YB + 'Q' + (W / 2) + ' ' + YC + ' ' + X1 + ' ' + YB, fill: 'none', stroke: '#D9AD67', 'stroke-width': 1.2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: .5 });
+  G.trail = mk('path', { d: '', fill: 'none', stroke: '#D9AD67', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
   mk('path', { d: 'M' + (X0 - pad * .6) + ' ' + YB + 'H' + (X1 + pad * .6), stroke: '#3A362E', 'stroke-width': 1, fill: 'none' });
   HOURS.forEach(function (h) {
     if (small && !h[2]) return;
@@ -57,7 +57,7 @@ function draw() {
     return g;
   });
   var body = mk('g', { 'clip-path': 'url(#dp-above)' });
-  G.halo = mk('circle', { r: small ? 20 : 27, fill: '#F5C842' }, body);
+  G.halo = mk('circle', { r: small ? 20 : 27, fill: '#D9AD67' }, body);
   G.disc = mk('circle', { r: small ? 10 : 13 }, body);
   G.shade = mk('circle', { r: small ? 9 : 12, fill: '#0A0908' }, body);
   place(cur); marks();

@@ -88,12 +88,12 @@
       const ax=a.x*r.width,ay=a.y*r.height,bx=b.x*r.width,by=b.y*r.height,mx=(ax+bx)/2;
       const d=`M ${ax} ${ay} C ${mx} ${ay}, ${mx} ${by}, ${bx} ${by}`;
       const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-      path.setAttribute('d',d); path.setAttribute('stroke','rgba(245,200,66,0.12)');
+      path.setAttribute('d',d); path.setAttribute('stroke','rgba(201,137,61,0.12)');
       path.setAttribute('stroke-width','1.5'); path.setAttribute('fill','none');
       path.setAttribute('stroke-dasharray','5 5'); path.id=`aedge-${i}`;
       svg.appendChild(path);
       const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      dot.setAttribute('r','4.5'); dot.setAttribute('fill','#f5c842');
+      dot.setAttribute('r','4.5'); dot.setAttribute('fill','#D9AD67');
       dot.setAttribute('filter','url(#autoGlow)'); dot.setAttribute('opacity','0');
       dot.id=`adot-${i}`; svg.appendChild(dot);
     }
@@ -107,10 +107,10 @@
       const ex=cap.x*r.width, ey=cap.y*r.height;
       const line = document.createElementNS('http://www.w3.org/2000/svg','line');
       line.setAttribute('x1',cx);line.setAttribute('y1',cy);line.setAttribute('x2',ex);line.setAttribute('y2',ey);
-      line.setAttribute('stroke','rgba(245,200,66,0.08)');line.setAttribute('stroke-width','1');
+      line.setAttribute('stroke','rgba(201,137,61,0.08)');line.setAttribute('stroke-width','1');
       line.setAttribute('stroke-dasharray','3 6');line.id=`aspoke-${i}`;svg.appendChild(line);
       const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      dot.setAttribute('r','3.5');dot.setAttribute('fill','#f5c842');
+      dot.setAttribute('r','3.5');dot.setAttribute('fill','#D9AD67');
       dot.setAttribute('filter','url(#autoGlow)');dot.setAttribute('opacity','0');
       dot.id=`acdot-${i}`;svg.appendChild(dot);
     });
@@ -159,13 +159,13 @@
       const ax=a.x*r.width,ay=a.y*r.height,bx=b.x*r.width,by=b.y*r.height,mx=(ax+bx)/2;
       const dot=document.getElementById(`adot-${i}`),edge=document.getElementById(`aedge-${i}`);
       if(!dot){resolve();return;}
-      edge.setAttribute('stroke','rgba(245,200,66,0.30)');dot.setAttribute('opacity','1');
+      edge.setAttribute('stroke','rgba(201,137,61,0.30)');dot.setAttribute('opacity','1');
       const start=performance.now();
       function tick(now){
         const t=Math.min((now-start)/dur,1),e=t<0.5?2*t*t:-1+(4-2*t)*t,u=1-e;
         dot.setAttribute('cx',u*u*u*ax+3*u*u*e*mx+3*u*e*e*mx+e*e*e*bx);
         dot.setAttribute('cy',u*u*u*ay+3*u*u*e*ay+3*u*e*e*by+e*e*e*by);
-        if(t<1){requestAnimationFrame(tick);}else{dot.setAttribute('opacity','0');edge.setAttribute('stroke','rgba(245,200,66,0.12)');resolve();}
+        if(t<1){requestAnimationFrame(tick);}else{dot.setAttribute('opacity','0');edge.setAttribute('stroke','rgba(201,137,61,0.12)');resolve();}
       }
       requestAnimationFrame(tick);
     });
@@ -177,13 +177,13 @@
       const cx=CAP_CENTER.x*r.width,cy=CAP_CENTER.y*r.height,ex=cap.x*r.width,ey=cap.y*r.height;
       const dot=document.getElementById(`acdot-${i}`),spoke=document.getElementById(`aspoke-${i}`);
       if(!dot){resolve();return;}
-      spoke.setAttribute('stroke','rgba(245,200,66,0.25)');dot.setAttribute('opacity','1');
+      spoke.setAttribute('stroke','rgba(201,137,61,0.25)');dot.setAttribute('opacity','1');
       const sx=fromCenter?cx:ex,sy=fromCenter?cy:ey,dx=fromCenter?ex:cx,dy=fromCenter?ey:cy;
       const start=performance.now();
       function tick(now){
         const t=Math.min((now-start)/dur,1),e=t<0.5?2*t*t:-1+(4-2*t)*t;
         dot.setAttribute('cx',sx+(dx-sx)*e);dot.setAttribute('cy',sy+(dy-sy)*e);
-        if(t<1){requestAnimationFrame(tick);}else{dot.setAttribute('opacity','0');spoke.setAttribute('stroke','rgba(245,200,66,0.08)');resolve();}
+        if(t<1){requestAnimationFrame(tick);}else{dot.setAttribute('opacity','0');spoke.setAttribute('stroke','rgba(201,137,61,0.08)');resolve();}
       }
       requestAnimationFrame(tick);
     });
@@ -243,7 +243,7 @@
       AUTO_CASES[currentCase].nodes.forEach(n=>nodeEls[n.id]&&nodeEls[n.id].classList.remove('active','visited','idle-glow'));
       AUTO_CASES[currentCase].nodes.forEach((_,i)=>{
         const e=document.getElementById(`aedge-${i}`),d=document.getElementById(`adot-${i}`);
-        if(e)e.setAttribute('stroke','rgba(245,200,66,0.12)');if(d)d.setAttribute('opacity','0');
+        if(e)e.setAttribute('stroke','rgba(201,137,61,0.12)');if(d)d.setAttribute('opacity','0');
       });
     }
     statusDot.className='auto-status-dot';statusText.className='auto-status-text';
