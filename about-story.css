@@ -1,4 +1,5 @@
-/* Approved centered editorial story. Scoped exclusively to About. */
+/* About page story: six short chapter cards down a gold timeline, so it can be skimmed.
+   The paragraphs are the approved story text. Scoped exclusively to About. */
 .about-a .founder-intro{margin:0 0 36px}
 .about-a .story.section{padding:clamp(64px,7vw,98px) 0 32px}
 .about-a .story-wrap{max-width:860px}
@@ -6,12 +7,21 @@
 .about-a .story-intro .eyebrow{margin:0}
 .about-a .story-intro h2{font-size:clamp(30px,3.45vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-top:14px;text-wrap:balance}
 .about-a .story-date{margin-top:13px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.about-a .story-body{display:block;max-width:800px;margin:0 auto;padding:25px 0 0;position:relative;text-align:left}
+.about-a .story-body{display:grid;gap:16px;max-width:800px;margin:0 auto;padding:34px 0 0 46px;position:relative;text-align:left}
 .about-a .story-body::before{content:'';height:1px;position:absolute;left:0;right:0;top:0;background:linear-gradient(90deg,transparent,#D9AD67 50%,transparent);transform-origin:center}
 .about-a .story-body.draw::before{animation:about-story-draw 1.15s cubic-bezier(.22,1,.36,1) both}
 @keyframes about-story-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.about-a .story-body>p{font-size:16px;line-height:1.65;color:#D2CABD;margin:0 0 13px;font-weight:400}
-.about-a .story-body>p.story-motto{text-align:center;margin:20px 0 17px;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.035em}
-.about-a .story-body>p.story-signoff{margin:19px 0 0;text-align:center;color:#EDE7DA;font-weight:600;font-size:14px;letter-spacing:.01em}
-@media(max-width:760px){.about-a .founder-intro{margin-bottom:28px}.about-a .story.section{padding:56px 0 20px}.about-a .story-intro{margin-bottom:21px}.about-a .story-body{padding-top:21px}.about-a .story-body>p{font-size:16px;line-height:1.65;margin-bottom:14px}.about-a .story-body>p.story-motto{margin:19px 0 16px}}
+/* The line the chapters hang on, and a dot for each one. */
+.about-a .story-body::after{content:'';position:absolute;left:11px;top:72px;bottom:44px;width:1px;background:linear-gradient(#D9AD67,#5a4a30 72%,transparent)}
+.about-a .story-card{position:relative;min-width:0;padding:28px 30px;border:1px solid #2a251d;border-radius:16px;background:#0b0a08}
+.about-a .story-card::before{content:'';position:absolute;left:-41px;top:30px;width:13px;height:13px;border:1.5px solid #D9AD67;border-radius:50%;background:#0b0a08;box-shadow:0 0 0 5px #000}
+.about-a .story-card .story-k{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.15em;line-height:1.4;color:var(--gold)}
+.about-a .story-card h3{margin:0 0 12px;font-size:clamp(22px,2.1vw,27px);font-weight:800;line-height:1.1;letter-spacing:-.035em;color:#EDE7DA}
+.about-a .story-card p{margin:0;font-size:16px;line-height:1.65;font-weight:400;color:#D2CABD}
+.about-a .story-card p+p{margin-top:13px}
+.about-a .story-feature{border-color:#5a4a30;background:radial-gradient(ellipse at 50% 0,rgba(201,137,61,.16),transparent 68%),#0b0a08}
+.about-a .story-feature::before{background:#D9AD67}
+.about-a .story-card p.story-motto{margin:20px 0 18px;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.04em}
+.about-a .story-card p.story-signoff{margin-top:20px;color:#EDE7DA;font-weight:600;font-size:14px;letter-spacing:.01em}
+@media(max-width:760px){.about-a .founder-intro{margin-bottom:28px}.about-a .story.section{padding:56px 0 20px}.about-a .story-intro{margin-bottom:21px}.about-a .story-body{gap:14px;padding:26px 0 0 30px}.about-a .story-body::after{left:6px;top:58px}.about-a .story-card{padding:22px 20px}.about-a .story-card::before{left:-30px;top:24px}}
 @media(prefers-reduced-motion:reduce){.about-a .story-body.draw::before{animation:none}}
