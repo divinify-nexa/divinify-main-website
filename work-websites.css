@@ -11,13 +11,11 @@
 .work-web .ww-get h3{margin:0 0 10px;font-size:clamp(20px,1.9vw,24px);font-weight:750;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
 .work-web .ww-get p{margin:0;font-size:16px;line-height:1.6;color:#D2CABD}
 
-/* Recent work: five equal cards. Three across on wide screens (the last row centred),
+/* Recent work: equal cards, display only (they are not links). Three across on wide screens,
    two across on mid screens, one on phones. */
 .work-web .ww-work-in{width:min(1300px,calc(100% - 96px));margin:auto}
 .work-web .ww-grid{--ww-gap:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ww-gap)}
-.work-web .ww-card{display:flex;flex-direction:column;flex:0 0 calc((100% - 2 * var(--ww-gap)) / 3);min-width:0;border:1px solid #2a251d;border-radius:18px;background:#0b0a08;color:inherit;text-decoration:none;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
-.work-web .ww-card:hover,.work-web .ww-card:focus-visible{border-color:#8a6a3c;transform:translateY(-3px)}
-.work-web .ww-card:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.work-web .ww-card{display:flex;flex-direction:column;flex:0 0 calc((100% - 2 * var(--ww-gap)) / 3);min-width:0;border:1px solid #2a251d;border-radius:18px;background:#0b0a08;overflow:hidden}
 .work-web .ww-shot{position:relative;padding:14px 14px 0;background:radial-gradient(ellipse at 50% 0,rgba(201,137,61,.12),transparent 70%),#0f0d0a}
 .work-web .ww-frame{border:1px solid #332d23;border-bottom:0;border-radius:10px 10px 0 0;background:#14110d;overflow:hidden}
 .work-web .ww-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 11px}
@@ -29,13 +27,9 @@
 .work-web .ww-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px;border-top:1px solid #2a251d}
 .work-web .ww-body h3{margin:0 0 10px;font-size:clamp(20px,1.9vw,24px);font-weight:750;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
 .work-web .ww-body p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
-.work-web .ww-go{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:20px;font-size:15px;color:var(--gold);transition:gap .3s}
-.work-web .ww-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.work-web .ww-card:hover .ww-go,.work-web .ww-card:focus-visible .ww-go{gap:16px}
 
 @media(prefers-reduced-motion:reduce){
-.work-web .ww-card,.work-web .ww-go,.work-web .ww-get{transition:none}
-.work-web .ww-card:hover,.work-web .ww-card:focus-visible{transform:none}
+.work-web .ww-get{transition:none}
 }
 @media(max-width:1180px){
 .work-web .ww-card{flex-basis:calc((100% - var(--ww-gap)) / 2)}
