@@ -142,6 +142,22 @@ window.PROJECTS = [
     benefit: "The warmer, more human presence builds immediate trust with recruits — making the organization feel like a place people want to belong, and lifting recruiting conversions."
   },
   {
+    slug: 'commercial-real-estate-site', name: 'Commercial Real Estate Site', category: 'website', tag: 'Web Development',
+    description: "Complete website rebuild for a commercial real estate brokerage, designed with a bright, premium feel that positions the firm as a leader in its markets. Modern, minimal, and built around one clear next step.",
+    action: 'web', layout: 'web', page: 'commercial-real-estate-site', href: 'commercial-real-estate-site.html',
+    liveUrl: 'https://taillefer-commercial-group-website.vercel.app/',
+    screenshot: './Assets/web/web-commercial.jpg', screenshotMobile: './Assets/web/web-commercial-m.jpg',
+    mobileShots: ['./Assets/web/web-commercial-m.jpg'],
+    summary: 'A bright, premium rebuild that positions a multi-market brokerage as an industry leader.',
+    client: 'A commercial-only real estate brokerage based in metro Atlanta, with brokers in seven markets across four states.',
+    services: ['Web Design', 'Development', 'Responsive Build', 'Interactive Map', 'Brand Direction'],
+    overview: [
+      "We rebuilt the firm's templated site as a fully custom one: bright, minimal and detailed, in the colors the brand already owned.",
+      "An interactive markets map shows each office and the brokers behind it, current listings sit one click away, and every page points to the same next step: call the team."
+    ],
+    benefit: "The new site presents the brokerage as an established, multi-market leader, and makes it simple for buyers, sellers, tenants and landlords to reach the right broker."
+  },
+  {
     slug: 'sales-team-site-refresh', name: 'Sales Team Site Refresh', category: 'website', tag: 'Web Development',
     description: "Full website refresh for a high-performing direct sales team, built to feel inviting and polished while balancing personality with professionalism. Sleek, inviting, and modern.",
     action: 'web', layout: 'web', page: 'sales-team-site-refresh', href: 'sales-team-site-refresh.html',
