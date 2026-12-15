@@ -94,7 +94,7 @@ window.PROJECTS = [
      what / why and mobile screenshots. `liveUrl` powers the "Visit live site"
      button on that page. */
   {
-    slug: 'construction-brand-site', name: 'Construction Brand Site', category: 'software', tag: 'Web Development',
+    slug: 'construction-brand-site', name: 'Construction Brand Site', category: 'website', tag: 'Web Development',
     description: "Complete new website build for a residential and commercial construction company, designed for a premium, professional feel that positions them as a serious market competitor. Clean, credible, and expertise-forward.",
     action: 'web', layout: 'web', page: 'construction-brand-site', href: 'construction-brand-site.html',
     liveUrl: 'https://www.capitaldevelopmenthomes.com/',
@@ -110,7 +110,7 @@ window.PROJECTS = [
     benefit: "The new site repositions the company as a premium, serious competitor — earning trust on first impression and turning more visitors into qualified project leads."
   },
   {
-    slug: 'roofing-brand-site', name: 'Roofing Brand Site', category: 'software', tag: 'Web Development',
+    slug: 'roofing-brand-site', name: 'Roofing Brand Site', category: 'website', tag: 'Web Development',
     description: "Complete new website build for a residential and commercial roofing company, built with an edgy, sleek aesthetic that commands authority in a competitive market. Sleek, modern, and professional.",
     action: 'web', layout: 'web', page: 'roofing-brand-site', href: 'roofing-brand-site.html',
     liveUrl: 'https://www.elevatedsolutionsrd.com/',
@@ -126,7 +126,7 @@ window.PROJECTS = [
     benefit: "The site gives the company a premium, authoritative presence that justifies higher-value work and drives more quote requests from the homeowners and businesses they want."
   },
   {
-    slug: 'direct-sales-recruiting-site', name: 'Direct Sales Recruiting Site', category: 'software', tag: 'Web Development',
+    slug: 'direct-sales-recruiting-site', name: 'Direct Sales Recruiting Site', category: 'website', tag: 'Web Development',
     description: "Full website refresh for a direct sales organization, designed with an earthy, warm tone that reflects the team's culture and builds trust with recruits. Personal, warm, and professional.",
     action: 'web', layout: 'web', page: 'direct-sales-recruiting-site', href: 'direct-sales-recruiting-site.html',
     liveUrl: 'https://www.horizonsalesolutions.com/',
@@ -142,7 +142,7 @@ window.PROJECTS = [
     benefit: "The warmer, more human presence builds immediate trust with recruits — making the organization feel like a place people want to belong, and lifting recruiting conversions."
   },
   {
-    slug: 'sales-team-site-refresh', name: 'Sales Team Site Refresh', category: 'software', tag: 'Web Development',
+    slug: 'sales-team-site-refresh', name: 'Sales Team Site Refresh', category: 'website', tag: 'Web Development',
     description: "Full website refresh for a high-performing direct sales team, built to feel inviting and polished while balancing personality with professionalism. Sleek, inviting, and modern.",
     action: 'web', layout: 'web', page: 'sales-team-site-refresh', href: 'sales-team-site-refresh.html',
     liveUrl: 'https://www.firstcoastsalesgroup.com/',
@@ -158,7 +158,7 @@ window.PROJECTS = [
     benefit: "The refreshed site elevates how the team is perceived — inviting enough to attract new talent, polished enough to earn client and partner confidence."
   },
   {
-    slug: 'sales-org-rebrand-site', name: 'Sales Org Rebrand', category: 'software', tag: 'Web Development',
+    slug: 'sales-org-rebrand-site', name: 'Sales Org Rebrand', category: 'website', tag: 'Web Development',
     description: "Full website refresh for a competitive direct sales company, designed with a dominant, minimal aesthetic that emphasizes team identity and performance culture. Minimal, competitive, and community-driven.",
     action: 'web', layout: 'web', page: 'sales-org-rebrand-site', href: 'sales-org-rebrand-site.html',
     liveUrl: 'https://w1nsalesinc.com/',

@@ -21,8 +21,9 @@
 
   /* ── Work categories (back link + current page in the header) ── */
   var WORK = {
-    software: { page: 'work-software.html', label: 'Software &amp; Web Development', back: 'Software & Web', tagLabel: 'Software & Web' },
-    ai:       { page: 'work-ai.html',       label: 'AI &amp; Automation',           back: 'AI & Automation', tagLabel: 'AI & Automation' },
+    website:  { page: 'work-websites.html', label: 'Websites',                       back: 'Websites',        tagLabel: 'Websites' },
+    software: { page: 'work-software.html', label: 'Software &amp; Dashboards',      back: 'Software &amp; Dashboards', tagLabel: 'Software & Dashboards' },
+    ai:       { page: 'work-ai.html',       label: 'Automation &amp; AI',            back: 'Automation &amp; AI', tagLabel: 'Automation & AI' },
     video:    { page: 'work-video.html',    label: 'Video Production',               back: 'Video Work',      tagLabel: 'Video Production' }
   };
 
@@ -40,8 +41,9 @@
       '<div class="hd-dd" data-dd="1">' +
       '<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
       '<div class="hd-menu">' +
-      sub('software', 'Software and web') +
-      sub('ai', 'AI and automation') +
+      sub('website', 'Websites') +
+      sub('software', 'Software and dashboards') +
+      sub('ai', 'Automation and AI') +
       sub('video', 'Video production') +
       '</div>' +
       '</div>' +
@@ -54,7 +56,7 @@
       '<nav class="mnav" id="mnav" aria-label="Menu">' +
       '<a href="./services.html">Services</a>' +
       '<p class="mnav-lbl is-current" id="mnav-work">Work</p>' +
-      '<div class="mnav-sub" role="group" aria-labelledby="mnav-work">' + sub('software', 'Software and web') + sub('ai', 'AI and automation') + sub('video', 'Video production') + '</div>' +
+      '<div class="mnav-sub" role="group" aria-labelledby="mnav-work">' + sub('website', 'Websites') + sub('software', 'Software and dashboards') + sub('ai', 'Automation and AI') + sub('video', 'Video production') + '</div>' +
       '<a href="./about.html">About</a>' +
       '<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>' +
       '</nav>' +
@@ -485,7 +487,7 @@
     return '' +
       '<main>' +
         '<div class="pd-wrap pd-top">' +
-          '<a class="pd-back" href="work-software.html">' + ARROW_LEFT + ' Software &amp; Web</a>' +
+          '<a class="pd-back" href="work-websites.html">' + ARROW_LEFT + ' Websites</a>' +
         '</div>' +
         '<section class="pd-hero">' +
           '<div class="pd-hero-glow" aria-hidden="true"></div>' +

@@ -1,6 +1,6 @@
 /* ───────────────────────────────────────────────
    Divinify — Work pages (shared behavior + data)
-   A page sets <body data-work-category="software|ai|video">
+   A page sets <body data-work-category="website|software|ai|video">
    and includes this file; it renders that category's grid.
 ─────────────────────────────────────────────── */
 (function () {
@@ -9,7 +9,7 @@
   /* ── PROJECT DATA ──
      Loaded from projects-data.js (window.PROJECTS) so the grid and the
      detail pages share one source of truth. */
-  /** @typedef {{ slug:string, name:string, category:'software'|'ai'|'video', tag:string, description?:string, stat?:string, image?:string, tagline?:string, href?:string, action:'case'|'watch' }} Project */
+  /** @typedef {{ slug:string, name:string, category:'website'|'software'|'ai'|'video', tag:string, description?:string, stat?:string, image?:string, tagline?:string, href?:string, action:'case'|'watch' }} Project */
   /** @type {Project[]} */
   var PROJECTS = (typeof window !== 'undefined' && window.PROJECTS) || [];
 
@@ -88,7 +88,7 @@
       '</div>';
   }
 
-  var VISUALS = { software: softwareVisual, ai: aiVisual, video: videoVisual };
+  var VISUALS = { website: softwareVisual, software: softwareVisual, ai: aiVisual, video: videoVisual };
 
   function cardHTML(p) {
     var label = p.action === 'watch' ? 'Watch'
@@ -123,8 +123,8 @@
         '</div>';
     }
 
-    // `kind` powers the software-page filter: web builds vs. software products.
-    var kind = p.layout === 'web' ? 'website' : (p.category === 'software' ? 'software' : p.category);
+    // `kind` is what an optional #work-filter bar filters on. It matches the category.
+    var kind = p.category;
     return '<a class="work-card" data-category="' + p.category + '" data-kind="' + kind + '" id="' + p.slug + '" ' +
       'href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : '') +
       ' aria-label="' + label + ': ' + p.name + '">' +
@@ -271,13 +271,6 @@
     var grid = document.getElementById('work-grid');
     if (!grid) return;
     var items = PROJECTS.filter(function (p) { return p.category === category; });
-    if (category === 'software') {
-      // Website builds first; software products (e.g. Zerva) sit last for now.
-      // Stable sort preserves each group's data order.
-      items = items.slice().sort(function (a, b) {
-        return (a.layout === 'web' ? 0 : 1) - (b.layout === 'web' ? 0 : 1);
-      });
-    }
     grid.innerHTML = items.map(cardHTML).join('');
     initOrbs();
     initFilter(grid);
@@ -297,7 +290,7 @@
     observer.observe(grid);
   }
 
-  /* ── CATEGORY FILTER (software page) ──
+  /* ── CATEGORY FILTER (optional; no page uses one right now) ──
      Segmented control: All / Website Development / Software. Filters cards by
      their data-kind. No-op on pages without a #work-filter element. */
   function initFilter(grid) {
