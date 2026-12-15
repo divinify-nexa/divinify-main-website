@@ -1,0 +1,27 @@
+/* Services page, 03 Automation & AI: "the hub" illustration.
+   One inline SVG. What comes in on the left runs through one AI core and comes out handled on the
+   right. Motion is CSS only: a short gold dash travels each line, the core glows slowly. Under
+   reduced motion everything is still. Every class starts with ah-. */
+.ah-visual{min-width:0;container-type:inline-size;border:1px solid #373026;border-radius:12px;background:radial-gradient(ellipse at 75% 0,rgba(201,137,61,.1),transparent 70%),#0b0a08;overflow:hidden}
+.ah-visual svg{display:block;width:100%;height:auto}
+.ah-visual text{font-family:Archivo,Arial,sans-serif}
+.ah-foot{display:flex;justify-content:space-between;gap:8px;padding:11px 16px;border-top:1px solid #332a1f;font-size:11px;color:#a79b86}
+.ah-ln{fill:none;stroke:#3d3427;stroke-width:1.2}
+.ah-pulse{fill:none;stroke:url(#ah-g);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:9 100;stroke-dashoffset:9;animation:ah-run 3.6s linear infinite}
+.ah-nd{fill:#12100c;stroke:#4a3f2e;stroke-width:1.2}
+.ah-ic{fill:none;stroke:#f0d4a0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ah-lb{font-size:11.5px;letter-spacing:.01em;fill:#cfc6b4}
+.ah-cap{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;fill:#d9ad67}
+.ah-core{fill:#0e0c09;stroke:url(#ah-g);stroke-width:1.6}
+.ah-ring{fill:none;stroke:#d9ad67;stroke-opacity:.55;stroke-width:1;stroke-dasharray:2 7;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:ah-spin 40s linear infinite}
+.ah-ai{font-size:17px;font-weight:750;font-stretch:112%;letter-spacing:.04em;fill:#f0d4a0}
+.ah-breathe{animation:ah-breathe 5s ease-in-out infinite}
+@keyframes ah-run{0%{stroke-dashoffset:9}70%,100%{stroke-dashoffset:-100}}
+@keyframes ah-spin{to{transform:rotate(360deg)}}
+@keyframes ah-breathe{0%,100%{opacity:.6}50%{opacity:1}}
+/* The drawing scales with its box, so the labels are set larger when the box is small. */
+@container (max-width:420px){.ah-lb{font-size:13.5px}.ah-cap{font-size:11.5px;letter-spacing:.13em}.ah-ai{font-size:18px}}
+@container (max-width:350px){.ah-lb{font-size:15.5px}.ah-cap{font-size:12.5px;letter-spacing:.1em}.ah-ai{font-size:19px}}
+@media(max-width:820px){.ah-visual{width:100%;max-width:560px}}
+@media(prefers-reduced-motion:reduce){.ah-pulse,.ah-ring,.ah-breathe{animation:none}.ah-pulse{stroke-dashoffset:-46}}
+@media(forced-colors:active){.ah-ln,.ah-nd,.ah-core,.ah-ic,.ah-ring{stroke:CanvasText}.ah-pulse{stroke:Highlight}.ah-lb,.ah-cap,.ah-ai{fill:CanvasText}}
