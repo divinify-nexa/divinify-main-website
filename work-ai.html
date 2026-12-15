@@ -1,165 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automation & AI — Divinify</title>
-  <meta name="description" content="AI and automation from Divinify — backend systems, voice agents, and pipelines that cut manual work and move the numbers.">
-  <link rel="icon" href="./favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="./Assets/favicon-96.png">
-  <link rel="apple-touch-icon" href="./Assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="work.css?v=9">
-  <link rel="stylesheet" href="header-footer.css?v=3">
-  <link rel="stylesheet" href="automation.css?v=8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation &amp; AI | Divinify</title>
+<meta name="description" content="Automation and AI from Divinify: voice agents, form routing, AI inside your CRM, follow-up that runs itself, and more, built into the tools you already use.">
+<link rel="canonical" href="https://www.divinify.io/work-ai.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.divinify.io/work-ai.html">
+<meta property="og:site_name" content="Divinify">
+<meta property="og:title" content="Automation &amp; AI | Divinify">
+<meta property="og:description" content="Automation and AI from Divinify: voice agents, form routing, AI inside your CRM, follow-up that runs itself, and more, built into the tools you already use.">
+<meta property="og:image" content="https://www.divinify.io/Assets/share-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Divinify. The tech team for businesses that don't have one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.divinify.io/Assets/share-2027.jpg">
+<meta name="twitter:title" content="Automation &amp; AI | Divinify">
+<meta name="twitter:description" content="Automation and AI from Divinify: voice agents, form routing, AI inside your CRM, follow-up that runs itself, and more, built into the tools you already use.">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="./Assets/favicon-96.png">
+<link rel="apple-touch-icon" href="./Assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+<link rel="stylesheet" href="./header-footer.css?v=3">
+<link rel="stylesheet" href="./approved-pages.css?v=1">
+<link rel="stylesheet" href="./work-ai.css?v=1">
 </head>
-<body data-work-category="ai">
-
-  <!-- ─── HEADER (same as the homepage; styles in header-footer.css) ─── -->
-  <header class="hd">
-  <a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
-  <nav class="hd-nav" aria-label="Main">
-  <a class="hd-l" href="./services.html">Services</a>
-  <div class="hd-dd" data-dd="1">
-  <button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-  <div class="hd-menu">
-  <a href="./work-websites.html">Websites</a>
-  <a href="./work-software.html">Software and dashboards</a>
-  <a href="./work-ai.html" aria-current="page">Automation and AI</a>
-  <a href="./work-video.html">Video production</a>
-  </div>
-  </div>
-  <a class="hd-l" href="./about.html">About</a>
-  </nav>
-  <div class="hdr-r">
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-  <a class="hd-cta" href="./contact.html">Contact us</a>
-  </div>
-  <nav class="mnav" id="mnav" aria-label="Menu">
-  <a href="./services.html">Services</a>
-  <p class="mnav-lbl is-current" id="mnav-work">Work</p>
-  <div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-websites.html">Websites</a><a href="./work-software.html">Software and dashboards</a><a href="./work-ai.html" aria-current="page">Automation and AI</a><a href="./work-video.html">Video production</a></div>
-  <a href="./about.html">About</a>
-  <a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
-  </nav>
-  </header>
-
-  <!-- ─── HERO ─── -->
-  <section id="work-hero">
-    <div class="work-hero-glow" aria-hidden="true"></div>
-    <div class="work-hero-inner">
-      <span class="section-tag reveal">Automation &amp; AI</span>
-      <h1 class="reveal reveal-d1">Automation with<br><em>real leverage.</em></h1>
-      <p class="work-hero-sub reveal reveal-d2">
-        Backend systems and AI that connect your tools, cut the manual work, and actually move the numbers.
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── PROJECT GRID ─── -->
-  <section id="work-grid-section">
-    <div class="work-grid" id="work-grid" aria-label="AI & automation projects"></div>
-  </section>
-
-  <!-- ─── AUTOMATION VISUAL ─── -->
-  <section id="automation" style="padding-top:0; padding-bottom:120px;">
-    <div style="text-align:center; margin-bottom:36px;" class="reveal">
-      <span class="section-tag">See it in action</span>
-      <h2 class="section-h2">Automation you can actually feel.</h2>
-      <p style="font-size:15px; color:var(--sub); max-width:420px; margin:12px auto 0; line-height:1.7;">
-        Explore a preset workflow or see the building blocks behind a fully custom build.
-      </p>
-    </div>
-    <div class="reveal reveal-d1">
-      <div class="auto-switcher-row" id="autoSwitcher">
-        <button class="auto-uc-btn active" data-case="0">Lead Pipeline</button>
-        <button class="auto-uc-btn" data-case="1">Recruiting</button>
-        <button class="auto-uc-btn" data-case="2">CRM Sync</button>
-        <button class="auto-uc-btn custom-tab" data-case="3">Custom Build</button>
-      </div>
-      <div>
-        <div class="auto-name-row">
-          <div class="auto-name-dot"></div>
-          <span class="auto-name-label" id="autoNameLabel">
-            <span>Lead Pipeline</span> — Inbound to Booked Call
-          </span>
-        </div>
-        <div class="auto-flow-canvas" id="autoFlowCanvas">
-          <svg class="auto-flow-svg" id="autoFlowSvg"></svg>
-          <div class="auto-custom-center" id="autoCustomCenter">
-            <div class="auto-custom-center-ring">
-              <span class="auto-custom-center-icon">⚡</span>
-            </div>
-            <span class="auto-custom-center-label">Your System</span>
-          </div>
-          <div class="auto-detail-panel" id="autoDetailPanel">
-            <span class="auto-detail-tag" id="autoDetailTag"></span>
-            <div class="auto-detail-title" id="autoDetailTitle"></div>
-            <div class="auto-detail-body" id="autoDetailBody"></div>
-          </div>
-        </div>
-      </div>
-      <div class="auto-controls" id="autoControls">
-        <button class="auto-btn-run" id="autoBtnRun">▶ Run Automation</button>
-        <button class="auto-btn-reset" id="autoBtnReset">Reset</button>
-      </div>
-      <div class="auto-status-bar">
-        <div class="auto-status-dot" id="autoStatusDot"></div>
-        <span class="auto-status-text" id="autoStatusText">Click any node to explore — or run the full sequence</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── BOTTOM CTA ─── -->
-  <section id="work-cta">
-    <div class="work-cta-glow" aria-hidden="true"></div>
-    <div class="inner">
-      <span class="section-tag reveal">Let's talk</span>
-      <h2 class="section-h2 reveal reveal-d1">Ready to build<br>something that works?</h2>
-      <p class="sub reveal reveal-d2">Tell us what you're working toward and we'll tell you how we'd approach it.</p>
-      <a href="contact.html" class="btn-primary reveal reveal-d3">Start a conversation</a>
-    </div>
-  </section>
-
-  <!-- ─── FOOTER (same as the homepage; styles in header-footer.css) ─── -->
-  <footer class="ft">
-  <div class="ft-grid">
-  <div class="ft-brand">
-  <a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
-  <p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
-  <p class="ft-loc">Atlanta, Georgia</p>
-  </div>
-  <div class="ft-col">
-  <p class="ft-h">Contact</p>
-  <a href="mailto:info@divinify.io">info@divinify.io</a>
-  <a href="./contact.html">Send us a message</a>
-  </div>
-  <nav class="ft-col" aria-label="Footer">
-  <p class="ft-h">Services</p>
-  <a href="./services.html#websites">Websites</a>
-  <a href="./services.html#software">Software</a>
-  <a href="./services.html#software">Dashboards</a>
-  <a href="./services.html#automation">Automation</a>
-  <a href="./services.html#automation">AI</a>
-  <a href="./services.html#content">Video and social content</a>
-  </nav>
-  <div class="ft-col">
-  <p class="ft-h">Follow</p>
-  <div class="ft-soc">
-  <a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
-  <a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
-  <a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
-  </div>
-  </div>
-  </div>
-  <div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
-  </footer>
-
-  <script src="projects-data.js?v=9"></script>
-  <script src="site.js?v=3"></script>
-  <script src="work.js?v=10"></script>
-  <script src="automation.js?v=1"></script>
+<body>
+<header class="hd">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<nav class="hd-nav" aria-label="Main">
+<a class="hd-l" href="./services.html">Services</a>
+<div class="hd-dd" data-dd="1">
+<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="hd-menu">
+<a href="./work-websites.html">Websites</a>
+<a href="./work-software.html">Software and dashboards</a>
+<a href="./work-ai.html" aria-current="page">Automation and AI</a>
+<a href="./work-video.html">Video production</a>
+</div>
+</div>
+<a class="hd-l" href="./about.html">About</a>
+</nav>
+<div class="hdr-r">
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+<a class="hd-cta" href="./contact.html">Contact us</a>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu">
+<a href="./services.html">Services</a>
+<p class="mnav-lbl is-current" id="mnav-work">Work</p>
+<div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-websites.html">Websites</a><a href="./work-software.html">Software and dashboards</a><a href="./work-ai.html" aria-current="page">Automation and AI</a><a href="./work-video.html">Video production</a></div>
+<a href="./about.html">About</a>
+<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
+</nav>
+</header>
+<main class="approved-page work-aip" data-page="work-ai">
+<header class="hero"><div class="wrap"><p class="eyebrow">Automation &amp; AI</p><h1>Less work <span class="lit">on your plate.</span></h1><p class="lead">Automation follows the rules you set. AI handles the parts that need judgment: reading, listening, answering. We build both into the tools you already use.</p></div></header>
+<section class="section wa-list rule"><div class="wa-in">
+<div class="section-title center"><p class="eyebrow">Examples</p><h2>What we can <span class="lit">build.</span></h2></div>
+<div class="wa-grid">
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="voice" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-ai">AI</p><h3>AI voice agent</h3><p class="wa-text">Answers your phone, asks the right questions and sends the call to the right person.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="form" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-auto">Automation</p><h3>Form routing</h3><p class="wa-text">One form submission creates the contact, assigns the tasks and emails the person their next steps.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="crm" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-ai">AI</p><h3>AI inside your CRM</h3><p class="wa-text">Ask your own data questions in plain English. It starts read-only, and changes need your approval.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="followup" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-auto">Automation</p><h3>Follow-up that runs itself</h3><p class="wa-text">Texts and emails go out on the schedule you set, based on where each person is in your process.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="email" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-both">Automation + AI</p><h3>Personalized email sequences</h3><p class="wa-text">Each person gets a message written for them, not one blast for everybody.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="capture" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-both">Automation + AI</p><h3>Talk, and it gets organized</h3><p class="wa-text">Say a voice note. It’s split into separate tasks and filed where each belongs once you confirm.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="docs" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-ai">AI</p><h3>AI on your documents</h3><p class="wa-text">Ask questions of your own files: handbooks, contracts, past jobs.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="kickoff" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-auto">Automation</p><h3>New client or new hire kickoff</h3><p class="wa-text">One signature starts the folder, the checklist and the welcome email.</p></div></article>
+<article class="wa-card"><div class="wa-vis"><canvas class="ai-symbol" data-symbol="numbers" aria-hidden="true"></canvas></div><div class="wa-body"><p class="wa-tag is-both">Automation + AI</p><h3>Weekly numbers</h3><p class="wa-text">A plain-English summary of the week from your tools, every Monday.</p></div></article>
+</div>
+</div></section>
+<section class="section wa-safe rule"><div class="wrap wa-safe-in">
+<div class="wa-safe-vis"><canvas class="ai-symbol" data-symbol="lock" aria-hidden="true"></canvas></div>
+<div class="wa-safe-copy"><p class="eyebrow">Security</p><h2>Your data stays <span class="lit">yours.</span></h2>
+<ul class="wa-points"><li><strong>AI only sees what you approve.</strong> We choose together what it can reach.</li><li><strong>Sensitive data stays out.</strong> Anything it should not see is never connected.</li><li><strong>Changes ask a person first.</strong> It starts read-only, and nothing is sent or edited without a yes.</li></ul></div>
+</div></section>
+<section class="cta rule"><div class="wrap"><p class="eyebrow">Let’s talk</p><h2>Let's get to work.</h2><a class="pill" href="./contact.html?interest=automation">Start a conversation</a></div></section>
+</main>
+<footer class="ft">
+<div class="ft-grid">
+<div class="ft-brand">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
+<p class="ft-loc">Atlanta, Georgia</p>
+</div>
+<div class="ft-col">
+<p class="ft-h">Contact</p>
+<a href="mailto:info@divinify.io">info@divinify.io</a>
+<a href="./contact.html">Send us a message</a>
+</div>
+<nav class="ft-col" aria-label="Footer">
+<p class="ft-h">Services</p>
+<a href="./services.html#websites">Websites</a>
+<a href="./services.html#software">Software</a>
+<a href="./services.html#software">Dashboards</a>
+<a href="./services.html#automation">Automation</a>
+<a href="./services.html#automation">AI</a>
+<a href="./services.html#content">Video and social content</a>
+</nav>
+<div class="ft-col">
+<p class="ft-h">Follow</p>
+<div class="ft-soc">
+<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
+<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
+</footer>
+<script src="./site.js?v=3"></script>
+<script src="./work-ai-symbols.js?v=1" defer></script>
 </body>
 </html>
