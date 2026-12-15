@@ -26,8 +26,59 @@
 .work-aip .wa-points li:last-child{border-bottom:1px solid #2a251d}
 .work-aip .wa-points strong{display:block;margin-bottom:2px;font-weight:650;color:var(--ink)}
 
+/* "See it in action" demo (work-ai-demo.js). Every class starts with wd-. */
+.work-aip .wd-sub{margin:16px auto 0;max-width:520px;font-size:17px;line-height:1.6;color:var(--muted)}
+.work-aip .wd button{font:inherit;text-transform:none;letter-spacing:0}
+.work-aip .wd-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
+.work-aip .wd-tab{min-height:44px;padding:0 20px;border:1px solid #3a3024;border-radius:100px;background:none;color:var(--ink);font-size:15px;transition:border-color .25s,background .25s,color .25s}
+.work-aip .wd-tab:hover{border-color:#8a6a3c}
+.work-aip .wd-tab[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#F5C842,#E8960A);color:#000;font-weight:650}
+.work-aip .wd-card{border:1px solid #2a251d;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgba(201,137,61,.10),transparent 65%),#0b0a08;padding:26px 30px 26px}
+.work-aip .wd-name{margin:0 0 6px;text-align:center;font-size:15px;color:var(--gold)}
+.work-aip .wd-map{position:relative;height:290px}
+.work-aip .wd-map.is-custom{height:440px}
+.work-aip .wd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.work-aip .wd-line{fill:none;stroke:#3a3024;stroke-width:1.5;transition:stroke .35s}
+.work-aip .wd-line.is-lit{stroke:var(--gold)}
+.work-aip .wd-dot{fill:#fff1cf;opacity:0;filter:drop-shadow(0 0 6px #f5c842)}
+.work-aip .wd-dot.is-on{opacity:1}
+.work-aip .wd-node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;width:120px;margin:-30px 0 0 -60px;padding:0;border:0;background:none;color:var(--ink)}
+.work-aip .wd-ring{position:relative;display:grid;place-items:center;width:60px;height:60px;border:1.5px solid #4a3d28;border-radius:50%;background:#0f0d0a;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.work-aip .wd-ring svg{width:25px;height:25px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.work-aip .wd-ring i{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#221c12;border:1px solid #4a3d28;color:var(--champ);font-size:12px;font-style:normal;font-weight:650}
+.work-aip .wd-lab{font-size:15px;line-height:1.25;text-align:center;color:var(--ink)}
+.work-aip .wd-node:hover .wd-ring{border-color:#8a6a3c}
+.work-aip .wd-node.is-seen .wd-ring{border-color:var(--gold)}
+.work-aip .wd-node.is-active .wd-ring{border-color:var(--champ);box-shadow:0 0 0 6px rgba(217,173,103,.12),0 0 30px rgba(245,200,66,.34);transform:scale(1.06)}
+.work-aip .wd-node:focus-visible{outline:0}
+.work-aip .wd-node:focus-visible .wd-ring{outline:2px solid var(--champ);outline-offset:4px}
+.work-aip .wd-map.is-custom .wd-node{width:132px;margin:-26px 0 0 -66px;gap:8px}
+.work-aip .wd-map.is-custom .wd-ring{width:52px;height:52px}
+.work-aip .wd-map.is-custom .wd-ring svg{width:22px;height:22px}
+.work-aip .wd-map.is-custom .wd-lab{padding:1px 7px;border-radius:6px;background:#0c0b09}
+.work-aip .wd-core{position:absolute;left:50%;top:46%;display:grid;place-items:center;align-content:center;gap:4px;width:118px;height:118px;margin:-59px 0 0 -59px;border:1.5px solid var(--gold);border-radius:50%;background:#0f0d0a;box-shadow:0 0 44px rgba(245,200,66,.22);font-size:13.5px;color:var(--champ)}
+.work-aip .wd-core svg{width:28px;height:28px;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linejoin:round}
+.work-aip .wd-detail{min-height:132px;margin:6px auto 0;max-width:640px;padding:22px 0 4px;border-top:1px solid #2a251d;text-align:center}
+.work-aip .wd-step{margin:0 0 8px;font-size:13px;letter-spacing:.06em;color:var(--gold)}
+.work-aip .wd-detail h3{margin:0 0 8px;font-size:clamp(20px,1.9vw,24px);font-weight:750;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+.work-aip .wd-detail:not(.is-on) h3{font-size:18px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.work-aip .wd-body{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.work-aip .wd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:18px}
+.work-aip .wd-run{font-size:14px;letter-spacing:.02em;text-transform:none}
+.work-aip .wd-run[disabled]{opacity:.45;cursor:default;transform:none}
+.work-aip .wd-reset{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#695134}
+.work-aip .wd-reset:hover{color:var(--ink)}
+.work-aip .wd-status{flex:1 0 100%;min-height:24px;margin:0;text-align:center;font-size:15px;color:var(--muted)}
+.work-aip .wd-card.is-custom .wd-run,.work-aip .wd-card.is-custom .wd-reset{display:none}
+
 @media(max-width:1180px){
 .work-aip .wa-card{flex-basis:calc((100% - var(--wa-gap)) / 2)}
+}
+@media(max-width:900px){
+.work-aip .wd-node{width:96px;margin-left:-48px}
+.work-aip .wd-ring{width:52px;height:52px}
+.work-aip .wd-lab{font-size:14px}
+.work-aip .wd-map.is-custom .wd-node{width:104px;margin-left:-52px}
 }
 @media(max-width:820px){
 .work-aip .wa-safe-in{grid-template-columns:1fr;gap:20px}
@@ -39,4 +90,30 @@
 .work-aip .wa-grid{--wa-gap:14px}
 .work-aip .wa-card{flex-basis:100%}
 .work-aip .wa-body{padding:20px 20px 24px}
+/* demo on phones: the steps become a list, and the explanation opens under the step tapped */
+.work-aip .wd-card{padding:20px 16px 20px}
+.work-aip .wd-tab{padding:0 16px}
+.work-aip .wd-map,.work-aip .wd-map.is-custom{height:auto}
+.work-aip .wd-lines,.work-aip .wd-core{display:none}
+.work-aip .wd-map.is-list{display:flex;flex-direction:column;padding:12px 0 4px}
+.work-aip .wd-map.is-list .wd-node{position:relative;left:auto!important;top:auto!important;flex-direction:row;gap:16px;width:100%;margin:0;padding:9px 0;text-align:left}
+.work-aip .wd-map.is-list .wd-ring{flex:none;width:50px;height:50px}
+.work-aip .wd-map.is-list .wd-lab{font-size:17px;text-align:left}
+.work-aip .wd-map.is-list .wd-node + .wd-node::before,.work-aip .wd-map.is-list .wd-detail + .wd-node::before{content:"";position:absolute;left:24px;top:-9px;width:1.5px;height:18px;background:#3a3024}
+.work-aip .wd-map.is-list .wd-node.is-seen + .wd-node::before{background:var(--gold)}
+.work-aip .wd-map.is-list .wd-detail{min-height:0;margin:2px 0 8px 24px;padding:4px 0 10px 40px;border-top:0;border-left:1.5px solid var(--gold);text-align:left}
+.work-aip .wd-map.is-list.is-custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.work-aip .wd-map.is-list.is-custom .wd-node{width:auto;min-width:0;gap:8px;padding:8px;border:1px solid #2a251d;border-radius:12px}
+.work-aip .wd-map.is-list.is-custom .wd-node::before{display:none}
+.work-aip .wd-map.is-list.is-custom .wd-ring{width:34px;height:34px;transform:none}
+.work-aip .wd-map.is-list.is-custom .wd-ring svg{width:17px;height:17px}
+.work-aip .wd-map.is-list.is-custom .wd-lab{min-width:0;padding:0;background:none;font-size:14.5px;overflow-wrap:anywhere}
+.work-aip .wd-map.is-list.is-custom .wd-node.is-active{border-color:var(--gold)}
+.work-aip .wd-detail{min-height:0;text-align:left}
+.work-aip .wd-bar{justify-content:flex-start}
+.work-aip .wd-status{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+.work-aip .wd-ring,.work-aip .wd-line,.work-aip .wd-tab{transition:none}
+.work-aip .wd-node.is-active .wd-ring{transform:none}
 }
