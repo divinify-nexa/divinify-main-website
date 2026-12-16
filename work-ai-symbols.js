@@ -1,7 +1,8 @@
 /* Automation & AI work page: one glowing line symbol per card.
    Clean gold lines with a glowing node at each key point. When a symbol scrolls into view its
-   lines draw themselves once; after that one slow light travels along them. Nothing sways or
-   flickers. A <canvas class="ai-symbol" data-symbol="voice"> draws one. */
+   lines draw themselves once; after that one slow light travels along them. Hovering the card
+   wakes the symbol up: the lines glow a little brighter and two more lights join in. Nothing
+   sways or flickers. A <canvas class="ai-symbol" data-symbol="voice"> draws one. */
 (function () {
   'use strict';
   var GOLD = [245, 200, 66];
@@ -97,6 +98,7 @@
     var ctx = canvas.getContext('2d'), strokes = (SHAPES[canvas.getAttribute('data-symbol')] || SHAPES.voice)();
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var W = 0, H = 0, dpr = 1, U = 1, raf = null, visible = true, born = -1;
+    var want = 0, hv = 0, head = 0, last = 0;      /* hover: wanted and eased amount, and how far the light has travelled */
     var DRAW = 1.05, STAGGER = 0.07, INTRO = DRAW + STAGGER * (strokes.length - 1);   /* seconds */
     /* the route the travelling light follows: every line in order, with its length */
     var route = [], total = 0, nodes = [];
@@ -148,35 +150,42 @@
 
     function frame(ms) {
       if (!W && !size()) return;
-      var t = reduced ? 0 : ms * 0.001;
+      var t = reduced ? 0 : ms * 0.001, dt = Math.max(0, Math.min(0.05, t - last));
+      last = t; hv += (want - hv) * Math.min(1, dt * 6);
       ctx.clearRect(0, 0, W, H);
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       /* soft glow under the lines, then the lines themselves */
       strokes.forEach(function (st) { st.d = drawn(st, t); });
-      ctx.strokeStyle = rgba(0.10); ctx.lineWidth = Math.max(5, 3.4 * U);
+      ctx.strokeStyle = rgba(0.10 + 0.13 * hv); ctx.lineWidth = Math.max(5, (3.4 + 1.6 * hv) * U);
       strokes.forEach(function (st) { if (!st.only && st.d > 0) { trace(st, st.d); ctx.stroke(); } });
-      ctx.strokeStyle = rgba(0.88); ctx.lineWidth = Math.max(1.4, 0.95 * U);
+      ctx.strokeStyle = rgba(0.86 + 0.14 * hv); ctx.lineWidth = Math.max(1.4, 0.95 * U);
       strokes.forEach(function (st) { if (!st.only && st.d > 0) { trace(st, st.d); ctx.stroke(); } });
       /* the travelling light, with a short tail; it fades in once the lines are drawn */
       var live = reduced || born < 0 ? 0 : Math.max(0, Math.min(1, (t - born - INTRO) / 0.9));
-      var head = (t - born - INTRO) * 26;
-      if (live > 0) {
+      /* one light normally; on hover it speeds up and two more fade in, evenly spaced */
+      var lights = [[0, 1], [total / 3, hv], [2 * total / 3, hv]];
+      if (live > 0) head += (26 + 38 * hv) * dt;
+      if (live > 0) lights.forEach(function (lt) {
+        if (lt[1] < 0.02) return;
         for (var k = 9; k >= 0; k--) {
-          var q = at(head - k * 1.5), r = (k ? 1.5 : 2.1) * U, al = (1 - k / 10) * Math.sqrt(live);
+          var q = at(head - lt[0] - k * 1.5), r = (k ? 1.5 : 2.1) * U, al = (1 - k / 10) * Math.sqrt(live) * lt[1];
           var g = ctx.createRadialGradient(X(q[0]), Y(q[1]), 0, X(q[0]), Y(q[1]), r * 2.2);
           g.addColorStop(0, 'rgba(255,236,180,' + (0.7 * al * al).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,220,130,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), r * 2.2, 0, 6.283); ctx.fill();
         }
-      }
+      });
       /* glowing nodes at the key points; each one brightens as the light passes it */
       nodes.forEach(function (n) {
         var lit = 0, grow = Math.max(0, Math.min(1, (n.st.d - n.f * 0.96) * 9 + (n.st.d >= 1 ? 1 : 0)));
         if (grow <= 0) return;
-        if (live > 0) { var d = (((head - n.at) % total) + total) % total; lit = d < 26 ? (1 - d / 26) * live : 0; }
-        var r = (n.big ? 2.7 : 1.9) * U * (0.4 + 0.6 * grow), x = X(n.x), y = Y(n.y);
-        var g = ctx.createRadialGradient(x, y, 0, x, y, r * 4.4);
-        g.addColorStop(0, rgba(0.30 + 0.30 * lit)); g.addColorStop(1, rgba(0));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 4.4, 0, 6.283); ctx.fill();
+        if (live > 0) lights.forEach(function (lt) {
+          var d = (((head - lt[0] - n.at) % total) + total) % total;
+          if (d < 26) lit = Math.max(lit, (1 - d / 26) * live * lt[1]);
+        });
+        var r = (n.big ? 2.7 : 1.9) * U * (0.4 + 0.6 * grow), x = X(n.x), y = Y(n.y), halo = r * (4.4 + 1.5 * hv);
+        var g = ctx.createRadialGradient(x, y, 0, x, y, halo);
+        g.addColorStop(0, rgba(0.30 + 0.30 * lit + 0.10 * hv)); g.addColorStop(1, rgba(0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, halo, 0, 6.283); ctx.fill();
         ctx.fillStyle = '#0f0d0a'; ctx.beginPath(); ctx.arc(x, y, r + 0.9 * U, 0, 6.283); ctx.fill();
         ctx.fillStyle = lit > 0.05 ? 'rgba(255,' + Math.round(214 + 30 * lit) + ',' + Math.round(110 + 100 * lit) + ',1)' : rgba(1);
         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
@@ -197,6 +206,12 @@
       }, { threshold: [0.01, 0.3] }).observe(canvas);
     } else { born = 0; }
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); frame(performance.now()); }, 160); });
+    /* hovering the card (with a mouse) wakes the symbol up */
+    var host = canvas.closest ? (canvas.closest('.wa-card') || canvas.parentNode) : canvas.parentNode;
+    if (host && !reduced && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      host.addEventListener('pointerenter', function () { want = 1; start(); });
+      host.addEventListener('pointerleave', function () { want = 0; });
+    }
   }
 
   function boot() { [].forEach.call(document.querySelectorAll('canvas.ai-symbol'), init); }

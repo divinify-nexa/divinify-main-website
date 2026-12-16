@@ -6,8 +6,16 @@
 
 /* nine equal cards: three across, then two, then one */
 .work-aip .wa-grid{--wa-gap:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--wa-gap)}
-.work-aip .wa-card{display:flex;flex-direction:column;flex:0 0 calc((100% - 2 * var(--wa-gap)) / 3);min-width:0;border:1px solid #2a251d;border-radius:18px;background:#0b0a08;overflow:hidden}
-.work-aip .wa-vis{background:radial-gradient(ellipse at 50% 46%,rgba(201,137,61,.13),transparent 68%),#0f0d0a;border-bottom:1px solid #2a251d}
+.work-aip .wa-card{display:flex;flex-direction:column;flex:0 0 calc((100% - 2 * var(--wa-gap)) / 3);min-width:0;border:1px solid #2a251d;border-radius:18px;background:#0b0a08;overflow:hidden;transition:border-color .45s,transform .55s var(--ease)}
+.work-aip .wa-vis{position:relative;background:radial-gradient(ellipse at 50% 46%,rgba(201,137,61,.13),transparent 68%),#0f0d0a;border-bottom:1px solid #2a251d}
+/* hover (mouse only): the card lifts a little, its glow warms up, and the symbol's lights wake (work-ai-symbols.js) */
+.work-aip .wa-vis::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(245,200,66,.14),transparent 64%);opacity:0;transition:opacity .55s;pointer-events:none}
+.work-aip .wa-body h3{transition:color .45s}
+@media(hover:hover){
+.work-aip .wa-card:hover{border-color:#6d5630;transform:translateY(-4px)}
+.work-aip .wa-card:hover .wa-vis::after{opacity:1}
+.work-aip .wa-card:hover .wa-body h3{color:var(--champ)}
+}
 .work-aip .wa-vis canvas{display:block;width:100%;aspect-ratio:16 / 10}
 .work-aip .wa-body{padding:22px 26px 28px}
 .work-aip .wa-tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;letter-spacing:.04em;color:var(--gold)}
@@ -27,14 +35,14 @@
 .work-aip .wa-points strong{display:block;margin-bottom:2px;font-weight:650;color:var(--ink)}
 
 /* "See it in action" demo (work-ai-demo.js). Every class starts with wd-. */
-.work-aip .wd-sub{margin:16px auto 0;max-width:520px;font-size:17px;line-height:1.6;color:var(--muted)}
+.work-aip .wd-sub{margin:16px auto 0;max-width:540px;font-size:17px;line-height:1.6;color:var(--muted)}
 .work-aip .wd button{font:inherit;text-transform:none;letter-spacing:0}
 .work-aip .wd-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
 .work-aip .wd-tab{min-height:44px;padding:0 20px;border:1px solid #3a3024;border-radius:100px;background:none;color:var(--ink);font-size:15px;transition:border-color .25s,background .25s,color .25s}
 .work-aip .wd-tab:hover{border-color:#8a6a3c}
 .work-aip .wd-tab[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#F5C842,#E8960A);color:#000;font-weight:650}
-.work-aip .wd-card{border:1px solid #2a251d;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgba(201,137,61,.10),transparent 65%),#0b0a08;padding:26px 30px 26px}
-.work-aip .wd-name{margin:0 0 6px;text-align:center;font-size:15px;color:var(--gold)}
+.work-aip .wd-card{position:relative;border:1px solid #2a251d;border-radius:18px;background:radial-gradient(ellipse at 50% 22%,rgba(201,137,61,.10),transparent 60%),#0b0a08;padding:26px 30px 0}
+.work-aip .wd-name{max-width:620px;margin:0 auto 6px;text-align:center;font-size:15px;line-height:1.5;color:var(--gold)}
 .work-aip .wd-map{position:relative;height:290px}
 .work-aip .wd-map.is-custom{height:440px}
 .work-aip .wd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -46,39 +54,97 @@
 .work-aip .wd-ring{position:relative;display:grid;place-items:center;width:60px;height:60px;border:1.5px solid #4a3d28;border-radius:50%;background:#0f0d0a;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
 .work-aip .wd-ring svg{width:25px;height:25px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .work-aip .wd-ring i{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#221c12;border:1px solid #4a3d28;color:var(--champ);font-size:12px;font-style:normal;font-weight:650}
+/* during a run, a ring fills around the step being shown; it stops when the run is paused */
+.work-aip .wd-ring .wd-prog{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none}
+.work-aip .wd-prog circle{fill:none;stroke:var(--champ);stroke-width:2;stroke-linecap:round;stroke-dasharray:198;stroke-dashoffset:198;opacity:0}
+.work-aip .wd-node.is-timed .wd-prog circle{opacity:1}
+.work-aip .wd-node.is-timed .wd-ring{box-shadow:0 0 30px rgba(245,200,66,.30)}
 .work-aip .wd-lab{font-size:15px;line-height:1.25;text-align:center;color:var(--ink)}
 .work-aip .wd-node:hover .wd-ring{border-color:#8a6a3c}
 .work-aip .wd-node.is-seen .wd-ring{border-color:var(--gold)}
 .work-aip .wd-node.is-active .wd-ring{border-color:var(--champ);box-shadow:0 0 0 6px rgba(217,173,103,.12),0 0 30px rgba(245,200,66,.34);transform:scale(1.06)}
 .work-aip .wd-node:focus-visible{outline:0}
 .work-aip .wd-node:focus-visible .wd-ring{outline:2px solid var(--champ);outline-offset:4px}
-.work-aip .wd-map.is-custom .wd-node{width:132px;margin:-26px 0 0 -66px;gap:8px}
+.work-aip .wd-map.is-custom .wd-node{width:176px;margin:-26px 0 0 -88px;gap:8px}
 .work-aip .wd-map.is-custom .wd-ring{width:52px;height:52px}
 .work-aip .wd-map.is-custom .wd-ring svg{width:22px;height:22px}
-.work-aip .wd-map.is-custom .wd-lab{padding:1px 7px;border-radius:6px;background:#0c0b09}
+.work-aip .wd-map.is-custom .wd-lab{padding:1px 7px;border-radius:6px;background:#0c0b09;white-space:nowrap}
 .work-aip .wd-core{position:absolute;left:50%;top:46%;display:grid;place-items:center;align-content:center;gap:4px;width:118px;height:118px;margin:-59px 0 0 -59px;border:1.5px solid var(--gold);border-radius:50%;background:#0f0d0a;box-shadow:0 0 44px rgba(245,200,66,.22);font-size:13.5px;color:var(--champ)}
 .work-aip .wd-core svg{width:28px;height:28px;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linejoin:round}
-.work-aip .wd-detail{min-height:132px;margin:6px auto 0;max-width:640px;padding:22px 0 4px;border-top:1px solid #2a251d;text-align:center}
-.work-aip .wd-step{margin:0 0 8px;font-size:13px;letter-spacing:.06em;color:var(--gold)}
-.work-aip .wd-detail h3{margin:0 0 8px;font-size:clamp(20px,1.9vw,24px);font-weight:750;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
-.work-aip .wd-detail:not(.is-on) h3{font-size:18px;font-weight:500;letter-spacing:0;color:var(--muted)}
-.work-aip .wd-body{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
-.work-aip .wd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:18px}
-.work-aip .wd-run{font-size:14px;letter-spacing:.02em;text-transform:none}
-.work-aip .wd-run[disabled]{opacity:.45;cursor:default;transform:none}
-.work-aip .wd-reset{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#695134}
-.work-aip .wd-reset:hover{color:var(--ink)}
+
+/* Run it / Pause / Play, and Reset. They sit right under the steps so they never move. */
+.work-aip .wd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:8px}
+.work-aip .wd-run{gap:10px;min-width:164px;font-size:15px;letter-spacing:.01em}
+.work-aip .wd-ic{width:15px;height:15px;fill:currentColor}
+.work-aip .wd-reset{min-height:48px;padding:0 26px;border:1px solid #4a3d28;border-radius:100px;background:none;color:var(--ink);font-size:15px;transition:border-color .25s}
+.work-aip .wd-reset:hover{border-color:#8a6a3c}
 .work-aip .wd-status{flex:1 0 100%;min-height:24px;margin:0;text-align:center;font-size:15px;color:var(--muted)}
-.work-aip .wd-card.is-custom .wd-run,.work-aip .wd-card.is-custom .wd-reset{display:none}
+.work-aip .wd-card[data-wd-mode="paused"] .wd-status{color:var(--champ)}
+.work-aip .wd-card.is-custom .wd-bar{display:none}
+
+/* the panel: what you see, what is running in the background, and the same moment without it */
+/* the panel changes height smoothly from step to step; the clip only cuts at its bottom edge, so glows are left alone */
+.work-aip .wd-detail{max-width:960px;margin:16px auto 0;padding:26px 0 30px;border-top:1px solid #2a251d;clip-path:inset(-40px -40px 0 -40px);transition:height .55s var(--ease)}
+.work-aip .wd-moment{max-width:740px;margin:0 auto 22px;text-align:center}
+.work-aip .wd-kicker{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:var(--gold)}
+.work-aip .wd-time{margin:0 0 8px;font-size:17px;font-weight:650;line-height:1.3;color:var(--champ)}
+.work-aip .wd-detail h3{margin:0;font-size:clamp(21px,2.1vw,27px);font-weight:750;line-height:1.22;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.work-aip .wd-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;text-align:left}
+.work-aip .wd-sys,.work-aip .wd-wo{border-radius:14px;padding:18px 20px 20px}
+.work-aip .wd-sys{border:1px solid #57452a;background:linear-gradient(180deg,rgba(217,173,103,.08),rgba(217,173,103,.02));transition:box-shadow .6s,border-color .6s}
+.work-aip .wd-sys.is-working{border-color:#8a6a3c;box-shadow:0 0 36px rgba(245,200,66,.12)}
+.work-aip .wd-wo{border:1px dashed #3a342a;background:#090807}
+.work-aip .wd-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;font-weight:650;line-height:1.3;letter-spacing:.02em;color:var(--champ)}
+.work-aip .wd-wo .wd-head{color:#a59e91}
+.work-aip .wd-pulse{display:inline-flex;align-items:flex-end;gap:3px;width:15px;height:14px}
+.work-aip .wd-pulse i{width:3px;height:6px;border-radius:2px;background:var(--gold)}
+.work-aip .wd-sys.is-working .wd-pulse i{animation:wd-bars 1s ease-in-out infinite}
+.work-aip .wd-sys.is-working .wd-pulse i:nth-child(2){animation-delay:.18s}
+.work-aip .wd-sys.is-working .wd-pulse i:nth-child(3){animation-delay:.36s}
+@keyframes wd-bars{0%,100%{height:4px}50%{height:14px}}
+.work-aip .wd-card[data-wd-mode="paused"] .wd-pulse i{animation-play-state:paused}
+.work-aip .wd-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.work-aip .wd-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+.work-aip .wd-list p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.work-aip .wd-list li.is-rule p{color:var(--champ)}
+.work-aip .wd-ck{display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--gold);border-radius:50%;background:rgba(217,173,103,.12)}
+.work-aip .wd-ck svg{width:13px;height:13px;fill:none;stroke:var(--champ);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .2s var(--ease)}
+.work-aip .wd-rv.is-in .wd-ck svg{stroke-dashoffset:0}
+.work-aip .wd-chip{display:inline-flex;align-items:center;gap:6px;margin-right:9px;font-size:12.5px;font-weight:650;letter-spacing:.03em;color:var(--gold);white-space:nowrap}
+.work-aip .wd-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.work-aip .wd-chip.is-auto::before{background:none;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.work-aip .wd-chip.is-both::before{width:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.work-aip .wd-wo-text{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+/* lines tick in one at a time; they keep their space while hidden, so nothing moves */
+.work-aip .wd-rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.work-aip .wd-rv.is-in{opacity:1;transform:none}
+.work-aip .wd-detail.is-swap .wd-moment,.work-aip .wd-detail.is-swap .wd-piece,.work-aip .wd-detail.is-swap .wd-endscreen{animation:wd-in .5s var(--ease) both}
+@keyframes wd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* custom build: one piece at a time */
+.work-aip .wd-piece,.work-aip .wd-endscreen{width:100%;max-width:640px;margin:0 auto;text-align:center}
+.work-aip .wd-piece-tag{margin:0 0 10px;line-height:1.3}
+.work-aip .wd-piece-tag .wd-chip{margin:0;font-size:13px}
+.work-aip .wd-body{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
+.work-aip .wd-seen{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.work-aip .wd-seen b{margin-right:5px;font-weight:650;color:var(--gold)}
+/* the closing line when a run ends */
+.work-aip .wd-endscreen{padding:34px 0 30px}
+.work-aip .wd-endscreen h3{font-size:clamp(24px,2.6vw,32px)}
+.work-aip .wd-endscreen p{margin:12px 0 0;font-size:18px;line-height:1.55;color:var(--muted)}
+.work-aip .wd-endscreen .wd-end-key{margin-top:14px;font-size:clamp(19px,1.9vw,23px);font-weight:650;color:var(--champ)}
 
 @media(max-width:1180px){
 .work-aip .wa-card{flex-basis:calc((100% - var(--wa-gap)) / 2)}
+}
+@media(max-width:1010px){
+.work-aip .wd-map.is-custom .wd-node{width:104px;margin-left:-52px}
+.work-aip .wd-map.is-custom .wd-lab{font-size:14px;white-space:normal}
 }
 @media(max-width:900px){
 .work-aip .wd-node{width:96px;margin-left:-48px}
 .work-aip .wd-ring{width:52px;height:52px}
 .work-aip .wd-lab{font-size:14px}
-.work-aip .wd-map.is-custom .wd-node{width:104px;margin-left:-52px}
+.work-aip .wd-cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:820px){
 .work-aip .wa-safe-in{grid-template-columns:1fr;gap:20px}
@@ -90,30 +156,41 @@
 .work-aip .wa-grid{--wa-gap:14px}
 .work-aip .wa-card{flex-basis:100%}
 .work-aip .wa-body{padding:20px 20px 24px}
-/* demo on phones: the steps become a list, and the explanation opens under the step tapped */
-.work-aip .wd-card{padding:20px 16px 20px}
+/* demo on phones: the steps become one row of numbered circles, and the panel stays put under them */
+.work-aip .wd-card{padding:20px 16px 0}
 .work-aip .wd-tab{padding:0 16px}
 .work-aip .wd-map,.work-aip .wd-map.is-custom{height:auto}
 .work-aip .wd-lines,.work-aip .wd-core{display:none}
-.work-aip .wd-map.is-list{display:flex;flex-direction:column;padding:12px 0 4px}
-.work-aip .wd-map.is-list .wd-node{position:relative;left:auto!important;top:auto!important;flex-direction:row;gap:16px;width:100%;margin:0;padding:9px 0;text-align:left}
-.work-aip .wd-map.is-list .wd-ring{flex:none;width:50px;height:50px}
-.work-aip .wd-map.is-list .wd-lab{font-size:17px;text-align:left}
-.work-aip .wd-map.is-list .wd-node + .wd-node::before,.work-aip .wd-map.is-list .wd-detail + .wd-node::before{content:"";position:absolute;left:24px;top:-9px;width:1.5px;height:18px;background:#3a3024}
-.work-aip .wd-map.is-list .wd-node.is-seen + .wd-node::before{background:var(--gold)}
-.work-aip .wd-map.is-list .wd-detail{min-height:0;margin:2px 0 8px 24px;padding:4px 0 10px 40px;border-top:0;border-left:1.5px solid var(--gold);text-align:left}
-.work-aip .wd-map.is-list.is-custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.work-aip .wd-map.is-list.is-custom .wd-node{width:auto;min-width:0;gap:8px;padding:8px;border:1px solid #2a251d;border-radius:12px}
-.work-aip .wd-map.is-list.is-custom .wd-node::before{display:none}
-.work-aip .wd-map.is-list.is-custom .wd-ring{width:34px;height:34px;transform:none}
-.work-aip .wd-map.is-list.is-custom .wd-ring svg{width:17px;height:17px}
-.work-aip .wd-map.is-list.is-custom .wd-lab{min-width:0;padding:0;background:none;font-size:14.5px;overflow-wrap:anywhere}
-.work-aip .wd-map.is-list.is-custom .wd-node.is-active{border-color:var(--gold)}
-.work-aip .wd-detail{min-height:0;text-align:left}
-.work-aip .wd-bar{justify-content:flex-start}
-.work-aip .wd-status{text-align:left}
+.work-aip .wd-map.is-row{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 8px}
+.work-aip .wd-map.is-row::before{content:"";position:absolute;left:26px;right:26px;top:calc(16px + 22px);height:1.5px;background:#3a3024}
+.work-aip .wd-map.is-row .wd-node{position:relative;left:auto!important;top:auto!important;width:auto;margin:0}
+.work-aip .wd-map.is-row .wd-ring{width:44px;height:44px}
+.work-aip .wd-map.is-row .wd-ring>svg:not(.wd-prog){width:20px;height:20px}
+.work-aip .wd-map.is-row .wd-ring i{top:-7px;right:-7px;width:19px;height:19px;font-size:11px}
+.work-aip .wd-map.is-row .wd-node.is-active .wd-ring{box-shadow:0 0 0 4px rgba(217,173,103,.12),0 0 22px rgba(245,200,66,.34)}
+.work-aip .wd-map.is-row .wd-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.work-aip .wd-map.is-row.is-custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px 0 4px}
+.work-aip .wd-map.is-row.is-custom::before{display:none}
+.work-aip .wd-map.is-row.is-custom .wd-node{flex-direction:row;min-width:0;gap:8px;padding:8px;border:1px solid #2a251d;border-radius:12px;text-align:left}
+.work-aip .wd-map.is-row.is-custom .wd-ring{flex:none;width:34px;height:34px;transform:none;box-shadow:none}
+.work-aip .wd-map.is-row.is-custom .wd-ring svg{width:17px;height:17px}
+.work-aip .wd-map.is-row.is-custom .wd-lab{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;min-width:0;padding:0;background:none;font-size:14.5px;text-align:left;overflow-wrap:anywhere}
+.work-aip .wd-map.is-row.is-custom .wd-node.is-active{border-color:var(--gold)}
+.work-aip .wd-detail{margin-top:12px;padding:22px 0 22px}
+.work-aip .wd-moment{margin-bottom:18px}
+.work-aip .wd-sys,.work-aip .wd-wo{padding:16px 16px 18px}
+.work-aip .wd-run{min-width:150px}
+.work-aip .wd-reset{padding:0 22px}
+}
+@media(max-width:380px){
+.work-aip .wd-map.is-row{padding-left:0;padding-right:0}
+.work-aip .wd-map.is-row .wd-ring{width:38px;height:38px}
+.work-aip .wd-map.is-row::before{top:calc(16px + 19px)}
+.work-aip .wd-run{min-width:132px;padding:0 18px}
+.work-aip .wd-reset{padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){
-.work-aip .wd-ring,.work-aip .wd-line,.work-aip .wd-tab{transition:none}
-.work-aip .wd-node.is-active .wd-ring{transform:none}
+.work-aip .wd-ring,.work-aip .wd-line,.work-aip .wd-tab,.work-aip .wa-card,.work-aip .wa-vis::after,.work-aip .wa-body h3,.work-aip .wd-rv,.work-aip .wd-ck svg,.work-aip .wd-sys,.work-aip .wd-detail{transition:none}
+.work-aip .wd-node.is-active .wd-ring,.work-aip .wa-card:hover,.work-aip .wd-rv{transform:none}
+.work-aip .wd-sys.is-working .wd-pulse i,.work-aip .wd-detail.is-swap .wd-moment,.work-aip .wd-detail.is-swap .wd-piece,.work-aip .wd-detail.is-swap .wd-endscreen{animation:none}
 }
