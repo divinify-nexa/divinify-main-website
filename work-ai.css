@@ -43,7 +43,9 @@
 .work-aip .wd-tab[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#F5C842,#E8960A);color:#000;font-weight:650}
 .work-aip .wd-card{position:relative;border:1px solid #2a251d;border-radius:18px;background:radial-gradient(ellipse at 50% 22%,rgba(201,137,61,.10),transparent 60%),#0b0a08;padding:26px 30px 0}
 .work-aip .wd-name{max-width:620px;margin:0 auto 6px;text-align:center;font-size:15px;line-height:1.5;color:var(--gold);text-wrap:balance}
-.work-aip .wd-map{position:relative;height:290px}
+.work-aip .wd-map{position:relative;height:290px;transition:height .55s var(--ease),opacity .3s,visibility 0s}
+/* once a day is started, the map tucks away and the slim bar below takes over */
+.work-aip .wd-card.is-focus .wd-map{height:0;opacity:0;visibility:hidden;overflow:hidden;transition:height .55s var(--ease),opacity .3s,visibility 0s .55s}
 .work-aip .wd-map.is-custom{height:440px}
 .work-aip .wd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .work-aip .wd-line{fill:none;stroke:#3a3024;stroke-width:1.5;transition:stroke .35s}
@@ -72,8 +74,9 @@
 .work-aip .wd-core{position:absolute;left:50%;top:46%;display:grid;place-items:center;align-content:center;gap:4px;width:118px;height:118px;margin:-59px 0 0 -59px;border:1.5px solid var(--gold);border-radius:50%;background:#0f0d0a;box-shadow:0 0 44px rgba(245,200,66,.22);font-size:13.5px;color:var(--champ)}
 .work-aip .wd-core svg{width:28px;height:28px;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linejoin:round}
 
-/* Run it / Pause / Play, and Reset. They sit right under the steps so they never move. */
+/* Run it / Pause / Play, and Reset. They sit right under the steps. */
 .work-aip .wd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:8px}
+.work-aip .wd-btns{display:flex;align-items:center;gap:10px}
 .work-aip .wd-run{gap:10px;min-width:164px;font-size:15px;letter-spacing:.01em}
 .work-aip .wd-ic{width:15px;height:15px;fill:currentColor}
 .work-aip .wd-reset{min-height:48px;padding:0 26px;border:1px solid #4a3d28;border-radius:100px;background:none;color:var(--ink);font-size:15px;transition:border-color .25s}
@@ -81,6 +84,31 @@
 .work-aip .wd-status{flex:1 0 100%;min-height:24px;margin:0;text-align:center;font-size:15px;color:var(--muted)}
 .work-aip .wd-card[data-wd-mode="paused"] .wd-status{color:var(--champ)}
 .work-aip .wd-card.is-custom .wd-bar{display:none}
+.work-aip .wd-mini{display:none}
+/* the slim bar: buttons, the six steps as numbered circles, and where you are. It stays pinned under the
+   site header while the panel is on screen, so nothing has to be scrolled back to. */
+.work-aip .wd-card.is-focus .wd-bar{position:sticky;top:calc(var(--wd-top,76px) + 10px);z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;margin-top:10px;padding:8px 20px 8px 8px;border:1px solid #3a3024;border-radius:100px;background:rgba(13,11,9,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 16px 36px rgba(0,0,0,.6)}
+.work-aip .wd-card.is-focus .wd-btns{justify-self:start}
+.work-aip .wd-card.is-focus .wd-run{min-height:44px;min-width:128px;padding:0 22px}
+.work-aip .wd-card.is-focus .wd-reset{min-height:44px;padding:0 20px}
+.work-aip .wd-card.is-focus .wd-mini{display:flex;align-items:center}
+.work-aip .wd-card.is-focus .wd-status{flex:none;min-height:0;justify-self:end;text-align:right;font-size:14px;line-height:1.35}
+.work-aip .wd-m{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:1.5px solid #4a3d28;border-radius:50%;background:#0f0d0a;color:var(--champ);font-size:14px;font-weight:650;transition:border-color .3s,box-shadow .3s,color .3s}
+.work-aip .wd-m:hover{border-color:#8a6a3c}
+.work-aip .wd-m.is-seen{border-color:var(--gold)}
+/* a finished step: the number gives way to a green check */
+.work-aip .wd-m .wd-dn{display:none}
+.work-aip .wd-m .wd-dn svg{display:block;width:17px;height:17px;fill:none;stroke:#7be3ae;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.work-aip .wd-m.is-done{border-color:#3fae7c;background:rgba(63,174,124,.16)}
+.work-aip .wd-m.is-done .wd-n{display:none}
+.work-aip .wd-m.is-done .wd-dn{display:block;animation:wd-pop .4s var(--ease)}
+@keyframes wd-pop{from{transform:scale(.5);opacity:0}}
+.work-aip .wd-m.is-active{border-color:var(--champ);color:#fff;box-shadow:0 0 0 4px rgba(217,173,103,.12),0 0 20px rgba(245,200,66,.34)}
+.work-aip .wd-m:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.work-aip .wd-m .wd-prog{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none}
+.work-aip .wd-m.is-timed .wd-prog circle{opacity:1}
+.work-aip .wd-seg{position:relative;flex:none;width:28px;height:1.5px;background:#3a3024;overflow:hidden}
+.work-aip .wd-seg b{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
 
 /* the panel: what you see, what is running in the background, and the same moment without it */
 /* the panel changes height smoothly from step to step; the clip only cuts at its bottom edge, so glows are left alone */
@@ -107,17 +135,41 @@
 .work-aip .wd-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
 .work-aip .wd-list p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
 .work-aip .wd-list li.is-rule p{color:var(--champ)}
-.work-aip .wd-ck{display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--gold);border-radius:50%;background:rgba(217,173,103,.12)}
-.work-aip .wd-ck svg{width:13px;height:13px;fill:none;stroke:var(--champ);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .2s var(--ease)}
-.work-aip .wd-rv.is-in .wd-ck svg{stroke-dashoffset:0}
+.work-aip .wd-ck{position:relative;display:grid;place-items:center;flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid #4a3d28;border-radius:50%;transition:border-color .3s,background .3s}
+/* the line that is on its way: its ring fills once, steadily, and the line lands as it closes. No spinner. */
+.work-aip .wd-arc{position:absolute;inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);transform:rotate(-90deg);transition:opacity .25s}
+.work-aip .wd-arc circle{fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:64.4;stroke-dashoffset:64.4}
+.work-aip .wd-detail.is-quick .wd-rv.is-next .wd-arc circle{animation:wd-arc .42s linear forwards}
+@keyframes wd-arc{to{stroke-dashoffset:0}}
+.work-aip .wd-rv.is-in .wd-arc{opacity:0}
+.work-aip .wd-rv.is-in .wd-ck{border-color:var(--gold);background:rgba(217,173,103,.12)}
+.work-aip .wd-ck svg:not(.wd-arc){width:13px;height:13px;fill:none;stroke:var(--champ);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .2s var(--ease)}
+.work-aip .wd-rv.is-in .wd-ck svg:not(.wd-arc){stroke-dashoffset:0}
 .work-aip .wd-chip{display:inline-flex;align-items:center;gap:6px;margin-right:9px;font-size:12.5px;font-weight:650;letter-spacing:.03em;color:var(--gold);white-space:nowrap}
 .work-aip .wd-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .work-aip .wd-chip.is-auto::before{background:none;box-shadow:inset 0 0 0 1.5px var(--gold)}
 .work-aip .wd-chip.is-both::before{width:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--gold)}
 .work-aip .wd-wo-text{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
 /* lines tick in one at a time; they keep their space while hidden, so nothing moves */
-.work-aip .wd-rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.work-aip .wd-rv.is-in{opacity:1;transform:none}
+.work-aip .wd-tx{position:relative;min-width:0}
+.work-aip .wd-rv .wd-tx>p{opacity:0;transition:opacity .45s var(--ease)}
+.work-aip .wd-rv.is-in .wd-tx>p{opacity:1}
+.work-aip .wd-sk{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;transition:opacity .3s}
+.work-aip .wd-rv.is-in .wd-sk{opacity:0}
+.work-aip .wd-sk span{display:flex;align-items:center;gap:9px;flex:1 1 0;min-height:0}
+.work-aip .wd-sk i{display:block;flex:1 1 auto;height:10px;border-radius:5px;background:rgba(217,173,103,.10)}
+/* only the row that is next has a slow sheen; the ones after it wait quietly */
+.work-aip .wd-rv.is-next .wd-sk i{background:linear-gradient(100deg,rgba(217,173,103,.11) 35%,rgba(245,200,66,.26) 50%,rgba(217,173,103,.11) 65%) 100% 0/300% 100%;animation:wd-shim 3s ease-in-out infinite}
+.work-aip .wd-sk i.is-chip{flex:0 0 62px}
+.work-aip .wd-sk i.is-last{flex:0 1 62%}
+.work-aip .wd-sk span:only-child i.is-last{flex:0 1 78%}
+.work-aip .wd-wo .wd-sk i{background:rgba(165,158,145,.12)}
+.work-aip .wd-wo.is-next .wd-sk i{background:linear-gradient(100deg,rgba(165,158,145,.12) 35%,rgba(165,158,145,.28) 50%,rgba(165,158,145,.12) 65%) 100% 0/300% 100%}
+@keyframes wd-shim{to{background-position:0 0}}
+.work-aip .wd-ck-s{width:16px;height:16px;margin:0;border-color:#4a4439}
+.work-aip .wd-wo .wd-arc circle{stroke:#cfc8ba}
+.work-aip .wd-wo.is-in .wd-ck-s{display:none}
+.work-aip .wd-card[data-wd-mode="paused"] .wd-sk i{animation-play-state:paused}
 .work-aip .wd-detail.is-swap .wd-moment,.work-aip .wd-detail.is-swap .wd-piece,.work-aip .wd-detail.is-swap .wd-endscreen{animation:wd-in .5s var(--ease) both}
 @keyframes wd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* custom build: one piece at a time */
@@ -137,6 +189,10 @@
 .work-aip .wa-card{flex-basis:calc((100% - var(--wa-gap)) / 2)}
 }
 @media(max-width:1010px){
+.work-aip .wd-card.is-focus .wd-bar{grid-template-columns:auto minmax(0,1fr);border-radius:22px;padding:10px 16px 10px 10px;gap:10px 14px}
+.work-aip .wd-card.is-focus .wd-mini{grid-area:1/1/2/-1;justify-content:center;padding-top:2px}
+.work-aip .wd-card.is-focus .wd-btns{grid-area:2/1}
+.work-aip .wd-card.is-focus .wd-status{grid-area:2/2}
 .work-aip .wd-map.is-custom{height:480px}
 .work-aip .wd-map.is-custom .wd-node{width:104px;margin-left:-52px}
 .work-aip .wd-map.is-custom .wd-lab{font-size:14px;white-space:normal}
@@ -157,41 +213,37 @@
 .work-aip .wa-grid{--wa-gap:14px}
 .work-aip .wa-card{flex-basis:100%}
 .work-aip .wa-body{padding:20px 20px 24px}
-/* demo on phones: the steps become one row of numbered circles, and the panel stays put under them */
+/* demo on phones: the slim bar is always used for the four days; Custom build is a two-column list */
 .work-aip .wd-card{padding:20px 16px 0}
 .work-aip .wd-tab{padding:0 16px}
 .work-aip .wd-map,.work-aip .wd-map.is-custom{height:auto}
 .work-aip .wd-lines,.work-aip .wd-core{display:none}
-.work-aip .wd-map.is-row{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 8px}
-.work-aip .wd-map.is-row::before{content:"";position:absolute;left:26px;right:26px;top:calc(16px + 22px);height:1.5px;background:#3a3024}
-.work-aip .wd-map.is-row .wd-node{position:relative;left:auto!important;top:auto!important;width:auto;margin:0}
-.work-aip .wd-map.is-row .wd-ring{width:44px;height:44px}
-.work-aip .wd-map.is-row .wd-ring>svg:not(.wd-prog){width:20px;height:20px}
-.work-aip .wd-map.is-row .wd-ring i{top:-7px;right:-7px;width:19px;height:19px;font-size:11px}
-.work-aip .wd-map.is-row .wd-node.is-active .wd-ring{box-shadow:0 0 0 4px rgba(217,173,103,.12),0 0 22px rgba(245,200,66,.34)}
-.work-aip .wd-map.is-row .wd-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.work-aip .wd-card.is-focus .wd-map{display:none}
+.work-aip .wd-card.is-focus .wd-bar{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;padding:12px 10px 10px;border-radius:20px}
+.work-aip .wd-card.is-focus .wd-mini{grid-area:1/1}
+.work-aip .wd-card.is-focus .wd-btns{grid-area:2/1;justify-self:center}
+/* on phones the status line is kept for screen readers only: the circles and the panel already say where you are */
+.work-aip .wd-card.is-focus .wd-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.work-aip .wd-m{width:40px;height:40px}
+.work-aip .wd-seg{width:12px}
 .work-aip .wd-map.is-row.is-custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px 0 4px}
-.work-aip .wd-map.is-row.is-custom::before{display:none}
-.work-aip .wd-map.is-row.is-custom .wd-node{flex-direction:row;min-width:0;gap:8px;padding:8px;border:1px solid #2a251d;border-radius:12px;text-align:left}
+.work-aip .wd-map.is-row.is-custom .wd-node{position:relative;left:auto!important;top:auto!important;width:auto;margin:0;flex-direction:row;min-width:0;gap:8px;padding:8px;border:1px solid #2a251d;border-radius:12px;text-align:left}
 .work-aip .wd-map.is-row.is-custom .wd-ring{flex:none;width:34px;height:34px;transform:none;box-shadow:none}
 .work-aip .wd-map.is-row.is-custom .wd-ring svg{width:17px;height:17px}
-.work-aip .wd-map.is-row.is-custom .wd-lab{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;min-width:0;padding:0;background:none;font-size:14.5px;text-align:left;overflow-wrap:anywhere}
+.work-aip .wd-map.is-row.is-custom .wd-lab{min-width:0;padding:0;background:none;font-size:14.5px;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .work-aip .wd-map.is-row.is-custom .wd-node.is-active{border-color:var(--gold)}
 .work-aip .wd-detail{margin-top:12px;padding:22px 0 22px}
 .work-aip .wd-moment{margin-bottom:18px}
 .work-aip .wd-sys,.work-aip .wd-wo{padding:16px 16px 18px}
-.work-aip .wd-run{min-width:150px}
-.work-aip .wd-reset{padding:0 22px}
 }
 @media(max-width:380px){
-.work-aip .wd-map.is-row{padding-left:0;padding-right:0}
-.work-aip .wd-map.is-row .wd-ring{width:38px;height:38px}
-.work-aip .wd-map.is-row::before{top:calc(16px + 19px)}
-.work-aip .wd-run{min-width:132px;padding:0 18px}
-.work-aip .wd-reset{padding:0 18px}
+.work-aip .wd-m{width:36px;height:36px}
+.work-aip .wd-seg{width:9px}
+.work-aip .wd-card.is-focus .wd-run{min-width:120px;padding:0 18px}
+.work-aip .wd-card.is-focus .wd-reset{padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){
-.work-aip .wd-ring,.work-aip .wd-line,.work-aip .wd-tab,.work-aip .wa-card,.work-aip .wa-vis::after,.work-aip .wa-body h3,.work-aip .wd-rv,.work-aip .wd-ck svg,.work-aip .wd-sys,.work-aip .wd-detail{transition:none}
-.work-aip .wd-node.is-active .wd-ring,.work-aip .wa-card:hover,.work-aip .wd-rv{transform:none}
-.work-aip .wd-sys.is-working .wd-pulse i,.work-aip .wd-detail.is-swap .wd-moment,.work-aip .wd-detail.is-swap .wd-piece,.work-aip .wd-detail.is-swap .wd-endscreen{animation:none}
+.work-aip .wd-ring,.work-aip .wd-line,.work-aip .wd-tab,.work-aip .wa-card,.work-aip .wa-vis::after,.work-aip .wa-body h3,.work-aip .wd-rv,.work-aip .wd-ck svg,.work-aip .wd-sys,.work-aip .wd-detail,.work-aip .wd-map,.work-aip .wd-card.is-focus .wd-map,.work-aip .wd-tx>p,.work-aip .wd-sk{transition:none}
+.work-aip .wd-node.is-active .wd-ring,.work-aip .wa-card:hover{transform:none}
+.work-aip .wd-sys.is-working .wd-pulse i,.work-aip .wd-rv.is-next .wd-sk i,.work-aip .wd-m.is-done .wd-dn,.work-aip .wd-detail.is-quick .wd-rv.is-next .wd-arc circle,.work-aip .wd-detail.is-swap .wd-moment,.work-aip .wd-detail.is-swap .wd-piece,.work-aip .wd-detail.is-swap .wd-endscreen{animation:none}
 }

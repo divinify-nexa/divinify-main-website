@@ -4,6 +4,11 @@
    running in the background (each line marked AI, Automation or both), and what happens without it.
    The last tab shows the pieces a custom build is made from.
 
+   Once a day is started (Run it, or a click on a step) the big map tucks into a slim bar that stays
+   pinned under the site header, so the steps and the Pause button stay in view while the panel is
+   read. Lines that have not arrived yet show as quiet placeholder rows, and the next one has a ring
+   that fills steadily until it lands, so it reads as "more is coming" and never as a slow page.
+
    Rules the copy follows, so keep them when editing:
    - the AI voice agent only answers when the owner does not pick up
    - people request a time, the owner approves it; nothing books itself
@@ -35,6 +40,8 @@
   };
   function icon(k) { return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + ICON[k] + '"/></svg>'; }
   var TAG = { ai: 'AI', auto: 'Automation', both: 'AI + Automation' };
+  /* the ring beside a line that is on its way: it fills once, steadily, and the line lands when it closes */
+  var ARC = '<svg class="wd-arc" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.25"/></svg>', ARC_LEN = 64.4;
   function chip(t) { return t ? '<b class="wd-chip is-' + t + '">' + TAG[t] + '</b>' : ''; }
 
   /* One real day per kind of business. time + moment = what the owner sees; lines = what runs in
@@ -146,11 +153,11 @@
 
   var $ = function (s) { return root.querySelector(s); };
   var tabs = $('[data-wd-tabs]'), nameEl = $('[data-wd-name]'), map = $('[data-wd-map]'), detail = $('[data-wd-detail]');
-  var runBtn = $('[data-wd-run]'), resetBtn = $('[data-wd-reset]'), statusEl = $('[data-wd-status]'), card = $('[data-wd-card]');
+  var runBtn = $('[data-wd-run]'), resetBtn = $('[data-wd-reset]'), statusEl = $('[data-wd-status]'), card = $('[data-wd-card]'), mini = $('[data-wd-mini]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = window.matchMedia ? window.matchMedia('(max-width: 720px)') : { matches: false };
   var NS = 'http://www.w3.org/2000/svg', RING = 198;
-  var cur = 0, sel = -1, nodes = [], pos = [], edges = [], svg = null;
+  var cur = 0, sel = -1, nodes = [], minis = [], segs = [], pos = [], edges = [], svg = null;
   var mode = 'idle';            /* idle | playing | paused | done */
   var clock = null, raf = 0, last = 0, timers = [], rv = [], touched = false;
   var TRAVEL = 850, WORD = 210; /* a run: the light takes TRAVEL ms between steps; each line stays up about WORD ms per word */
@@ -171,8 +178,18 @@
     var on = shown ? ' is-in' : '';
     return '<div class="wd-moment"><p class="wd-kicker">What you see</p><p class="wd-time">' + esc(s.time) + '</p><h3>' + esc(s.moment) + '</h3></div>' +
       '<div class="wd-cols"><div class="wd-sys' + (shown ? '' : ' is-working') + '"><p class="wd-head"><span class="wd-pulse" aria-hidden="true"><i></i><i></i><i></i></span>Running in the background</p><ul class="wd-list">' +
-      s.lines.map(function (l) { return '<li class="wd-rv' + on + (l[0] ? '' : ' is-rule') + '"><span class="wd-ck" aria-hidden="true">' + icon('check') + '</span><p>' + chip(l[0]) + esc(l[1]) + '</p></li>'; }).join('') +
-      '</ul></div><div class="wd-wo wd-rv' + on + '"><p class="wd-head">Without it</p><p class="wd-wo-text">' + esc(s.without) + '</p></div></div>';
+      s.lines.map(function (l) { return '<li class="wd-rv' + on + (l[0] ? '' : ' is-rule') + '"><span class="wd-ck" aria-hidden="true">' + ARC + icon('check') + '</span><div class="wd-tx"><p>' + chip(l[0]) + esc(l[1]) + '</p></div></li>'; }).join('') +
+      '</ul></div><div class="wd-wo wd-rv' + on + '"><p class="wd-head"><span class="wd-ck wd-ck-s" aria-hidden="true">' + ARC + '</span>Without it</p><div class="wd-tx"><p class="wd-wo-text">' + esc(s.without) + '</p></div></div></div>';
+  }
+  /* loading rows: one soft bar per line of the text that is on its way, so nothing moves when it lands */
+  function skeletons() {
+    rv.forEach(function (el) {
+      var tx = el.querySelector('.wd-tx'), p = tx && tx.firstElementChild; if (!p || el.classList.contains('is-in')) return;
+      var lh = parseFloat(getComputedStyle(p).lineHeight) || 24, n = Math.max(1, Math.round(p.offsetHeight / lh)), h = '', i;
+      for (i = 0; i < n; i++) h += '<span>' + (i === 0 && p.querySelector('.wd-chip') ? '<i class="is-chip"></i>' : '') + '<i' + (i === n - 1 ? ' class="is-last"' : '') + '></i></span>';
+      var sk = document.createElement('div'); sk.className = 'wd-sk'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = h; tx.appendChild(sk);
+    });
+    if (rv[0]) rv[0].classList.add('is-next');
   }
   function pieceHtml(s) {
     return '<div class="wd-piece"><p class="wd-piece-tag">' + chip(s.tag) + '</p><h3>' + esc(s.title) + '</h3><p class="wd-body">' + esc(s.body) + '</p><p class="wd-seen"><b>Seen in</b> ' + esc(s.seen) + '</p></div>';
@@ -204,6 +221,16 @@
     card.classList.toggle('is-custom', custom);
     map.classList.toggle('is-custom', custom);
     map.classList.toggle('is-row', narrow.matches);
+    map.style.transition = 'none';                                   /* the map comes back at full size at once, so its lines are drawn right */
+    card.classList.toggle('is-focus', narrow.matches && !custom);   /* phones always use the slim bar */
+    void map.offsetHeight; map.style.transition = '';
+    card.style.setProperty('--wd-top', headH() + 'px');
+    mini.innerHTML = custom ? '' : c.steps.map(function (s, k) {
+      return (k ? '<i class="wd-seg" aria-hidden="true"><b></b></i>' : '') + '<button type="button" class="wd-m" data-k="' + k + '" aria-pressed="false" aria-label="Step ' + (k + 1) + ': ' + s.label + '" title="' + s.label + '">' +
+        '<svg class="wd-prog" aria-hidden="true" viewBox="0 0 66 66"><circle cx="33" cy="33" r="31.5"/></svg><span class="wd-n">' + (k + 1) + '</span><span class="wd-dn" aria-hidden="true">' + icon('check') + '</span></button>';
+    }).join('');
+    minis = [].slice.call(mini.querySelectorAll('.wd-m'));
+    segs = [].slice.call(mini.querySelectorAll('.wd-seg b'));
     pos = layout(c.steps.length);
     map.innerHTML = (custom ? '<div class="wd-core" aria-hidden="true">' + icon('spark') + '<span>Your system</span></div>' : '') +
       c.steps.map(function (s, k) {
@@ -241,6 +268,31 @@
     var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, p = edge.getPointAtLength(edge.getTotalLength() * e);
     dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); dot.classList.toggle('is-on', t < 1);
   }
+  /* the big map and the slim bar show the same steps, so every state is set on both */
+  function both(k) { return [nodes[k], minis[k]].filter(Boolean); }
+  function lit(k, t) { if (edges[k]) edges[k].classList.toggle('is-lit', t > 0); if (segs[k]) segs[k].style.transform = 'scaleX(' + t + ')'; }
+  function arc(i, p) { var c = rv[i] && rv[i].querySelector('.wd-arc circle'); if (c) c.style.strokeDashoffset = (ARC_LEN * (1 - p)).toFixed(1); }
+  /* a finished step gets a green check in the slim bar */
+  function done(k, on) { if (minis[k]) { minis[k].classList.toggle('is-done', on); if (on) minis[k].classList.remove('is-active'); } }
+  function headH() { var h = document.querySelector('.hd'); return h && /sticky|fixed/.test(getComputedStyle(h).position) ? h.offsetHeight : 0; }
+  /* tuck the map away and, if asked, bring the card to the top of the screen so the steps, the buttons and the panel are all in view */
+  function focus(scroll) {
+    if (isCustom()) return;
+    card.style.setProperty('--wd-top', headH() + 'px');
+    card.classList.add('is-focus');
+    if (!scroll) return;
+    var y = card.getBoundingClientRect().top + window.pageYOffset - headH() - 10;
+    if (Math.abs(y - window.pageYOffset) > 4) window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+  }
+  /* is enough of the panel on screen to read? If the visitor scrolled down inside it on purpose, leave them there */
+  function panelInView() { var r = detail.getBoundingClientRect(); return r.bottom > headH() + 160 && r.top < window.innerHeight - 140; }
+  /* during a run, each new step starts at the top of the panel. If the visitor is still on the demo but has
+     scrolled so that top is hidden, bring it back; if they have left the demo, leave them alone. */
+  function follow() {
+    var c = card.getBoundingClientRect(), d = detail.getBoundingClientRect(), b = mini.parentNode.getBoundingClientRect();
+    if (c.bottom < headH() + 80 || c.top > window.innerHeight - 80) return;
+    if (d.top < b.bottom - 8 || d.top > window.innerHeight - 160) focus(true);
+  }
   /* custom build: a short light from the centre out to the piece that was picked */
   function spoke(k) {
     edges.forEach(function (e) { e.classList.remove('is-lit'); });
@@ -255,7 +307,8 @@
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function reveal(i) {
     if (!rv[i]) return;
-    rv[i].classList.add('is-in');
+    rv[i].classList.remove('is-next'); rv[i].classList.add('is-in');
+    if (rv[i + 1]) rv[i + 1].classList.add('is-next');
     if (i === rv.length - 1) { var sys = detail.querySelector('.wd-sys'); if (sys) sys.classList.remove('is-working'); }
   }
   /* how: 'static' = everything shown at once; 'quick' = lines tick in fast (a click);
@@ -264,26 +317,30 @@
     var c = ALL[cur], s = c.steps[k], custom = isCustom();
     clearTimers(); sel = k;
     if (reduced && how === 'quick') how = 'static';
-    nodes.forEach(function (n, i) { n.classList.toggle('is-active', i === k); n.classList.remove('is-timed'); n.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
-    nodes[k].classList.add('is-seen');
+    c.steps.forEach(function (x, i) { both(i).forEach(function (n) { n.classList.toggle('is-active', i === k); n.classList.remove('is-timed'); n.setAttribute('aria-pressed', i === k ? 'true' : 'false'); if (i === k) n.classList.add('is-seen'); }); done(i, i !== k && !!minis[i] && minis[i].classList.contains('is-seen')); });
+    detail.classList.toggle('is-quick', how === 'quick');
     put(custom ? pieceHtml(s) : stepHtml(s, how === 'static'));
     fit();
     detail.classList.remove('is-swap'); void detail.offsetWidth; if (how !== 'static') detail.classList.add('is-swap');
     rv = [].slice.call(detail.querySelectorAll('.wd-rv'));
     if (custom) { say(); if (how !== 'static') spoke(k); else edges.forEach(function (e, i) { e.classList.toggle('is-lit', i === k); }); return; }
-    if (how === 'quick') rv.forEach(function (el, i) { timers.push(setTimeout(function () { reveal(i); }, 320 + i * 300)); });
+    if (how !== 'static') skeletons();
+    if (how === 'quick') rv.forEach(function (el, i) { timers.push(setTimeout(function () { reveal(i); }, 520 + i * 420)); });
     say();
   }
   function say() {
-    if (isCustom() || mode === 'done' || sel < 0) { statusEl.textContent = ''; return; }
+    if (isCustom()) { statusEl.textContent = ''; return; }
+    if (mode === 'done' || sel < 0) { statusEl.textContent = mode === 'done' ? 'All ' + ALL[cur].steps.length + ' steps done' : ''; return; }
     var c = ALL[cur], t = 'tep ' + (sel + 1) + ' of ' + c.steps.length + ': ' + c.steps[sel].label;
-    statusEl.textContent = mode === 'paused' ? 'Paused on s' + t + '. Press Play to keep going.' : 'S' + t;
+    statusEl.textContent = mode === 'paused' ? 'Paused on step ' + (sel + 1) + ' of ' + c.steps.length + '. Press Play to keep going.' : 'S' + t;
   }
-  map.addEventListener('click', function (e) {
-    var n = e.target.closest('.wd-node');
+  card.addEventListener('click', function (e) {
+    var n = e.target.closest('.wd-node, .wd-m');
     if (!n) return;
+    var first = !card.classList.contains('is-focus');
     touched = true;
     var k = +n.getAttribute('data-k');
+    focus(first);
     /* clicking a step during a run pauses the run there; Play carries on from the step after it */
     if (mode === 'playing' || mode === 'paused') { halt(); select(k, 'quick'); clock = { k: k, e: 1, D: 1, ev: [], fired: 0, phase: 'dwell', te: 0 }; setMode('paused'); return; }
     if (mode === 'done') setMode('idle');
@@ -299,30 +356,34 @@
     ev.push(t); t += read(s.without) + 1300;
     return { ev: ev, D: t };
   }
-  function ring(k, p) { var c = nodes[k] && nodes[k].querySelector('.wd-prog circle'); if (c) c.style.strokeDashoffset = (RING * (1 - p)).toFixed(1); }
+  function ring(k, p) { both(k).forEach(function (n) { var c = n.querySelector('.wd-prog circle'); if (c) c.style.strokeDashoffset = (RING * (1 - p)).toFixed(1); }); }
   function startStep(k) {
     var p = plan(ALL[cur].steps[k]);
     select(k, 'timed');
-    nodes[k].classList.add('is-timed'); ring(k, 0);
+    both(k).forEach(function (n) { n.classList.add('is-timed'); }); ring(k, 0);
     clock = { k: k, e: 0, D: p.D, ev: p.ev, fired: 0, phase: 'dwell', te: 0 };
     say();
+    if (k > 0) follow();
   }
   function advance(dt) {
     var c = clock, n = ALL[cur].steps.length; if (!c) return;
     if (c.phase === 'dwell') {
       c.e += dt;
       while (c.fired < c.ev.length && c.ev[c.fired] <= c.e) { reveal(c.fired); c.fired++; }
+      if (c.fired < c.ev.length) { var a0 = c.fired ? c.ev[c.fired - 1] : 0; arc(c.fired, Math.max(0, Math.min(1, (c.e - a0) / (c.ev[c.fired] - a0)))); }
       ring(c.k, Math.min(1, c.e / c.D));
       if (c.e < c.D) return;
-      nodes[c.k].classList.remove('is-timed');
+      both(c.k).forEach(function (x) { x.classList.remove('is-timed'); });
+      done(c.k, true);
       if (c.k === n - 1) { finish(); return; }
+      if (reduced) { lit(c.k, 1); startStep(c.k + 1); return; }
       if (edges[c.k]) edges[c.k].classList.add('is-lit');
-      if (!edges[c.k] || reduced) { startStep(c.k + 1); return; }
       c.phase = 'travel'; c.te = 0;
     } else {
       c.te += dt;
       var t = Math.min(1, c.te / TRAVEL); dotAt(edges[c.k], t);
-      if (t >= 1) startStep(c.k + 1);
+      if (segs[c.k]) segs[c.k].style.transform = 'scaleX(' + (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2).toFixed(3) + ')';
+      if (t >= 1) { lit(c.k, 1); startStep(c.k + 1); }
     }
   }
   function frame(now) {
@@ -343,16 +404,15 @@
   function run() {
     if (isCustom()) return;
     stop();
-    nodes.forEach(function (n) { n.classList.remove('is-active', 'is-seen', 'is-timed'); });
-    edges.forEach(function (e) { e.classList.remove('is-lit'); });
+    ALL[cur].steps.forEach(function (x, k) { both(k).forEach(function (n) { n.classList.remove('is-active', 'is-seen', 'is-timed'); }); done(k, false); lit(k, 0); });
+    focus(true);
     mode = 'playing'; startStep(0); setMode('playing'); go();
   }
   function pause() { if (mode !== 'playing') return; cancelAnimationFrame(raf); setMode('paused'); }
-  function resume() { if (mode !== 'paused' || !clock) return; setMode('playing'); go(); }
+  function resume() { if (mode !== 'paused' || !clock) return; focus(!panelInView()); setMode('playing'); go(); }
   function finish() {
     stop(); sel = -1;
-    nodes.forEach(function (n) { n.classList.remove('is-active', 'is-timed'); n.classList.add('is-seen'); n.setAttribute('aria-pressed', 'false'); });
-    edges.forEach(function (e) { e.classList.add('is-lit'); });
+    ALL[cur].steps.forEach(function (x, k) { both(k).forEach(function (n) { n.classList.remove('is-active', 'is-timed'); n.classList.add('is-seen'); n.setAttribute('aria-pressed', 'false'); }); done(k, true); lit(k, 1); });
     put(endHtml(ALL[cur]));
     fit();
     detail.classList.remove('is-swap'); void detail.offsetWidth; detail.classList.add('is-swap');
