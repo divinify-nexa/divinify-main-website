@@ -714,6 +714,14 @@
 .work-sw .zv-fp em{display:none}
 }
 
+/* the Onboarding tabs keep spare room on every phone width */
+@container (max-width:400px){
+.work-sw .zv-utabs button{padding:0 6px;gap:5px;font-size:13px}
+}
+@container (max-width:335px){
+.work-sw .zv-utabs button{padding:0 5px;gap:4px;font-size:12.5px}
+}
+
 /* the narrowest phones */
 @container (max-width:340px){
 .work-sw .zv-strip{display:grid;gap:6px;padding:12px 14px}
@@ -728,7 +736,6 @@
 .work-sw .zv-table.is-onb .zv-tr span:nth-child(2){grid-column:3/4}
 }
 @container (max-width:310px){
-.work-sw .zv-utabs button{padding:0 6px;font-size:12.5px}
 .work-sw .zv-utabs b{display:none}
 }
 
