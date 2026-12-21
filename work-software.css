@@ -106,7 +106,7 @@
 
 /* page frame */
 .work-sw .zv-main{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#3f3f46 transparent}
-.work-sw .zv-page{display:grid;align-content:start;gap:14px;max-width:1010px;margin:0 auto;padding:26px 26px 44px}
+.work-sw .zv-page{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;max-width:1010px;margin:0 auto;padding:26px 26px 44px}
 .work-sw .zv-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .work-sw .zv-title h3,.work-sw .zv-hd h3{font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
 .work-sw .zv-sub{margin-top:5px;font-size:13.5px;line-height:1.45;color:var(--mut)}
@@ -702,6 +702,8 @@
 .work-sw .zv-kids{flex-wrap:wrap}
 }
 @container (max-width:460px){
+.work-sw .zv-utabs{gap:0}
+.work-sw .zv-utabs button{padding:0 8px;white-space:nowrap}
 .work-sw .zv-logo{font-size:18px}
 .work-sw .zv-me{display:none}
 .work-sw .zv-teams,.work-sw .zv-jobs{grid-template-columns:minmax(0,1fr)}
@@ -710,6 +712,24 @@
 .work-sw .zv-stats6{grid-template-columns:repeat(2,minmax(0,1fr))}
 .work-sw .zv-seg.is-tabs{max-width:100%;overflow-x:auto}
 .work-sw .zv-fp em{display:none}
+}
+
+/* the narrowest phones */
+@container (max-width:340px){
+.work-sw .zv-strip{display:grid;gap:6px;padding:12px 14px}
+.work-sw .zv-strip span{text-align:left}
+.work-sw .zv-seg button{padding:0 8px;gap:5px}
+.work-sw .zv-fr{padding:0 24px;gap:8px}
+.work-sw .zv-fr>b{font-size:21px}
+.work-sw .zv-fl{font-size:12.5px;line-height:1.2}
+.work-sw .zv-fl em{display:none}
+.work-sw .zv-table.is-onb .zv-tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 0}
+.work-sw .zv-table.is-onb .zv-tr .zv-on{grid-column:1/3}
+.work-sw .zv-table.is-onb .zv-tr span:nth-child(2){grid-column:3/4}
+}
+@container (max-width:310px){
+.work-sw .zv-utabs button{padding:0 6px;font-size:12.5px}
+.work-sw .zv-utabs b{display:none}
 }
 
 /* one-time highlight that runs down the menu when the window first comes into view */
@@ -732,7 +752,7 @@
 .work-sw [data-sw="hub"] .is-teal{--c:#14b8a6;--ct:#5eead4}
 .work-sw [data-sw="hub"] .is-grey{--c:#737373;--ct:#d4d4d4}
 .work-sw .oh-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#404040 transparent}
-.work-sw .oh-wrap{display:grid;align-content:start;gap:16px;max-width:1090px;margin:0 auto;padding:28px 20px 60px}
+.work-sw .oh-wrap{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;max-width:1090px;margin:0 auto;padding:28px 20px 60px}
 .work-sw .oh-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .work-sw .oh-top>b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .work-sw .oh-top nav,.work-sw .oh-pills,.work-sw .oh-filter{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#141414}
@@ -849,7 +869,7 @@
 .work-sw .oh-mtabs button{min-height:40px;padding:0 9px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-size:13.5px;font-weight:500;color:var(--mut)}
 .work-sw .oh-mtabs button[aria-pressed="true"]{border-bottom-color:#818cf8;color:#fff}
 .work-sw .oh-mtabs>span{margin-left:auto;padding:5px 11px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-weight:600}
-.work-sw .oh-mbody{display:grid;align-content:start;gap:10px;min-height:0;padding:16px 20px 22px;overflow-y:auto}
+.work-sw .oh-mbody{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:10px;min-height:0;padding:16px 20px 22px;overflow-y:auto}
 .work-sw .oh-h5{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:650}
 .work-sw .oh-trc{padding:2px 9px;border-radius:999px;background:#1f1f22;font-style:normal;font-size:12px;font-weight:500}
 .work-sw .is-up{--t:#34d399}
@@ -998,7 +1018,7 @@
 .work-sw .oh-steps i .sw-ic{width:12px;height:12px}
 .work-sw .oh-steps button[aria-current="step"]{background:#262626;font-weight:600;color:#fff}
 .work-sw .oh-steps button[aria-current="step"] i{border-color:var(--i);background:var(--i);color:#fff}
-.work-sw .oh-stepbody{display:grid;gap:14px}
+.work-sw .oh-stepbody{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .work-sw .oh-stepnav{display:flex;justify-content:space-between;gap:10px}
 .work-sw .oh-rows p{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
 .work-sw .oh-rows p:first-child{border-top:0;padding-top:0}
@@ -1006,7 +1026,7 @@
 .work-sw .oh-rows i{font-style:normal;color:var(--dim)}
 .work-sw .oh-rows em{font-style:normal;font-size:12.5px;color:var(--mut)}
 .work-sw .oh-rows.is-tight p{padding:5px 0;border-top:0}
-.work-sw .oh-cols2{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.work-sw .oh-cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 26px}
 .work-sw .oh-cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .work-sw .oh-cols4 p{margin-bottom:7px;font-size:13.5px;line-height:1.4}
 .work-sw .oh-dump{display:grid;gap:8px;margin:12px 0}
@@ -1080,6 +1100,14 @@
 .work-sw .oh-cols2{gap:6px 16px}
 .work-sw .oh-mtabs>span{display:none}
 .work-sw .oh-tools.is-social .oh-solid{margin-left:0}
+}
+
+@container (max-width:460px){
+.work-sw .oh-cols2{grid-template-columns:minmax(0,1fr)}
+.work-sw .oh-pills{display:flex}
+.work-sw .oh-pills button{flex:1 1 auto;justify-content:center;padding:0 8px}
+.work-sw .oh-mbody{padding:14px 12px 18px}
+.work-sw .oh-pth,.work-sw .oh-ptr{grid-template-columns:minmax(0,1fr) 34px 80px;padding:0 10px}
 }
 
 /* one-time highlight across the top menu when the window first comes into view */
