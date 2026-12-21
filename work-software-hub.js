@@ -8,7 +8,7 @@
   if (!win) return;
   const root = win.querySelector('[data-sw-root]'), tryEl = win.querySelector('[data-sw-try]');
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const I = { x: 'M6 6l12 12 M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7.5', plus: 'M12 5v14 M5 12h14', left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6', down: 'M6 9l6 6 6-6', pause: 'M8 5v14 M16 5v14', play: 'M8 5l11 7-11 7z', cal: 'M5 7h14v12H5z M5 10.6h14 M9 5v3.4 M15 5v3.4', folder: 'M4 7h6l2 2h8v10H4z', book: 'M6 4h12v16H6z M9 8h6 M9 12h6', pen: 'M5 19l1-4L16 5l3 3L9 18z', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4', globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18', up: 'M12 19V6 M6 11l6-6 6 6', dn: 'M12 5v13 M6 13l6 6 6-6' };
+  const I = { x: 'M6 6l12 12 M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7.5', plus: 'M12 5v14 M5 12h14', left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6', down: 'M6 9l6 6 6-6', pause: 'M8 5v14 M16 5v14', play: 'M8 5l11 7-11 7z', cal: 'M5 7h14v12H5z M5 10.6h14 M9 5v3.4 M15 5v3.4', folder: 'M4 7h6l2 2h8v10H4z', book: 'M6 4h12v16H6z M9 8h6 M9 12h6', pen: 'M5 19l1-4L16 5l3 3L9 18z', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4', globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18', up: 'M12 19V6 M6 11l6-6 6 6', dn: 'M12 5v13 M6 13l6 6 6-6', trash: 'M5 7h14 M9 7V5h6v2 M7 7l1 12h8l1-12', repeat: 'M17 3l3 3-3 3 M20 6H8a4 4 0 0 0-4 4v1 M7 21l-3-3 3-3 M4 18h12a4 4 0 0 0 4-4v-1' };
   const ic = (k) => '<svg class="sw-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="' + I[k] + '"/></svg>';
   const ini = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
   const ME = 'Alex';
@@ -18,18 +18,19 @@
   const TYPES = { client: 'Client', internal: 'Internal', meeting: 'Meeting', site: 'On site' };
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   let tid = 0;
-  const task = (d, title, type, time, notes) => ({ id: 'k' + (tid++), d: d, title: title, type: type, time: time, notes: notes || '', done: false });
+  const REPEATS = [['', 'Does not repeat'], ['day', 'Every day'], ['week', 'Every week'], ['month', 'Every month']];
+  const task = (d, title, type, time, notes, repeat) => ({ id: 'k' + (tid++), d: d, title: title, type: type, time: time, notes: notes || '', repeat: repeat || '', done: false });
   const WEEKS = [
     { first: 11, tasks: [
-      task(0, 'Send the proposal to Bluewater Group', 'client', '09:00 AM', 'Two options, as discussed on Friday.'), task(0, 'Weekly planning', 'meeting', '11:00 AM', 'Priorities for the week.'), task(0, 'Review open requests', 'internal', '02:00 PM'),
+      task(0, 'Send the proposal to Bluewater Group', 'client', '09:00 AM', 'Two options, as discussed on Friday.'), task(0, 'Weekly planning', 'meeting', '11:00 AM', 'Priorities for the week.', 'week'), task(0, 'Review open requests', 'internal', '02:00 PM'),
       task(1, 'Site visit: Northgate Partners', 'site', '08:30 AM', 'Bring the signed checklist.'), task(1, 'Follow up with Cedar & Co.', 'client', '01:00 PM'),
       task(2, 'Client check-in call', 'meeting', '10:00 AM', 'Walk through last month’s results.'), task(2, 'Order supplies for next week', 'internal', '01:30 PM'), task(2, 'Set up accounts for the new hire', 'internal', '04:00 PM'),
       task(3, 'Send the monthly update to clients', 'client', '09:30 AM'), task(3, 'Walkthrough at Harborline Builders', 'site', '01:00 PM'),
-      task(4, 'Monthly meeting prep', 'internal', '09:00 AM', 'Pull last month’s notes and open decisions.'), task(4, 'Send weekly summary', 'client', '03:00 PM') ] },
+      task(4, 'Monthly meeting prep', 'internal', '09:00 AM', 'Pull last month’s notes and open decisions.'), task(4, 'Send weekly summary', 'client', '03:00 PM', '', 'week') ] },
     { first: 18, tasks: [
       task(0, 'Team meeting', 'meeting', '10:00 AM', 'December review.'), task(0, 'Update the welcome packet', 'internal', '02:00 PM'),
       task(1, 'New client kickoff', 'meeting', '09:00 AM'), task(1, 'Set up their account', 'internal', '11:00 AM'),
-      task(2, 'On-site review: Ironbridge Logistics', 'site', '10:00 AM'), task(3, 'Call back everyone on the waiting list', 'client', '09:00 AM'), task(3, 'Plan the February schedule', 'internal', '02:00 PM'), task(4, 'Send weekly summary', 'client', '03:00 PM') ] }
+      task(2, 'On-site review: Ironbridge Logistics', 'site', '10:00 AM'), task(3, 'Call back everyone on the waiting list', 'client', '09:00 AM'), task(3, 'Plan the February schedule', 'internal', '02:00 PM'), task(4, 'Send weekly summary', 'client', '03:00 PM', '', 'week') ] }
   ];
   WEEKS[0].tasks[0].done = true; WEEKS[0].tasks[1].done = true;
 
@@ -91,28 +92,45 @@
   ];
 
   /* ---------- state ---------- */
-  const S = { screen: 'calendar', week: 0, day: 0, task: null, adding: false, cc: 'clients', filter: 'all', client: null, ctab: 'overview', opcat: '', opstat: '', opdone: false, opadd: false, tpri: '', space: null, sfilter: '', meet: null, step: 0, secs: 0, paused: false };
-  const NAV = [['calendar', 'Calendar', 'Try it: tick a task off, open one to see its notes, or add one with the plus button.'], ['control', 'Control Center', 'Try it: open a client card, then switch to Operations or Requests.'], ['social', 'Content', 'Try it: open a channel, then change an item’s status as it moves toward published.'], ['meeting', 'Team Meeting', 'Try it: open the December meeting and step through it, from brain dump to decisions.']];
+  const S = { screen: 'calendar', week: 0, task: null, edit: null, adding: false, cc: 'clients', filter: 'all', client: null, ctab: 'overview', opcat: '', opstat: '', opdone: false, opadd: false, tpri: '', space: null, sfilter: '', meet: null, step: 0, secs: 0, paused: false };
+  const NAV = [['calendar', 'Calendar', 'Try it: drag a task to another day, tick one off, or open one to see its notes.'], ['control', 'Control Center', 'Try it: open a client card, then switch to Operations or Requests.'], ['social', 'Content', 'Try it: open a channel, then change an item’s status as it moves toward published.'], ['meeting', 'Team Meeting', 'Try it: open the December meeting and step through it, from brain dump to decisions.']];
   const shell = (body, over) => '<div class="oh-scroll" data-main><div class="oh-wrap"><header class="oh-top"><b>Operations Hub</b><nav aria-label="Operations Hub sample">' + NAV.map((n, i) => '<button type="button" style="--n:' + i + '" data-go="' + n[0] + '"' + (S.screen === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</button>').join('') + '</nav><span class="oh-me">alex@example.com</span></header>' + body + '</div></div>' + (over || '');
   const pills = (key, cur, items) => '<div class="oh-pills" role="group">' + items.map((i) => '<button type="button" data-' + key + '="' + i[0] + '" aria-pressed="' + (cur === i[0]) + '">' + i[1] + (i[2] != null ? '<b>' + i[2] + '</b>' : '') + '</button>').join('') + '</div>';
   const who = (k) => k ? '<span class="oh-who is-' + TEAM[k][1] + '" title="' + TEAM[k][0] + '">' + k + '</span>' : '<span class="oh-who is-none" title="Unassigned">?</span>';
 
   /* ---------- calendar ---------- */
+  const DAYNAME = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const mins = (t) => { const m = /^(\d+):(\d+) (AM|PM)$/.exec(t.time); return m ? (+m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + (+m[2]) : 9999; };
+  const clockOf = (t) => t.time.replace(/^0/, '');
   function calendar() {
-    const w = WEEKS[S.week], done = w.tasks.filter((t) => t.done).length, today = S.week === 0 ? w.tasks.filter((t) => t.d === 0) : [];
-    const card = (t) => '<div class="oh-task is-' + t.type + (t.done ? ' is-done' : '') + '"><button type="button" class="oh-tick" data-tick="' + t.id + '" aria-pressed="' + t.done + '" aria-label="Mark ' + esc(t.title) + ' done">' + ic('check') + '</button><button type="button" class="oh-topen" data-task="' + t.id + '"><b>' + esc(t.title) + '</b><span>' + t.time + '<i>' + TYPES[t.type] + '</i></span></button></div>';
-    return '<p class="oh-lead">Your week at a glance</p><div class="oh-calbar"><div class="oh-month"><button type="button" data-week="-1" aria-label="Previous week"' + (S.week === 0 ? ' disabled' : '') + '>' + ic('left') + '</button><b>January 2027</b><button type="button" data-week="1" aria-label="Next week"' + (S.week === WEEKS.length - 1 ? ' disabled' : '') + '>' + ic('right') + '</button></div><button type="button" class="oh-ghost" data-week="0">Today</button></div>' +
-      '<div class="oh-today"><section class="oh-card"><p><b>Today</b><span>Monday, Jan 11</span></p>' + (today.length ? '<div class="oh-tlist">' + today.map(card).join('') + '</div>' : '<p class="oh-quiet">' + (S.week ? 'You are looking at next week.' : 'Nothing scheduled today. Enjoy the calm.') + '</p>') + '</section>' +
-      '<section class="oh-card oh-week"><p class="oh-k">This week</p><p class="oh-wk"><b>' + w.tasks.length + '</b> tasks · <b>' + done + '</b> done</p><div class="oh-bar"><span style="width:' + Math.round(done / w.tasks.length * 100) + '%"></span></div></section></div>' +
-      '<div class="oh-dpick" role="group" aria-label="Day">' + DAYS.map((d, i) => '<button type="button" data-day="' + i + '" aria-pressed="' + (i === S.day) + '">' + d + '<b>' + (w.first + i) + '</b></button>').join('') + '</div>' +
-      '<div class="oh-cal">' + DAYS.map((d, i) => '<section class="oh-day' + (S.week === 0 && i === 0 ? ' is-today' : '') + (i === S.day ? ' is-sel' : '') + '"><h4>' + d + '<span>' + (w.first + i) + '</span></h4>' + w.tasks.filter((t) => t.d === i).map(card).join('') + '</section>').join('') + '</div>';
+    const w = WEEKS[S.week], done = w.tasks.filter((t) => t.done).length, wkend = w.tasks.some((t) => t.d > 4);
+    const card = (t) => '<div class="oh-task is-' + t.type + (t.done ? ' is-done' : '') + '" data-drag="' + t.id + '"><button type="button" class="oh-topen" data-task="' + t.id + '"><span>' + clockOf(t) + (t.repeat ? ic('repeat') : '') + '</span><b>' + esc(t.title) + '</b><i>' + TYPES[t.type] + '</i></button><button type="button" class="oh-tick" data-tick="' + t.id + '" aria-pressed="' + t.done + '" aria-label="Mark ' + esc(t.title) + ' done">' + ic('check') + '</button></div>';
+    return '<div class="oh-calhead"><div class="oh-week"><h3>Week of Jan ' + w.first + '</h3><p class="oh-wk"><b>' + w.tasks.length + '</b> tasks · <b>' + done + '</b> done</p><div class="oh-bar"><span style="width:' + Math.round(done / w.tasks.length * 100) + '%"></span></div></div>' +
+      '<div class="oh-calbar"><div class="oh-month"><button type="button" data-week="-1" aria-label="Previous week"' + (S.week === 0 ? ' disabled' : '') + '>' + ic('left') + '</button><b>January 2027</b><button type="button" data-week="1" aria-label="Next week"' + (S.week === WEEKS.length - 1 ? ' disabled' : '') + '>' + ic('right') + '</button></div><button type="button" class="oh-ghost" data-week="0">Today</button></div></div>' +
+      '<div class="oh-cal' + (wkend ? ' has-wkend' : '') + '">' + DAYS.map((d, i) => {
+        const ts = w.tasks.filter((t) => t.d === i).sort((a, b) => mins(a) - mins(b)), now = S.week === 0 && i === 0;
+        return '<section class="oh-day' + (now ? ' is-today' : '') + (i > 4 ? ' is-wkend' : '') + '" data-dayi="' + i + '" aria-label="' + DAYNAME[i] + ', January ' + (w.first + i) + '"><h4><span>' + d + '</span><b>' + (w.first + i) + '</b>' + (now ? '<i>Today</i>' : '') + '</h4><div class="oh-dtasks">' + (ts.length ? ts.map(card).join('') : '<p class="oh-none">No tasks</p>') + '</div></section>';
+      }).join('') + '</div>';
   }
+  /* the task window: the same form opens a task and adds a new one. S.edit holds the unsaved copy. */
+  const TIMES = (() => { const out = []; for (let h = 7; h <= 18; h++) for (let m = 0; m < 60; m += 30) { if (h === 18 && m) break; const hh = h % 12 || 12; out.push((hh < 10 ? '0' : '') + hh + ':' + (m ? '30' : '00') + ' ' + (h < 12 ? 'AM' : 'PM')); } return out; })();
+  const findTask = (id) => { let t = null; WEEKS.forEach((w) => w.tasks.forEach((x) => { if (x.id === id) t = x; })); return t; };
+  function startEdit(t) { S.edit = t ? { title: t.title, notes: t.notes, d: t.d, time: t.time, type: t.type, repeat: t.repeat, done: t.done, pick: false } : { title: '', notes: '', d: 0, time: '09:00 AM', type: 'client', repeat: '', done: false, pick: false }; }
   function calOver() {
     const fab = '<button type="button" class="oh-fab" data-adding aria-label="Add a task">' + ic('plus') + '</button>';
-    if (S.adding) return fab + '<div class="oh-scrim" data-close></div><form class="oh-modal is-sm" data-addtask role="dialog" aria-modal="true" aria-label="Add a task"><header><h4>Add a task</h4><button type="button" class="oh-x" data-close aria-label="Close">' + ic('x') + '</button></header><div class="oh-form"><label>What needs doing<input type="text" name="title" maxlength="60" placeholder="Call the printer" autocomplete="off"></label><label>Day<select name="day">' + DAYS.map((d, i) => '<option value="' + i + '">' + d + ' ' + (WEEKS[S.week].first + i) + '</option>').join('') + '</select></label><label>Type<select name="type">' + Object.keys(TYPES).map((k) => '<option value="' + k + '">' + TYPES[k] + '</option>').join('') + '</select></label></div><footer><button type="button" class="oh-ghost" data-close>Cancel</button><button type="submit" class="oh-solid">Add task</button></footer></form>';
-    if (!S.task) return fab;
-    let t; WEEKS.forEach((w) => w.tasks.forEach((x) => { if (x.id === S.task) t = x; }));
-    return fab + '<div class="oh-scrim" data-close></div><div class="oh-modal is-sm" role="dialog" aria-modal="true" aria-label="' + esc(t.title) + '"><header><h4>' + esc(t.title) + '</h4><button type="button" class="oh-x" data-close aria-label="Close">' + ic('x') + '</button></header><div class="oh-form"><p class="oh-meta"><span class="oh-chip is-' + t.type + '">' + TYPES[t.type] + '</span>' + t.time + '</p><p>' + (t.notes ? esc(t.notes) : '<em>No notes on this one.</em>') + '</p></div><footer><button type="button" class="oh-solid" data-tick="' + t.id + '">' + (t.done ? 'Mark as not done' : 'Mark as done') + '</button></footer></div>';
+    if (!S.edit || !(S.adding || S.task)) return fab;
+    const e = S.edit, w = WEEKS[S.week], add = S.adding, name = add ? 'New task' : 'Edit task';
+    const times = TIMES.indexOf(e.time) < 0 ? TIMES.concat([e.time]).sort((a, b) => mins({ time: a }) - mins({ time: b })) : TIMES;
+    const opts = (list, cur) => list.map((o) => '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+    return fab + '<div class="oh-scrim" data-close></div><form class="oh-modal is-task" data-taskform role="dialog" aria-modal="true" aria-label="' + name + '" novalidate><header><h4>' + name + '</h4><button type="button" class="oh-x" data-close aria-label="Close">' + ic('x') + '</button></header><div class="oh-form">' +
+      '<label><span>Title</span><input type="text" name="title" maxlength="60" autocomplete="off" value="' + esc(e.title) + '"' + (add ? ' placeholder="What needs doing?"' : '') + '></label>' +
+      '<label><span>Notes</span><textarea name="notes" rows="3" maxlength="240" placeholder="Notes">' + esc(e.notes) + '</textarea></label>' +
+      '<div class="oh-f2"><div class="oh-fl"><span id="oh-dtl">Date &amp; time</span><button type="button" class="oh-dt" data-pick aria-labelledby="oh-dtl oh-dtv" aria-expanded="' + e.pick + '"><b id="oh-dtv">Jan ' + (w.first + e.d) + ', 2027 · ' + e.time.replace(/^0/, '') + '</b>' + ic('cal') + '</button></div>' +
+      '<label><span>Type</span><select name="type">' + opts(Object.keys(TYPES).map((k) => [k, TYPES[k]]), e.type) + '</select></label></div>' +
+      (e.pick ? '<div class="oh-pick"><div class="oh-pdays" role="group" aria-label="Day">' + DAYS.map((d, i) => '<button type="button" data-pd="' + i + '" aria-pressed="' + (i === e.d) + '" aria-label="' + DAYNAME[i] + ', January ' + (w.first + i) + '">' + d + '<b>' + (w.first + i) + '</b></button>').join('') + '</div><label><span>Time</span><select name="time">' + opts(times.map((t) => [t, t.replace(/^0/, '')]), e.time) + '</select></label></div>' : '') +
+      '<label><span>' + ic('repeat') + 'Repeat</span><select name="repeat">' + opts(REPEATS, e.repeat) + '</select></label>' +
+      '<label class="oh-chk"><input type="checkbox" name="done"' + (e.done ? ' checked' : '') + '>Mark as done</label></div>' +
+      '<footer>' + (add ? '' : '<button type="button" class="oh-del" data-deltask>' + ic('trash') + 'Delete</button>') + '<button type="button" class="oh-ghost is-sq" data-close>Cancel</button><button type="submit" class="oh-solid">' + (add ? 'Add task' : 'Save') + '</button></footer></form>';
   }
 
   /* ---------- control center ---------- */
@@ -230,17 +248,19 @@
   let seen = false;
   if ('IntersectionObserver' in window) new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(win); else seen = true;
   setInterval(() => { if (S.screen !== 'meeting' || S.meet !== 'live' || S.paused || !seen || document.hidden) return; S.secs++; M.secs[S.step]++; const c = root.querySelector('[data-clock]'); if (c) c.textContent = clock(); }, 1000);
-  function closeOver() { const t = S.task, c = S.client; S.task = null; S.adding = false; S.client = null; draw(t ? '[data-task="' + t + '"]' : c ? '[data-client="' + c + '"]' : '[data-adding]'); }
+  function closeOver() { const t = S.task, c = S.client; S.task = null; S.adding = false; S.edit = null; S.client = null; draw(t ? '[data-task="' + t + '"]' : c ? '[data-client="' + c + '"]' : '[data-adding]'); }
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button,[data-close]'); if (!t || !root.contains(t)) return;
     const d = t.dataset;
-    if (d.go) { S.screen = d.go; S.task = null; S.adding = false; S.client = null; draw('[data-go="' + d.go + '"]'); }
+    if (d.go) { S.screen = d.go; S.task = null; S.adding = false; S.edit = null; S.client = null; draw('[data-go="' + d.go + '"]'); }
     else if ('close' in d) closeOver();
-    else if (d.week) { S.week = d.week === '0' ? 0 : Math.max(0, Math.min(WEEKS.length - 1, S.week + (+d.week))); S.day = 0; draw('[data-week="' + d.week + '"]:not([disabled])'); }
-    else if (d.day) { S.day = +d.day; draw('[data-day="' + d.day + '"]'); }
+    else if (d.week) { S.week = d.week === '0' ? 0 : Math.max(0, Math.min(WEEKS.length - 1, S.week + (+d.week))); draw('[data-week="' + d.week + '"]:not([disabled])'); }
     else if (d.tick) { const x = allTasks().find((k) => k.id === d.tick); x.done = !x.done; const was = S.task; S.task = null; draw(was ? '[data-task="' + d.tick + '"]' : '[data-tick="' + d.tick + '"]'); }
-    else if (d.task) { S.task = d.task; draw('.oh-x'); }
-    else if ('adding' in d) { S.adding = true; draw('.oh-form input'); }
+    else if (d.task) { S.task = d.task; startEdit(findTask(d.task)); draw('.oh-form [name="title"]'); }
+    else if ('adding' in d) { S.adding = true; startEdit(null); draw('.oh-form [name="title"]'); }
+    else if ('pick' in d) { S.edit.pick = !S.edit.pick; draw('[data-pick]'); }
+    else if (d.pd) { S.edit.d = +d.pd; draw('[data-pd="' + d.pd + '"]'); }
+    else if ('deltask' in d) { WEEKS.forEach((w) => { const i = w.tasks.findIndex((k) => k.id === S.task); if (i >= 0) w.tasks.splice(i, 1); }); S.task = null; S.edit = null; toast('Task deleted.'); draw('[data-adding]'); }
     else if (d.cc) { S.cc = d.cc; draw('[data-cc="' + d.cc + '"]'); }
     else if (d.filter) { S.filter = d.filter; draw('[data-filter="' + d.filter + '"]'); }
     else if (d.client) { const was = S.client; S.client = d.client; if (!was) S.ctab = 'overview'; draw(was ? '.oh-pager button' : '.oh-x'); }
@@ -267,6 +287,7 @@
   });
   root.addEventListener('change', (e) => {
     const t = e.target, d = t.dataset;
+    if (S.edit && t.form && 'taskform' in t.form.dataset) { if (t.name) S.edit[t.name] = t.type === 'checkbox' ? t.checked : t.value; if (t.name === 'time') { draw('.oh-form [name="time"]'); } return; }
     if ('opcat' in d) { S.opcat = t.value; draw('[data-opcat]'); }
     else if ('opstat' in d) { S.opstat = t.value; draw('[data-opstat]'); }
     else if (d.opst) { OPS.find((x) => x.id === d.opst).st = t.value; draw('[data-opst="' + d.opst + '"],[data-opfold]'); }
@@ -276,16 +297,75 @@
     else if (d.ved) { SPACES.forEach((s) => s.months.forEach((m) => m.rows.forEach((r) => { if (r.id === d.ved) r.ed = t.value; }))); }
     else if (d.pulse) { M.clients[+d.pulse][3] = t.value; draw('[data-pulse="' + d.pulse + '"]'); }
   });
+  root.addEventListener('input', (e) => { const t = e.target; if (!S.edit || !t.form || !('taskform' in t.form.dataset) || !t.name) return; S.edit[t.name] = t.type === 'checkbox' ? t.checked : t.value; });
   root.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target, d = f.dataset, inp = f.querySelector('input[type="text"]'), val = (inp.value || '').trim();
     if (!val) { inp.focus(); return; }
-    if ('addtask' in d) { WEEKS[S.week].tasks.push(task(+f.elements.day.value, val, f.elements.type.value, '09:00 AM')); S.adding = false; S.day = +f.elements.day.value; toast('Task added.'); draw('[data-adding]'); }
+    if ('taskform' in d) {
+      const x = S.edit, w = WEEKS[S.week];
+      if (S.adding) { const t = task(x.d, val, x.type, x.time, x.notes.trim(), x.repeat); t.done = x.done; w.tasks.push(t); S.adding = false; S.edit = null; toast('Task added.'); draw('[data-adding]'); }
+      else { const t = findTask(S.task), moved = t.d !== x.d; t.title = val; t.notes = x.notes.trim(); t.type = x.type; t.time = x.time; t.repeat = x.repeat; t.done = x.done; t.d = x.d; S.task = null; S.edit = null; toast(moved ? 'Moved to ' + DAYNAME[t.d] + ', Jan ' + (w.first + t.d) + '.' : 'Task saved.'); draw('[data-task="' + t.id + '"]'); }
+    }
     else if ('opform' in d) { OPS.unshift(op(val, 'admin', 'Jan 29', 0, 'med', 'A')); S.opadd = false; S.opcat = ''; S.opstat = ''; draw('[data-opadd]'); }
     else if ('dumpform' in d) { M.dump.push([val, '']); draw('.oh-opadd input'); }
     else if ('decform' in d) { M.decisions.push([val, false]); draw('.oh-opadd input'); }
   });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.task || S.adding || S.client)) closeOver(); });
+  /* ---------- calendar: move a task to another day, by dragging or from its card ---------- */
+  function moveTask(id, day) {
+    const w = WEEKS[S.week], t = w.tasks.find((k) => k.id === id);
+    if (!t || t.d === day || !(day >= 0 && day < 7)) return false;
+    t.d = day; toast('Moved to ' + DAYNAME[day] + ', Jan ' + (w.first + day) + '.'); return true;
+  }
+  /* a mouse drags straight away; a finger holds for a moment first, so swiping still scrolls */
+  let drag = null, swallow = false;
+  function dragStart() {
+    const d = drag, r = d.card.getBoundingClientRect();
+    d.on = true; clearTimeout(d.timer); unhint();
+    d.offx = d.x0 - r.left; d.offy = d.y0 - r.top;
+    d.ghost = d.card.cloneNode(true); d.ghost.classList.add('is-ghost'); d.ghost.setAttribute('aria-hidden', 'true'); d.ghost.style.width = r.width + 'px';
+    d.ghost.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
+    root.appendChild(d.ghost); d.card.classList.add('is-lifted'); root.classList.add('is-dragging');
+    const step = () => { if (!drag || !drag.on) return; const m = root.querySelector('[data-main]'), mr = m.getBoundingClientRect(), y = drag.y, by = y < mr.top + 56 ? -9 : y > mr.bottom - 56 ? 9 : 0; if (by) { m.scrollTop += by; dragMove(drag.x, drag.y); } drag.raf = requestAnimationFrame(step); };
+    d.raf = requestAnimationFrame(step);
+    dragMove(d.x, d.y);
+  }
+  function dragMove(x, y) {
+    const d = drag, rr = root.getBoundingClientRect(); d.x = x; d.y = y;
+    d.ghost.style.transform = 'translate(' + Math.round(x - rr.left - d.offx) + 'px,' + Math.round(y - rr.top - d.offy) + 'px) rotate(1.5deg)';
+    const el = document.elementFromPoint(x, y), day = el && el.closest('.oh-day'), over = day && root.contains(day) ? day : null;
+    if (over !== d.over) { if (d.over) d.over.classList.remove('is-drop'); d.over = over; if (over) over.classList.add('is-drop'); }
+  }
+  function dragEnd(drop) {
+    const d = drag; if (!d) return; drag = null; clearTimeout(d.timer); cancelAnimationFrame(d.raf);
+    window.removeEventListener('pointermove', onDragMove); window.removeEventListener('pointerup', onDragUp); window.removeEventListener('pointercancel', onDragCancel);
+    if (!d.on) return;
+    d.ghost.remove(); d.card.classList.remove('is-lifted'); root.classList.remove('is-dragging'); if (d.over) d.over.classList.remove('is-drop');
+    swallow = true; setTimeout(() => { swallow = false; }, 120);
+    if (drop && d.over && moveTask(d.id, +d.over.dataset.dayi)) draw(null);
+  }
+  function onDragMove(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0, far = dx * dx + dy * dy;
+    if (!drag.on) { if (drag.touch) { if (far > 100) dragEnd(false); return; } if (far < 36) return; drag.x = e.clientX; drag.y = e.clientY; dragStart(); }
+    dragMove(e.clientX, e.clientY);
+  }
+  function onDragUp(e) { if (drag && e.pointerId === drag.pid) dragEnd(true); }
+  function onDragCancel(e) { if (drag && e.pointerId === drag.pid) dragEnd(false); }
+  root.addEventListener('pointerdown', (e) => {
+    if (S.screen !== 'calendar' || drag || S.task || S.adding || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const card = e.target.closest('.oh-task[data-drag]'); if (!card || !root.contains(card)) return;
+    drag = { id: card.dataset.drag, card: card, pid: e.pointerId, touch: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, over: null };
+    if (drag.touch) drag.timer = setTimeout(() => { if (drag && !drag.on) dragStart(); }, 320);
+    window.addEventListener('pointermove', onDragMove); window.addEventListener('pointerup', onDragUp); window.addEventListener('pointercancel', onDragCancel);
+  });
+  /* once a task is in hand: the page must not scroll under a finger, and letting go must not count as a click */
+  root.addEventListener('touchmove', (e) => { if (drag && drag.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  root.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault(); });
+  root.addEventListener('click', (e) => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag && drag.on) dragEnd(false); });
+
   /* the jump buttons above the window */
   const guide = document.querySelector('[data-sw-guide="hub"]');
   const JUMP = { calendar: ['calendar'], clients: ['control', 'clients'], requests: ['control', 'tickets'], content: ['social'], meeting: ['meeting'] };
@@ -293,7 +373,7 @@
   if (guide) guide.addEventListener('click', (e) => {
     const b = e.target.closest('[data-jump]'); if (!b) return;
     const k = b.dataset.jump, j = JUMP[k]; unhint();
-    S.task = null; S.adding = false; S.client = null; S.screen = j[0]; if (j[1]) S.cc = j[1];
+    S.task = null; S.adding = false; S.edit = null; S.client = null; S.screen = j[0]; if (j[1]) S.cc = j[1];
     if (k === 'content') S.space = null;
     draw(null);
   });

@@ -68,8 +68,7 @@
 .work-sw .zv-ham:hover,.work-sw .zv-ibtn:hover{background:rgba(255,255,255,.07)}
 .work-sw .zv-ibtn.is-on{background:var(--v);color:#fff}
 .work-sw .zv-ham .sw-ic,.work-sw .zv-ibtn .sw-ic{width:18px;height:18px}
-.work-sw .zv-logo{position:relative;font-size:21px;font-weight:700;font-style:italic;letter-spacing:.04em;color:#fff}
-.work-sw .zv-logo::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#7c3aed,#60a5fa)}
+.work-sw .zv-logo{display:block;flex:none;width:auto;height:34px}
 .work-sw .zv-find{position:relative;margin-left:auto;width:240px}
 .work-sw .zv-find label,.work-sw .zv-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#141416;color:var(--dim)}
 .work-sw .zv-find input,.work-sw .zv-search input{flex:1;width:0;height:100%;padding:0;border:0;border-radius:0;background:none;font-size:16px;color:#fafafa}
@@ -704,7 +703,7 @@
 @container (max-width:460px){
 .work-sw .zv-utabs{gap:0}
 .work-sw .zv-utabs button{padding:0 8px;white-space:nowrap}
-.work-sw .zv-logo{font-size:18px}
+.work-sw .zv-logo{height:28px}
 .work-sw .zv-me{display:none}
 .work-sw .zv-teams,.work-sw .zv-jobs{grid-template-columns:minmax(0,1fr)}
 .work-sw .zv-tabs3 button{padding:10px 10px;min-height:66px}
@@ -724,6 +723,7 @@
 
 /* the narrowest phones */
 @container (max-width:340px){
+.work-sw .zv-logo{height:24px}
 .work-sw .zv-strip{display:grid;gap:6px;padding:12px 14px}
 .work-sw .zv-strip span{text-align:left}
 .work-sw .zv-seg button{padding:0 8px;gap:5px}
@@ -808,48 +808,58 @@
 .work-sw .oh-chead p{margin-top:4px;font-size:13px;color:var(--mut)}
 
 /* calendar */
-.work-sw .oh-calbar{display:flex;justify-content:flex-end;gap:10px;margin-top:-40px}
+/* calendar: one header row, then the week as a board */
+.work-sw .oh-calhead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px 20px}
+.work-sw .oh-week{display:grid;grid-template-columns:auto 150px;justify-content:start;align-items:center;gap:7px 14px}
+.work-sw .oh-week h3{grid-column:1/-1;font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.work-sw .oh-wk{font-size:13.5px;color:var(--mut)}
+.work-sw .oh-wk b{font-weight:600;color:#fafafa}
+.work-sw .oh-bar{height:4px;border-radius:2px;background:#262626;overflow:hidden}
+.work-sw .oh-bar span{display:block;height:100%;border-radius:2px;background:var(--i)}
+.work-sw .oh-calbar{display:flex;gap:10px}
+.work-sw .oh-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.6fr));border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.work-sw .oh-cal.has-wkend{grid-template-columns:repeat(7,minmax(0,1fr))}
+.work-sw .oh-day{display:flex;flex-direction:column;min-width:0;min-height:400px;border-left:1px solid var(--line);transition:background .2s}
+.work-sw .oh-day:first-child{border-left:0}
+.work-sw .oh-day.is-today{background:rgba(79,70,229,.09)}
+.work-sw .oh-day.is-drop{background:rgba(79,70,229,.2);box-shadow:inset 0 0 0 1.5px var(--i)}
+.work-sw .oh-day h4{display:flex;align-items:center;gap:7px;padding:13px 12px 10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.work-sw .oh-day h4 b{font-size:15px;font-weight:700;letter-spacing:0;color:#fafafa}
+.work-sw .oh-day h4 i{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--i);font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#fff}
+.work-sw .oh-dtasks{flex:1;display:flex;flex-direction:column;gap:8px;padding:0 8px 12px}
+.work-sw .oh-none{padding:6px 4px;font-size:12.5px;color:var(--dim)}
+/* a task: time, title, type, with a stripe in the type's colour */
+.work-sw .oh-task{--tc:#3b82f6;position:relative;border:1px solid #262626;border-radius:10px;background:#191919;box-shadow:inset 3px 0 0 var(--tc);cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:border-color .2s,background .2s}
+.work-sw .oh-task:hover{border-color:#3f3f46;background:#1f1f1f}
+.work-sw .oh-task.is-internal{--tc:#a855f7}
+.work-sw .oh-task.is-meeting{--tc:#f97316}
+.work-sw .oh-task.is-site{--tc:#10b981}
+.work-sw .oh-topen{display:grid;gap:3px;width:100%;min-height:30px;padding:9px 10px 10px 13px;border:0;border-radius:10px;background:none;text-align:left;cursor:inherit}
+.work-sw .oh-topen span{padding-right:26px;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.work-sw .oh-topen b{overflow:hidden;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.work-sw .oh-topen i{font-style:normal;font-size:11px;font-weight:600;color:color-mix(in srgb,var(--tc) 62%,#fff)}
+.work-sw .oh-task.is-done{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--tc) 45%,transparent)}
+.work-sw .oh-task.is-done b{text-decoration:line-through;color:var(--dim)}
+.work-sw .oh-task.is-done i{color:var(--dim)}
+/* a 30px tap target around an 18px circle */
+.work-sw .oh-tick{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;color:transparent;cursor:pointer}
+.work-sw .oh-tick::before{content:"";position:absolute;inset:6px;border:1.5px solid #5b5b63;border-radius:50%}
+.work-sw .oh-tick:hover::before{border-color:#a5b4fc}
+.work-sw .oh-tick .sw-ic{position:relative;width:11px;height:11px;stroke-width:3.2}
+.work-sw .oh-tick[aria-pressed="true"]{color:#fff}
+.work-sw .oh-tick[aria-pressed="true"]::before{border-color:var(--i);background:var(--i)}
+/* while a task is being dragged to another day */
+.work-sw .oh-task.is-lifted{opacity:.3}
+.work-sw .oh-task.is-ghost{position:absolute;left:0;top:0;z-index:30;margin:0;pointer-events:none;border-color:var(--i);background:#232336;box-shadow:inset 3px 0 0 var(--tc),0 18px 40px rgba(0,0,0,.55)}
+.work-sw .sw-app.is-dragging,.work-sw .sw-app.is-dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
 .work-sw .oh-month{display:inline-flex;align-items:center;gap:6px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#141414}
 .work-sw .oh-month b{padding:0 8px;font-size:13.5px}
 .work-sw .oh-month button{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;color:#e5e5e5}
 .work-sw .oh-month button:hover:not(:disabled){background:#262626}
-.work-sw .oh-today{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
-.work-sw .oh-today .oh-card>p:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
-.work-sw .oh-today .oh-card>p:first-child span{font-size:12px;color:var(--mut)}
-.work-sw .oh-tlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.work-sw .oh-week{display:grid;align-content:center;gap:6px}
-.work-sw .oh-wk{font-size:14px;color:var(--mut)}
-.work-sw .oh-wk b{font-size:21px;color:#fff}
-.work-sw .oh-bar{height:4px;margin-top:6px;border-radius:2px;background:#262626;overflow:hidden}
-.work-sw .oh-bar span{display:block;height:100%;border-radius:2px;background:var(--i)}
-.work-sw .oh-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.work-sw .oh-day{display:flex;flex-direction:column;gap:8px;min-height:330px;padding:10px 7px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.work-sw .oh-day.is-today{border-color:rgba(79,70,229,.7);background:#12122a}
-.work-sw .oh-day h4{display:flex;align-items:center;justify-content:space-between;padding:0 4px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.work-sw .oh-day h4 span{font-size:13px;letter-spacing:0;color:#e5e5e5}
-.work-sw .oh-day.is-today h4 span{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--i);color:#fff}
-.work-sw .oh-task{--tc:#3b82f6;display:flex;gap:6px;padding:7px 6px 8px 4px;border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);border-radius:10px;background:color-mix(in srgb,var(--tc) 13%,#0d0d0d)}
-.work-sw .oh-task.is-internal{--tc:#a855f7}
-.work-sw .oh-task.is-meeting{--tc:#f97316}
-.work-sw .oh-task.is-site{--tc:#10b981}
-.work-sw .oh-task.is-done b{text-decoration:line-through;color:var(--dim)}
-/* a 30px tap target around an 18px box */
-.work-sw .oh-tick{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;margin:-3px -4px 0 -2px;padding:0;border:0;background:none;color:transparent}
-.work-sw .oh-tick::before{content:"";position:absolute;inset:6px;border-radius:4px;background:#fff}
-.work-sw .oh-tick .sw-ic{position:relative;width:13px;height:13px;stroke-width:3}
-.work-sw .oh-tick[aria-pressed="true"]{color:#fff}
-.work-sw .oh-tick[aria-pressed="true"]::before{background:var(--i)}
-.work-sw .oh-topen{flex:1;display:grid;gap:5px;min-width:0;min-height:30px;padding:3px 0 0;border:0;background:none;text-align:left}
-.work-sw .oh-topen b{overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.work-sw .oh-topen span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
-.work-sw .oh-topen i,.work-sw .oh-chip.is-client,.work-sw .oh-chip.is-internal,.work-sw .oh-chip.is-meeting,.work-sw .oh-chip.is-site{padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--tc,#3b82f6) 28%,transparent);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#dbeafe}
+.work-sw .oh-chip.is-client,.work-sw .oh-chip.is-internal,.work-sw .oh-chip.is-meeting,.work-sw .oh-chip.is-site{padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--tc,#3b82f6) 28%,transparent);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#dbeafe}
 .work-sw .oh-chip.is-internal{--tc:#a855f7}
 .work-sw .oh-chip.is-meeting{--tc:#f97316}
 .work-sw .oh-chip.is-site{--tc:#10b981}
-.work-sw .oh-dpick{display:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.work-sw .oh-dpick button{display:grid;justify-items:center;gap:1px;min-height:50px;padding:5px 1px;border:1px solid var(--line);border-radius:11px;background:#141414;font-size:11.5px;font-weight:500;color:var(--mut)}
-.work-sw .oh-dpick b{font-size:16px;font-weight:700;color:#fafafa}
-.work-sw .oh-dpick button[aria-pressed="true"]{border-color:var(--i);background:var(--i);color:#e0e7ff}
 .work-sw .oh-fab{position:absolute;right:22px;bottom:20px;z-index:3;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--i);box-shadow:0 10px 26px rgba(79,70,229,.5);color:#fff}
 .work-sw .oh-fab .sw-ic{width:20px;height:20px}
 
@@ -861,10 +871,38 @@
 .work-sw .oh-modal>header h4{font-size:17px;font-weight:650;line-height:1.3}
 .work-sw .oh-x{display:grid;place-items:center;flex:none;width:32px;height:32px;margin:-4px -6px 0 auto;padding:0;border:0;border-radius:8px;background:none;color:#d4d4d4}
 .work-sw .oh-x:hover{background:#262626}
-.work-sw .oh-form{display:grid;gap:12px;padding:4px 18px 16px;font-size:14px;line-height:1.5}
-.work-sw .oh-form label{display:grid;gap:5px;font-size:12.5px;color:var(--mut)}
-.work-sw .oh-form input,.work-sw .oh-form select,.work-sw .oh-opadd input{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid #333;border-radius:9px;background:#0d0d0d;font-size:16px;color:#fafafa}
-.work-sw .oh-form em{color:var(--mut)}
+.work-sw .oh-opadd input{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid #333;border-radius:9px;background:#0d0d0d;font-size:16px;color:#fafafa}
+/* the task window, laid out like the real one: title, notes, date and time, type, repeat, done */
+.work-sw .oh-modal.is-task{width:min(470px,calc(100% - 24px));border-radius:18px}
+.work-sw .oh-modal.is-task>header{padding:20px 22px 6px}
+.work-sw .oh-modal.is-task>header h4{font-size:19px;font-weight:700}
+.work-sw .oh-form{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:16px;min-height:0;padding:12px 22px 18px;overflow-y:auto;font-size:14px;line-height:1.5}
+.work-sw .oh-form label,.work-sw .oh-fl{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.work-sw .oh-form label>span,.work-sw .oh-fl>span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.work-sw .oh-form label>span .sw-ic{width:14px;height:14px}
+.work-sw .oh-form input[type="text"],.work-sw .oh-form select,.work-sw .oh-form textarea,.work-sw .oh-dt{width:100%;min-width:0;height:42px;padding:0 13px;border:1px solid #33333a;border-radius:11px;background:#1d1d21;font-size:16px;color:#fafafa}
+.work-sw .oh-form textarea{display:block;height:88px;padding:10px 13px;font-family:inherit;line-height:1.45;resize:none}
+.work-sw .oh-form ::placeholder{color:#71717a}
+.work-sw .oh-f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.work-sw .oh-dt{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.work-sw .oh-dt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.work-sw .oh-dt .sw-ic{flex:none;width:17px;height:17px;color:var(--mut)}
+.work-sw .oh-dt[aria-expanded="true"]{border-color:var(--i)}
+.work-sw .oh-pick{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:-4px;padding:12px;border:1px solid #33333a;border-radius:12px;background:#111114}
+.work-sw .oh-pdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.work-sw .oh-pdays button{display:grid;justify-items:center;gap:1px;min-height:46px;padding:5px 0;border:1px solid transparent;border-radius:10px;background:none;font-size:11px;font-weight:500;color:var(--mut)}
+.work-sw .oh-pdays b{font-size:15px;font-weight:700;color:#fafafa}
+.work-sw .oh-pdays button:hover{background:#1d1d21}
+.work-sw .oh-pdays button[aria-pressed="true"]{background:var(--i);color:#e0e7ff}
+.work-sw .oh-form .oh-chk{display:flex;align-items:center;gap:10px;justify-self:start;min-height:30px;font-size:14.5px;color:#fafafa;cursor:pointer}
+.work-sw .oh-chk input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid #d4d4d8;border-radius:4px;background:#fff center/12px no-repeat;cursor:pointer}
+.work-sw .oh-chk input:checked{border-color:var(--i);background-color:var(--i);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.work-sw .oh-modal.is-task>footer{flex-wrap:wrap;align-items:center;padding:14px 22px 18px;border-top:0}
+.work-sw .oh-modal.is-task .oh-solid,.work-sw .oh-modal.is-task .oh-ghost{min-height:40px;padding:0 17px;border-radius:11px;font-size:14.5px}
+.work-sw .oh-del{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-right:auto;padding:0 8px 0 4px;border:0;border-radius:8px;background:none;font-size:14px;font-weight:600;color:#f87171}
+.work-sw .oh-del:hover{color:#fca5a5}
+.work-sw .oh-del .sw-ic{width:16px;height:16px}
+.work-sw .oh-topen span .sw-ic{width:11px;height:11px;margin-left:6px;vertical-align:-1.5px}
 .work-sw .oh-meta{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mut)}
 .work-sw .oh-modal>footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .work-sw .oh-mh{display:grid!important;justify-content:stretch!important;gap:4px;padding:14px 20px 12px!important}
@@ -1066,21 +1104,21 @@
 .work-sw .oh-mth,.work-sw .oh-mtr{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 84px 104px 50px}
 .work-sw .oh-sth,.work-sw .oh-str{grid-template-columns:minmax(0,1.5fr) 150px 112px 128px}
 .work-sw .oh-sth span:nth-child(3),.work-sw .oh-str>span:nth-child(3),.work-sw .oh-sth span:nth-child(6),.work-sw .oh-str>span:nth-child(6){display:none}
-.work-sw .oh-tlist{grid-template-columns:minmax(0,1fr)}
+/* narrower windows: the week becomes a list, one row per day */
+.work-sw .oh-cal,.work-sw .oh-cal.has-wkend{grid-template-columns:minmax(0,1fr)}
+.work-sw .oh-day{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0;border-left:0;border-top:1px solid var(--line)}
+.work-sw .oh-day:first-child{border-top:0}
+.work-sw .oh-day h4{align-self:start;flex-wrap:wrap;padding:17px 0 12px 14px}
+.work-sw .oh-day h4 i{margin-left:0}
+.work-sw .oh-dtasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-content:start;gap:8px;padding:10px 10px 10px 0}
+.work-sw .oh-none{padding:8px 0}
 }
 @container (max-width:760px){
 .work-sw .oh-wrap{padding:18px 12px 70px;gap:14px}
 .work-sw .oh-me{display:none}
 .work-sw .oh-top nav{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:16px}
 .work-sw .oh-top nav button{justify-content:center;padding:0 6px;font-size:13px}
-.work-sw .oh-calbar{margin-top:0;justify-content:space-between}
-.work-sw .oh-today,.work-sw .oh-two,.work-sw .oh-cols4{grid-template-columns:minmax(0,1fr)}
-/* the week becomes one day at a time, chosen with the day picker */
-.work-sw .oh-cal{grid-template-columns:minmax(0,1fr)}
-.work-sw .oh-dpick{display:grid}
-.work-sw .oh-day{display:none;min-height:230px}
-.work-sw .oh-day.is-sel{display:flex}
-.work-sw .oh-day h4{display:none}
+.work-sw .oh-two,.work-sw .oh-cols4{grid-template-columns:minmax(0,1fr)}
 .work-sw .oh-cards{grid-template-columns:minmax(0,1fr)}
 .work-sw .oh-filter{flex-wrap:wrap;border-radius:16px}
 .work-sw .oh-op{flex-wrap:wrap}
@@ -1110,11 +1148,32 @@
 }
 
 @container (max-width:460px){
+.work-sw .oh-modal.is-task>header{padding:16px 14px 4px}
+.work-sw .oh-form{gap:14px;padding:10px 14px 14px}
+.work-sw .oh-f2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}
+.work-sw .oh-pick{padding:10px 8px}
+.work-sw .oh-pdays{gap:2px}
+.work-sw .oh-modal.is-task>footer{padding:12px 14px 14px}
+.work-sw .oh-modal.is-task .oh-solid,.work-sw .oh-modal.is-task .oh-ghost{padding:0 13px}
+.work-sw .oh-calhead>*{flex:1 1 100%}
+.work-sw .oh-calbar{justify-content:space-between}
+.work-sw .oh-day{grid-template-columns:minmax(0,1fr)}
+.work-sw .oh-day h4{padding:12px 12px 0}
+.work-sw .oh-day h4 i{margin-left:auto}
+.work-sw .oh-dtasks{grid-template-columns:minmax(0,1fr);padding:9px 10px 12px}
+.work-sw .oh-none{padding:0 2px}
 .work-sw .oh-cols2{grid-template-columns:minmax(0,1fr)}
 .work-sw .oh-pills{display:flex}
 .work-sw .oh-pills button{flex:1 1 auto;justify-content:center;padding:0 8px}
 .work-sw .oh-mbody{padding:14px 12px 18px}
 .work-sw .oh-pth,.work-sw .oh-ptr{grid-template-columns:minmax(0,1fr) 34px 80px;padding:0 10px}
+}
+
+@container (max-width:340px){
+.work-sw .oh-f2{grid-template-columns:minmax(0,1fr)}
+.work-sw .oh-pick{padding:10px 4px}
+.work-sw .oh-pdays{gap:1px}
+.work-sw .oh-pick label{padding:0 4px}
 }
 
 /* one-time highlight across the top menu when the window first comes into view */

@@ -199,7 +199,7 @@
       side += '<button type="button" class="zv-nav' + (n[3] === 'Funnel' ? ' is-step' : '') + (n[2] ? '' : ' is-plain') + '" style="--n:' + (ni++) + '" data-go="' + n[0] + '"' + (on ? ' aria-current="page"' : '') + '>' +
         (n[3] === 'Funnel' ? '<i class="zv-node"></i>' : n[2] && (group === '' || on) ? ic(n[2]) : '<i class="zv-gap"></i>') + '<span>' + n[1] + '</span>' + (n[0] === 'conversations' && u ? '<b class="zv-badge">' + u + '</b>' : '') + (n[0] === 'duplicates' ? '<em class="zv-cnt">' + DUPES.filter((d) => d.tab === 'look').length + '</em>' : '') + '</button>';
     });
-    return '<div class="zv-top"><button type="button" class="zv-ham" data-drawer aria-label="Menu" aria-expanded="' + S.drawer + '">' + ic('menu') + '</button><span class="zv-logo">Zerva</span>' +
+    return '<div class="zv-top"><button type="button" class="zv-ham" data-drawer aria-label="Menu" aria-expanded="' + S.drawer + '">' + ic('menu') + '</button><img class="zv-logo" src="Assets/zerva-logo-white.png" alt="Zerva" width="344" height="108">' +
       '<div class="zv-find"><label>' + ic('search') + '<input type="text" data-find placeholder="Search applicants..." aria-label="Search applicants" autocomplete="off"></label><ul class="zv-found" data-found hidden></ul></div>' +
       '<button type="button" class="zv-ibtn' + (S.screen === 'calendar' ? ' is-on' : '') + '" data-go="calendar" aria-label="Calendar">' + ic('cal') + '</button>' +
       '<span class="zv-calls"><i></i>Calls: Computer</span><span class="zv-me" aria-hidden="true">' + ME.ini + '</span></div>' +
