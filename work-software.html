@@ -1,114 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Software & Dashboards — Divinify</title>
-  <meta name="description" content="Custom software and dashboards from Divinify: apps, dashboards, CRMs and internal tools built around how your business runs.">
-  <link rel="icon" href="./favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="./Assets/favicon-96.png">
-  <link rel="apple-touch-icon" href="./Assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="work.css?v=9">
-  <link rel="stylesheet" href="header-footer.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software &amp; Dashboards | Divinify</title>
+<meta name="description" content="Custom software and dashboards from Divinify. Click through two working examples with sample data: a recruiting platform and an operations hub.">
+<link rel="canonical" href="https://www.divinify.io/work-software.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.divinify.io/work-software.html">
+<meta property="og:site_name" content="Divinify">
+<meta property="og:title" content="Software &amp; Dashboards | Divinify">
+<meta property="og:description" content="Custom software and dashboards from Divinify. Click through two working examples with sample data: a recruiting platform and an operations hub.">
+<meta property="og:image" content="https://www.divinify.io/Assets/share-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Divinify. The tech team for businesses that don't have one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.divinify.io/Assets/share-2027.jpg">
+<meta name="twitter:title" content="Software &amp; Dashboards | Divinify">
+<meta name="twitter:description" content="Custom software and dashboards from Divinify. Click through two working examples with sample data: a recruiting platform and an operations hub.">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="./Assets/favicon-96.png">
+<link rel="apple-touch-icon" href="./Assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+<link rel="stylesheet" href="./header-footer.css?v=3">
+<link rel="stylesheet" href="./approved-pages.css?v=1">
+<link rel="stylesheet" href="./work-software.css?v=1">
 </head>
-<body data-work-category="software">
-
-  <!-- ─── HEADER (same as the homepage; styles in header-footer.css) ─── -->
-  <header class="hd">
-  <a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
-  <nav class="hd-nav" aria-label="Main">
-  <a class="hd-l" href="./services.html">Services</a>
-  <div class="hd-dd" data-dd="1">
-  <button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-  <div class="hd-menu">
-  <a href="./work-websites.html">Websites</a>
-  <a href="./work-software.html" aria-current="page">Software and dashboards</a>
-  <a href="./work-ai.html">Automation and AI</a>
-  <a href="./work-video.html">Video production</a>
-  </div>
-  </div>
-  <a class="hd-l" href="./about.html">About</a>
-  </nav>
-  <div class="hdr-r">
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-  <a class="hd-cta" href="./contact.html">Contact us</a>
-  </div>
-  <nav class="mnav" id="mnav" aria-label="Menu">
-  <a href="./services.html">Services</a>
-  <p class="mnav-lbl is-current" id="mnav-work">Work</p>
-  <div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-websites.html">Websites</a><a href="./work-software.html" aria-current="page">Software and dashboards</a><a href="./work-ai.html">Automation and AI</a><a href="./work-video.html">Video production</a></div>
-  <a href="./about.html">About</a>
-  <a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
-  </nav>
-  </header>
-
-  <!-- ─── HERO ─── -->
-  <section id="work-hero">
-    <div class="work-hero-glow" aria-hidden="true"></div>
-    <div class="work-hero-inner">
-      <span class="section-tag reveal">Software &amp; Dashboards</span>
-      <h1 class="reveal reveal-d1">Software,<br><em>built to spec.</em></h1>
-      <p class="work-hero-sub reveal reveal-d2">
-        Production-grade web apps, dashboards, and client portals — built from your business logic, not a template.
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── PROJECT GRID ─── -->
-  <section id="work-grid-section">
-    <div class="work-grid" id="work-grid" aria-label="Software and dashboard projects"></div>
-  </section>
-
-  <!-- ─── BOTTOM CTA ─── -->
-  <section id="work-cta">
-    <div class="work-cta-glow" aria-hidden="true"></div>
-    <div class="inner">
-      <span class="section-tag reveal">Let's talk</span>
-      <h2 class="section-h2 reveal reveal-d1">Ready to build<br>something that works?</h2>
-      <p class="sub reveal reveal-d2">Tell us what you're working toward and we'll tell you how we'd approach it.</p>
-      <a href="contact.html" class="btn-primary reveal reveal-d3">Start a conversation</a>
-    </div>
-  </section>
-
-  <!-- ─── FOOTER (same as the homepage; styles in header-footer.css) ─── -->
-  <footer class="ft">
-  <div class="ft-grid">
-  <div class="ft-brand">
-  <a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
-  <p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
-  <p class="ft-loc">Atlanta, Georgia</p>
-  </div>
-  <div class="ft-col">
-  <p class="ft-h">Contact</p>
-  <a href="mailto:info@divinify.io">info@divinify.io</a>
-  <a href="./contact.html">Send us a message</a>
-  </div>
-  <nav class="ft-col" aria-label="Footer">
-  <p class="ft-h">Services</p>
-  <a href="./services.html#websites">Websites</a>
-  <a href="./services.html#software">Software</a>
-  <a href="./services.html#software">Dashboards</a>
-  <a href="./services.html#automation">Automation</a>
-  <a href="./services.html#automation">AI</a>
-  <a href="./services.html#content">Video and social content</a>
-  </nav>
-  <div class="ft-col">
-  <p class="ft-h">Follow</p>
-  <div class="ft-soc">
-  <a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
-  <a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
-  <a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
-  </div>
-  </div>
-  </div>
-  <div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
-  </footer>
-
-  <script src="projects-data.js?v=9"></script>
-  <script src="site.js?v=3"></script>
-  <script src="work.js?v=10"></script>
+<body>
+<header class="hd">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<nav class="hd-nav" aria-label="Main">
+<a class="hd-l" href="./services.html">Services</a>
+<div class="hd-dd" data-dd="1">
+<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="hd-menu">
+<a href="./work-websites.html">Websites</a>
+<a href="./work-software.html" aria-current="page">Software and dashboards</a>
+<a href="./work-ai.html">Automation and AI</a>
+<a href="./work-video.html">Video production</a>
+</div>
+</div>
+<a class="hd-l" href="./about.html">About</a>
+</nav>
+<div class="hdr-r">
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+<a class="hd-cta" href="./contact.html">Contact us</a>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu">
+<a href="./services.html">Services</a>
+<p class="mnav-lbl is-current" id="mnav-work">Work</p>
+<div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-websites.html">Websites</a><a href="./work-software.html" aria-current="page">Software and dashboards</a><a href="./work-ai.html">Automation and AI</a><a href="./work-video.html">Video production</a></div>
+<a href="./about.html">About</a>
+<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
+</nav>
+</header>
+<main class="approved-page work-sw" data-page="work-software">
+<header class="hero"><div class="wrap"><p class="eyebrow">Software &amp; Dashboards</p><h1>Tools built <span class="lit">around how you work.</span></h1><p class="lead">When off-the-shelf software doesn’t fit, we build the tool that does. Two working examples are below. Click around: everything in them is sample data.</p></div></header>
+<section class="section sw-sec rule" id="zerva"><div class="sw-in">
+<div class="sw-intro"><p class="sw-label">Software</p><h2>Zerva, a <span class="lit">recruiting platform.</span></h2><p class="sw-desc">Built for sales teams that hire in volume across several offices. Every applicant, text, interview and hire lives in one place.</p></div>
+<div class="sw-guide" data-sw-guide="zerva"><p class="sw-live"><b>This demo works.</b> Click any menu item, button or name inside it.</p><div class="sw-jump" role="group" aria-label="Jump to a page in the demo"><span>Or jump to</span><button type="button" data-jump="dashboard" aria-pressed="false">Hiring funnel</button><button type="button" data-jump="applicant" aria-pressed="false">An applicant</button><button type="button" data-jump="conversations" aria-pressed="false">Texts and calls</button><button type="button" data-jump="automations" aria-pressed="false">Automations</button><button type="button" data-jump="team" aria-pressed="false">Team tracker</button><button type="button" data-jump="overview" aria-pressed="false">Reports</button></div></div><div class="sw-win" data-sw="zerva"><div class="sw-chrome" aria-hidden="true"><span class="sw-dots"><i></i><i></i><i></i></span><span class="sw-url">zerva.us</span><span class="sw-livetag"><i></i>Live demo</span><span class="sw-sample">Sample data</span></div><div class="sw-app zv" data-sw-root></div><p class="sw-try" data-sw-try aria-live="polite"></p></div><ul class="sw-feats"><li><b>Hiring funnel</b><span>Every applicant from first contact to day one, in the four stages recruiters already use.</span></li><li><b>Texts, calls and email</b><span>One shared inbox and call log, with templates, so nothing lives on a personal phone.</span></li><li><b>Automations</b><span>Welcome texts, interview reminders and no-show follow-ups that you switch on and control.</span></li><li><b>Onboarding</b><span>Each new hire’s paperwork steps on one screen, so nobody starts half-finished.</span></li><li><b>Team tracker</b><span>Teams, people, an org chart and each team’s interview-to-start numbers.</span></li><li><b>Reporting</b><span>Where applicants came in, where they dropped out and how outreach is going, for any date range.</span></li></ul>
+<p class="sw-more">Zerva is its own product. <a href="https://zerva.us">See it at zerva.us</a></p>
+</div></section>
+<section class="section sw-sec rule" id="operations-hub"><div class="sw-in">
+<div class="sw-intro"><p class="sw-label is-dash">Dashboard</p><h2>Operations Hub, <span class="lit">the whole business on one screen.</span></h2><p class="sw-desc">One home for the work that keeps a business running: the team’s calendar, client accounts, to-dos, content and the monthly meeting. Built around the way your team already works.</p></div>
+<div class="sw-guide" data-sw-guide="hub"><p class="sw-live"><b>This demo works.</b> Click any menu item, button or name inside it.</p><div class="sw-jump" role="group" aria-label="Jump to a page in the demo"><span>Or jump to</span><button type="button" data-jump="calendar" aria-pressed="false">Calendar</button><button type="button" data-jump="clients" aria-pressed="false">Clients</button><button type="button" data-jump="requests" aria-pressed="false">Requests</button><button type="button" data-jump="content" aria-pressed="false">Content</button><button type="button" data-jump="meeting" aria-pressed="false">Team meeting</button></div></div><div class="sw-win" data-sw="hub"><div class="sw-chrome" aria-hidden="true"><span class="sw-dots"><i></i><i></i><i></i></span><span class="sw-url">Operations Hub</span><span class="sw-livetag"><i></i>Live demo</span><span class="sw-sample">Sample data</span></div><div class="sw-app oh" data-sw-root></div><p class="sw-try" data-sw-try aria-live="polite"></p></div><ul class="sw-feats"><li><b>Team calendar</b><span>The week’s tasks by type, with a running count of what is done.</span></li><li><b>Client health</b><span>One card per client: who you are in touch with, who has gone quiet and who needs a call.</span></li><li><b>To-dos and requests</b><span>Admin to-dos with due dates, and a board that follows every request from new to done.</span></li><li><b>Content planner</b><span>Every post, email and page from idea to published, with an owner and a date on each.</span></li><li><b>Team meeting</b><span>A guided monthly review of clients, marketing, operations and decisions, with a timer on every step.</span></li><li><b>Permissions</b><span>Each person sees only the tabs and clients they should.</span></li></ul>
+</div></section>
+<section class="cta rule"><div class="wrap"><p class="eyebrow">Let’s talk</p><h2>Need a tool that fits?</h2><a class="pill" href="./contact.html?interest=software">Start a conversation</a></div></section>
+</main>
+<footer class="ft">
+<div class="ft-grid">
+<div class="ft-brand">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
+<p class="ft-loc">Atlanta, Georgia</p>
+</div>
+<div class="ft-col">
+<p class="ft-h">Contact</p>
+<a href="mailto:info@divinify.io">info@divinify.io</a>
+<a href="./contact.html">Send us a message</a>
+</div>
+<nav class="ft-col" aria-label="Footer">
+<p class="ft-h">Services</p>
+<a href="./services.html#websites">Websites</a>
+<a href="./services.html#software">Software</a>
+<a href="./services.html#software">Dashboards</a>
+<a href="./services.html#automation">Automation</a>
+<a href="./services.html#automation">AI</a>
+<a href="./services.html#content">Video and social content</a>
+</nav>
+<div class="ft-col">
+<p class="ft-h">Follow</p>
+<div class="ft-soc">
+<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
+<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
+</footer>
+<script src="./site.js?v=3"></script>
+<script src="./work-software-zerva.js?v=1" defer></script>
+<script src="./work-software-hub.js?v=1" defer></script>
 </body>
 </html>
