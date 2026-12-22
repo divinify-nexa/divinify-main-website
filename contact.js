@@ -5,7 +5,10 @@ const CONTACT_ENDPOINT = '';
    - CONTACT_ENDPOINT set: POST the fields as JSON to GoHighLevel. Success is shown only after a 2xx response.
    - CONTACT_ENDPOINT empty: open the visitor's email app with the message filled in.
    The form never claims a message was sent unless the endpoint confirmed it.
-   Every field is sent as plain text (no lists), because GoHighLevel cannot map lists to contact fields. */
+   Every field is sent as plain text (no lists), because GoHighLevel cannot map lists to contact fields.
+
+   Fields sent: firstName, lastName, fullName, email, phone, company, website, foundUs,
+   interests, timeline, message, source, page. */
 (function () {
   var EMAIL = 'info@divinify.io';
   var form = document.getElementById('contactForm');
@@ -43,13 +46,13 @@ const CONTACT_ENDPOINT = '';
 
   // Each rule returns an error message, or '' when the field is fine.
   var rules = [
-    { el: form.elements.firstName, err: 'firstName-err', check: function () { return value('firstName') ? '' : 'Enter your first name.'; } },
-    { el: form.elements.lastName, err: 'lastName-err', check: function () { return value('lastName') ? '' : 'Enter your last name.'; } },
+    { el: form.elements.fullName, err: 'fullName-err', check: function () { return value('fullName') ? '' : 'Enter your name.'; } },
     { el: form.elements.email, err: 'email-err', check: function () {
         return value('email') && form.elements.email.validity.valid ? '' : 'Enter an email address we can reply to.'; } },
     { el: form.elements.phone, err: 'phone-err', check: function () { return phoneOk(value('phone')) ? '' : 'Enter a phone number we can reach you on.'; } },
+    { el: form.elements.foundUs, err: 'foundUs-err', check: function () { return value('foundUs') ? '' : 'Choose one.'; } },
     { el: group, err: 'interests-err', focus: function () { chips[0].focus(); }, check: function () { return selected().length ? '' : 'Pick at least one.'; } },
-    { el: form.elements.engagement, err: 'engagement-err', check: function () { return value('engagement') ? '' : 'Choose one.'; } }
+    { el: form.elements.timeline, err: 'timeline-err', check: function () { return value('timeline') ? '' : 'Choose one.'; } }
   ];
 
   function validate() {
@@ -73,34 +76,46 @@ const CONTACT_ENDPOINT = '';
     });
   });
 
-  // Multi-select chips. They are <button>s, so Enter and Space work from the keyboard.
+  // Multi-select tiles. They are <button>s, so Enter and Space work from the keyboard.
+  // "Not sure yet" stands alone: picking it clears the others, and picking another clears it.
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       var active = chip.getAttribute('aria-pressed') !== 'true';
-      if (active && chip.getAttribute('data-interest') === 'unsure') chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
-      else if(active) chips.forEach(function(c){if(c.getAttribute('data-interest')==='unsure')c.setAttribute('aria-pressed','false');});
+      if (active && chip.getAttribute('data-interest') === 'unsure') chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      else if (active) chips.forEach(function (c) { if (c.getAttribute('data-interest') === 'unsure') c.setAttribute('aria-pressed', 'false'); });
       chip.setAttribute('aria-pressed', String(active));
       if (group.getAttribute('aria-invalid') === 'true' && selected().length) setError(group, 'interests-err', '');
     });
   });
 
-  // contact.html?interest=websites|software|automation|content preselects a chip.
-  var wanted = new URLSearchParams(window.location.search).get('interest');
+  // contact.html?interest=websites|software|automation|video|social preselects a tile.
+  // "content" is the older name still used by links on the site; it means video.
+  var wanted = (new URLSearchParams(window.location.search).get('interest') || '').toLowerCase();
+  if (wanted === 'content') wanted = 'video';
   if (wanted) chips.forEach(function (chip) {
-    if (chip.getAttribute('data-interest') === wanted.toLowerCase()) chip.setAttribute('aria-pressed', 'true');
+    if (chip.getAttribute('data-interest') === wanted) chip.setAttribute('aria-pressed', 'true');
   });
 
+  // "example.com" becomes "https://example.com" so the address is usable as a link.
+  function webAddress(v) {
+    if (!v) return '';
+    return /^https?:\/\//i.test(v) ? v : 'https://' + v.replace(/^\/+/, '');
+  }
+
   function collect() {
-    var first = value('firstName'), last = value('lastName');
+    var full = value('fullName').replace(/\s+/g, ' ');
+    var cut = full.indexOf(' ');
     return {
-      firstName: first,
-      lastName: last,
-      fullName: (first + ' ' + last).trim(),
+      firstName: cut === -1 ? full : full.slice(0, cut),
+      lastName: cut === -1 ? '' : full.slice(cut + 1),
+      fullName: full,
       email: value('email'),
       phone: value('phone'),
       company: value('company'),
+      website: webAddress(value('site')),
+      foundUs: value('foundUs'),
       interests: selected().map(function (c) { return c.textContent.trim(); }).join(', '),
-      engagement: value('engagement'),
+      timeline: value('timeline'),
       message: value('message'),
       source: 'Divinify website contact form',
       page: window.location.href
@@ -119,15 +134,16 @@ const CONTACT_ENDPOINT = '';
   }
 
   function openEmail(d) {
-    var name = d.fullName;
-    var subject = 'New inquiry from ' + name + (d.company ? ' (' + d.company + ')' : '');
+    var subject = 'New inquiry from ' + d.fullName + (d.company ? ' (' + d.company + ')' : '');
     var lines = [
-      'Name: ' + name,
+      'Name: ' + d.fullName,
       'Email: ' + d.email,
       'Phone: ' + d.phone,
       'Company: ' + (d.company || '-'),
+      'Website: ' + (d.website || '-'),
+      'How they found us: ' + d.foundUs,
       'What can we help with: ' + d.interests,
-      'How would you like to work together: ' + d.engagement,
+      'When they want to start: ' + d.timeline,
       '',
       d.message
     ];
@@ -165,7 +181,7 @@ const CONTACT_ENDPOINT = '';
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (value('website')) return; // Honeypot filled in: a bot. Send nothing.
+    if (value('hpField')) return; // Hidden trap filled in: a bot. Send nothing.
     status.textContent = '';
     if (!validate()) return;
     var d = collect();

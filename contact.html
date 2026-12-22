@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="./header-footer.css?v=3">
 <link rel="stylesheet" href="./reviews.css?v=6">
 <link rel="stylesheet" href="./approved-pages.css?v=4">
+<link rel="stylesheet" href="./contact-form.css?v=1">
 </head>
 <body>
 <div class="f0 page">
@@ -63,34 +64,51 @@
 </header>
 <!-- ===== HEADER: END ===== -->
 
-<main class="approved-page contact-a" data-page="contact" id="contact-1"><header class="hero contact-hero"><div class="wrap"><p class="eyebrow">Contact</p><h1>Start a <span class="lit">conversation.</span></h1><p class="lead">Tell us what you’re working toward and we’ll tell you how we’d approach it.</p></div></header><section class="contact-area"><div class="wrap"><form id="contactForm" class="contact-form" action="mailto:info@divinify.io" method="post" enctype="text/plain">
-<div class="fields"><div class="field"><label class="lbl" for="firstName">First name</label><input class="inp" id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstName-err" required><p class="fld-err" id="firstName-err" hidden></p></div>
-<div class="field"><label class="lbl" for="lastName">Last name</label><input class="inp" id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastName-err" required><p class="fld-err" id="lastName-err" hidden></p></div>
-<div class="field"><label class="lbl" for="phone">Phone number</label><input class="inp" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="fld-err" id="phone-err" hidden></p></div>
-<div class="field"><label class="lbl" for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="fld-err" id="email-err" hidden></p></div></div>
-<div class="interest-group" role="group" id="interests" aria-labelledby="interests-lbl" aria-describedby="interests-err">
-<p class="interest-label" id="interests-lbl">Select anything that you’d like help with.</p>
-<div class="interests">
-<button type="button" class="interest" aria-pressed="false" data-interest="websites">Websites</button>
-<button type="button" class="interest" aria-pressed="false" data-interest="software">Software and dashboards</button>
-<button type="button" class="interest" aria-pressed="false" data-interest="automation">Automation and AI</button>
-<button type="button" class="interest" aria-pressed="false" data-interest="content">Video or social content</button>
-<button type="button" class="interest" aria-pressed="false" data-interest="unsure">Not sure yet</button>
+<main class="approved-page contact-d" data-page="contact" id="contact-1"><header class="hero contact-hero"><div class="wrap"><p class="eyebrow">Contact</p><h1>Start a <span class="lit">conversation.</span></h1><p class="lead">Tell us what you’re working toward and we’ll tell you how we’d approach it.</p></div></header><section class="contact-area"><div class="wrap"><form id="contactForm" class="cf" action="mailto:info@divinify.io" method="post" enctype="text/plain">
+<div class="cf-grid">
+<div class="cf-field"><label class="cf-lbl" for="fullName">Full name <span class="cf-req" aria-hidden="true">*</span></label><input class="cf-inp" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Jane Doe" aria-describedby="fullName-err" required><p class="cf-err" id="fullName-err" hidden></p></div>
+<div class="cf-field"><label class="cf-lbl" for="email">Email address <span class="cf-req" aria-hidden="true">*</span></label><input class="cf-inp" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" aria-describedby="email-err" required><p class="cf-err" id="email-err" hidden></p></div>
+<div class="cf-field"><label class="cf-lbl" for="phone">Phone number <span class="cf-req" aria-hidden="true">*</span></label><input class="cf-inp" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000" aria-describedby="phone-err" required><p class="cf-err" id="phone-err" hidden></p></div>
+<div class="cf-field"><label class="cf-lbl" for="company">Company name</label><input class="cf-inp" id="company" name="company" type="text" autocomplete="organization" placeholder="Optional"></div>
+<div class="cf-field"><label class="cf-lbl" for="site">Website</label><input class="cf-inp" id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Optional"></div>
+<div class="cf-field"><label class="cf-lbl" for="foundUs">How did you find us? <span class="cf-req" aria-hidden="true">*</span></label>
+<select class="cf-inp" id="foundUs" name="foundUs" aria-describedby="foundUs-err" required>
+<option value="" disabled selected>Select an option</option>
+<option>Google search</option>
+<option>AI assistant (ChatGPT, Claude, Gemini)</option>
+<option>Referral or word of mouth</option>
+<option>Social media</option>
+<option>I’ve worked with you before</option>
+<option>Other</option>
+</select><p class="cf-err" id="foundUs-err" hidden></p></div>
 </div>
-<p class="fld-err" id="interests-err" hidden></p>
+<hr class="cf-rule">
+<div class="cf-group" role="group" id="interests" aria-labelledby="interests-lbl" aria-describedby="interests-err">
+<p class="cf-lbl" id="interests-lbl">What can we help with? Select all that apply. <span class="cf-req" aria-hidden="true">*</span></p>
+<div class="cf-chips">
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="websites">Websites</button>
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="software">Software and dashboards</button>
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="automation">Automation and AI</button>
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="video">Video production</button>
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="social">Monthly social content</button>
+<button type="button" class="cf-chip" aria-pressed="false" data-interest="unsure">Not sure yet</button>
 </div>
-<div class="fields"><div class="field"><label class="lbl" for="company">Company <span class="lbl-opt">(optional)</span></label><input class="inp" id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-err"><p class="fld-err" id="company-err" hidden></p></div>
-<div class="field"><label class="lbl" for="engagement">How would you like to work together?</label>
-<select class="inp" id="engagement" name="engagement" aria-describedby="engagement-err" required>
-<option value="" disabled selected>Select one</option>
-<option>One project</option>
-<option>Ongoing partnership</option>
-<option>Not sure yet</option>
-</select><p class="fld-err" id="engagement-err" hidden></p></div>
-<div class="field full"><label class="lbl" for="message">Message <span class="lbl-opt">(optional)</span></label><textarea class="inp" id="message" name="message" rows="4"></textarea></div></div>
-<div class="send-row"><button class="pill ct-submit" type="submit">Send message</button><p class="status ct-status" role="status" aria-live="polite"></p></div>
+<p class="cf-err" id="interests-err" hidden></p>
+</div>
+<div class="cf-grid">
+<div class="cf-field"><label class="cf-lbl" for="timeline">When would you like to start? <span class="cf-req" aria-hidden="true">*</span></label>
+<select class="cf-inp" id="timeline" name="timeline" aria-describedby="timeline-err" required>
+<option value="" disabled selected>Select a timeline</option>
+<option>As soon as possible</option>
+<option>Within a month</option>
+<option>In 1 to 3 months</option>
+<option>Just exploring for now</option>
+</select><p class="cf-err" id="timeline-err" hidden></p></div>
+<div class="cf-field cf-full"><label class="cf-lbl" for="message">Message</label><textarea class="cf-inp" id="message" name="message" rows="5" placeholder="Tell us a bit about what you’re looking for. Optional."></textarea></div>
+</div>
+<div class="cf-send"><button class="pill ct-submit" type="submit">Send message</button><p class="status ct-status" role="status" aria-live="polite"></p></div>
 
-<div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div></form></div></section><section id="reviews" class="sec" data-sec="reviews">
+<div class="cf-hp" aria-hidden="true"><label for="hpField">Leave this field empty</label><input id="hpField" name="hpField" type="text" tabindex="-1" autocomplete="off"></div></form></div></section><section id="reviews" class="sec" data-sec="reviews">
 <div class="rv-head">
 <div><p class="eyebrow">Reviews</p><h2 class="dsp h2">What clients actually say.</h2></div>
 <div class="rv-arrows"><button class="ab" type="button" aria-label="Previous reviews" data-rv="prev"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M12 4 6 10l6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="ab" type="button" aria-label="More reviews" data-rv="next"><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path d="M8 4l6 6-6 6" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
@@ -148,6 +166,6 @@
 </div>
 <script src="./site.js?v=3"></script>
 <script src="./reviews.js?v=2"></script>
-<script src="./contact.js?v=4"></script>
+<script src="./contact.js?v=5"></script>
 </body>
 </html>

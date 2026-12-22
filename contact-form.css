@@ -1,0 +1,76 @@
+/* Contact form (contact.html). One card holding every field at once.
+   Uses the shared approved-pages.css look: same font, colours and gold button as the rest of the site.
+   Every class here starts with cf-. */
+.contact-d .contact-hero{padding-bottom:40px}
+/* Keep the heading inside the screen on small phones (its longest word was being cut off). */
+.contact-d .contact-hero h1{font-size:clamp(30px,min(max(45px,6.3vw),(100vw - 48px) / 8.3),85px)}
+.contact-d .contact-area{padding-bottom:44px}
+.contact-d #reviews{border-top:0;padding-top:56px}
+
+/* The card */
+.contact-d .cf{width:min(1000px,100%);margin:auto;padding:52px 56px 48px;border:1px solid #2a251d;border-radius:20px;background:#0b0a08;text-align:left}
+.contact-d .cf [hidden]{display:none!important}
+.contact-d .cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+.contact-d .cf-field{display:grid;align-content:start;gap:10px;min-width:0}
+.contact-d .cf-full{grid-column:1 / -1}
+
+/* Labels */
+.contact-d .cf-lbl{margin:0;font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)}
+.contact-d .cf-req{color:var(--gold);font-weight:600}
+
+/* Boxes you type or pick in */
+.contact-d .cf-inp{display:block;width:100%;height:56px;padding:0 18px;border:1px solid #746958;border-radius:12px;background-color:#171512;color:var(--ink);font-size:16px;line-height:1.5;transition:border-color .25s,background-color .25s}
+.contact-d .cf-inp::placeholder{color:#8f887b;opacity:1}
+.contact-d .cf-inp:hover{border-color:#a28d6c;background-color:#1c1915}
+.contact-d .cf-inp:focus{border-color:var(--gold);background-color:#1c1915;outline:2px solid var(--gold);outline-offset:2px}
+.contact-d .cf-inp[aria-invalid="true"]{border-color:var(--amber)}
+.contact-d textarea.cf-inp{height:auto;min-height:150px;padding:15px 18px;resize:vertical}
+.contact-d select.cf-inp{appearance:none;-webkit-appearance:none;color-scheme:dark;padding-right:46px;background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%23D9AD67' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");cursor:pointer}
+.contact-d select.cf-inp:invalid{color:#8f887b}
+.contact-d select.cf-inp option{background:#171512;color:var(--ink)}
+
+/* Messages under a field */
+.contact-d .cf-err{margin:0;font-size:14px;line-height:1.4;color:var(--gold)}
+
+/* Line between the two halves */
+.contact-d .cf-rule{height:1px;margin:40px 0 34px;border:0;background:var(--line)}
+
+/* What can we help with: tiles you can switch on and off */
+.contact-d .cf-group{margin-bottom:30px}
+.contact-d .cf-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.contact-d .cf-chip{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:72px;padding:12px 18px;border:1px solid #746958;border-radius:12px;background:#171512;color:var(--ink);font-size:16px;font-weight:500;line-height:1.35;text-align:center;overflow-wrap:anywhere;transition:background-color .25s,border-color .25s,color .25s}
+.contact-d .cf-chip:hover{border-color:var(--gold);background:#1c1915}
+.contact-d .cf-chip[aria-pressed="true"]{border-color:var(--gold);background:#302416;color:var(--champ)}
+.contact-d .cf-chip[aria-pressed="true"]::after{content:'';position:absolute;top:10px;right:11px;width:16px;height:16px;background:no-repeat center / 16px 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.2 8.4 3.1 3.1 6.5-7' fill='none' stroke='%23D9AD67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.contact-d .cf-group[aria-invalid="true"] .cf-chip{border-color:var(--amber)}
+.contact-d .cf-group .cf-err{margin-top:10px}
+
+/* Send */
+.contact-d .cf-send{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:36px;text-align:center}
+.contact-d .cf-send .pill{min-height:54px;min-width:220px;padding:0 34px;font-size:15px}
+.contact-d .ct-submit:disabled{opacity:.65;cursor:progress}
+.contact-d .ct-status{max-width:100%;font-size:15px;line-height:1.5;color:var(--gold);overflow-wrap:anywhere}
+.contact-d .ct-status:empty{display:none}
+.contact-d .ct-status a{color:var(--gold);text-decoration:underline}
+.contact-d .ct-done{max-width:700px;margin:auto;padding:40px 0;text-align:center;font-size:19px;line-height:1.6;color:var(--ink)}
+
+/* Hidden trap for bots. People never see or reach it. */
+.contact-d .cf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){
+.contact-d .cf-inp,.contact-d .cf-chip{transition:none}
+}
+@media(max-width:820px){
+.contact-d .cf{padding:36px 28px 34px}
+.contact-d .cf-grid{gap:22px 20px}
+.contact-d .cf-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+.contact-d .cf{padding:28px 18px 28px;border-radius:16px}
+.contact-d .cf-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.contact-d .cf-rule{margin:32px 0 28px}
+.contact-d .cf-chips{gap:10px}
+.contact-d .cf-chip{min-height:64px;padding:10px 14px;font-size:15px}
+.contact-d .cf-chip[aria-pressed="true"]::after{top:5px;right:6px;width:13px;height:13px;background-size:13px 13px}
+.contact-d .cf-send .pill{width:100%}
+}
