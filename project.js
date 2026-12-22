@@ -95,7 +95,7 @@
       '</div>' +
       '</div>' +
       '</div>' +
-      '<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>' +
+      '<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span class="ft-legal"><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>' +
       '</footer>';
   }
 

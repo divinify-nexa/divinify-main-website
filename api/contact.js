@@ -12,7 +12,7 @@
    GoHighLevel receives the names the existing workflow "General Website Form
    Completed" is already mapped to (full_name, referral_source,
    start_timeline...), the same names the previous website's form sent. That
-   way the workflow needs no remapping. If you rename a field in the "out" list
+   way the workflow needs no remapping. If you rename a field in the "lead" list
    further down, the workflow in GoHighLevel has to be remapped too.
 
    Rules:
@@ -97,7 +97,7 @@ module.exports = async function handler(req, res) {
   if (d.website && !/^https?:\/\/[^\s]+$/i.test(d.website)) return fail(res, 400, 'field:website');
 
   // What GoHighLevel receives. These names match the workflow's saved mapping.
-  var out = {
+  var lead = {
     inquiry_type: 'general_contact',
     form_source: 'contact_page',
     utm_source: campaign(d.page, 'utm_source'),
@@ -125,15 +125,15 @@ module.exports = async function handler(req, res) {
   try {
     var ctl = new AbortController();
     timer = setTimeout(function () { ctl.abort(); }, FORWARD_TIMEOUT_MS);
-    var out = await fetch(target, {
+    var reply = await fetch(target, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(out),
+      body: JSON.stringify(lead),
       signal: ctl.signal,
       redirect: 'error'
     });
-    if (!out.ok) {
-      console.error('contact: GoHighLevel answered ' + out.status);
+    if (!reply.ok) {
+      console.error('contact: GoHighLevel answered ' + reply.status);
       return fail(res, 502, 'upstream');
     }
   } catch (e) {

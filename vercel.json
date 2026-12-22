@@ -1,0 +1,147 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-old",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/nexa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/nexa-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ourstory",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-form",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-old",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/project-based-form",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/partnershipform",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/survey",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/reviews-old",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/ourservices-old",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/socialmediasystems",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/socialmediasystems-copy",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/socialmediasystems-1",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/dealerships",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/roofing",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/hvac",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/hvac-1",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/construction",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/automationsolutions",
+      "destination": "/work-ai",
+      "permanent": true
+    },
+    {
+      "source": "/ai-automation-breakdown",
+      "destination": "/work-ai",
+      "permanent": true
+    },
+    {
+      "source": "/videoproduction",
+      "destination": "/work-video",
+      "permanent": true
+    },
+    {
+      "source": "/videoproduction-copy",
+      "destination": "/work-video",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work-video",
+      "permanent": true
+    }
+  ]
+}

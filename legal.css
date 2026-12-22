@@ -1,0 +1,49 @@
+/* Legal pages (privacy policy, terms), the SMS opt-in page and the "page not found" page.
+   Every rule sits under .legal, so no other page is affected. */
+.legal .hero{padding-bottom:56px}
+.legal .hero h1{font-size:clamp(34px,min(5.4vw,(100vw - 48px) / 9),68px);text-wrap:balance}
+.legal-co{margin-top:18px;font-size:16px;color:var(--muted)}
+
+/* Long text, set to be read: one narrow column, larger type, generous line spacing. */
+.legal-body{width:min(760px,calc(100% - 48px));margin:0 auto;padding:0 0 104px;font-size:17px;line-height:1.72;color:#d6cfc2;overflow-wrap:break-word}
+.legal-meta{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--muted)}
+.legal-body p{margin:0 0 18px;line-height:inherit}
+.legal-body h2{margin:44px 0 16px;padding-top:30px;border-top:1px solid var(--line);font-size:23px;font-weight:650;font-stretch:100%;line-height:1.3;letter-spacing:-.012em;color:var(--ink)}
+.legal-body h3{margin:30px 0 8px;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--champ)}
+.legal-body ul{list-style:none;margin:0 0 18px;padding:0}
+.legal-body li{position:relative;margin:10px 0;padding-left:24px}
+.legal-body li::before{content:'';position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.legal-body a,.optin-links a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* SMS opt-in page */
+.optin-wrap{width:min(620px,calc(100% - 48px));margin:0 auto;padding:0 0 104px}
+.optin-intro{margin:0 0 30px;font-size:17px;line-height:1.7;color:#d6cfc2;text-align:center}
+.optin-card{padding:34px 34px 32px;border:1px solid #2a251d;border-radius:20px;background:#0b0a08}
+.optin-field{display:grid;gap:10px}
+.optin-lbl{font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)}
+.optin-inp{display:block;width:100%;height:56px;padding:0 18px;border:1px solid #746958;border-radius:12px;background:#171512;color:var(--ink);font-size:16px}
+.optin-inp::placeholder{color:#8e877a}
+.optin-inp:hover{border-color:#9a8a6c}
+.optin-inp:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 1px #d9ad6760}
+.optin-check{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;margin-top:24px}
+.optin-check input{width:22px;height:22px;margin:3px 0 0;accent-color:#d9ad67;cursor:pointer}
+.optin-check label{font-size:15px;line-height:1.65;color:#d6cfc2;cursor:pointer}
+.optin-links{margin:20px 0 0;font-size:14px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.optin-card .pill{margin-top:26px;min-width:160px;cursor:pointer}
+.optin-confirm{margin:20px 0 0;padding:16px 18px;border:1px solid #4a3d27;border-radius:12px;background:#17120a;font-size:16px;line-height:1.6;color:var(--ink)}
+.optin-confirm[hidden]{display:none}
+
+/* Page not found */
+.notfound .hero{padding-bottom:120px}
+.nf-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 34px;margin-top:38px}
+.nf-actions .textlink{padding-bottom:9px}
+
+@media(max-width:620px){
+.legal .hero{padding-bottom:40px}
+.legal-body{width:calc(100% - 40px);padding-bottom:72px;font-size:16.5px}
+.legal-body h2{margin-top:36px;padding-top:26px;font-size:21px}
+.optin-wrap{width:calc(100% - 40px);padding-bottom:72px}
+.optin-card{padding:24px 20px}
+.optin-card .pill{width:100%}
+.notfound .hero{padding-bottom:84px}
+}

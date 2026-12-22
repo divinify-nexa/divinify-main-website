@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opt In Form | Divinify</title>
+<meta name="description" content="Optional SMS updates about your job application from Zerva, operated by Divinify LLC.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="./Assets/favicon-96.png">
+<link rel="apple-touch-icon" href="./Assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+<link rel="stylesheet" href="./header-footer.css?v=4">
+<link rel="stylesheet" href="./approved-pages.css?v=1">
+<link rel="stylesheet" href="./legal.css?v=1">
+</head>
+<body>
+<div class="f0 page">
+
+<!-- ===== HEADER: START ===== -->
+<header class="hd">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<nav class="hd-nav" aria-label="Main">
+<a class="hd-l" href="./services.html">Services</a>
+<div class="hd-dd" data-dd="1">
+<button type="button" class="hd-l hd-ddb" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+<div class="hd-menu">
+<a href="./work-websites.html">Websites</a>
+<a href="./work-software.html">Software and dashboards</a>
+<a href="./work-ai.html">Automation and AI</a>
+<a href="./work-video.html">Video production</a>
+</div>
+</div>
+<a class="hd-l" href="./about.html">About</a>
+</nav>
+<div class="hdr-r">
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+<a class="hd-cta" href="./contact.html">Contact us</a>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu">
+<a href="./services.html">Services</a>
+<p class="mnav-lbl" id="mnav-work">Work</p>
+<div class="mnav-sub" role="group" aria-labelledby="mnav-work"><a href="./work-websites.html">Websites</a><a href="./work-software.html">Software and dashboards</a><a href="./work-ai.html">Automation and AI</a><a href="./work-video.html">Video production</a></div>
+<a href="./about.html">About</a>
+<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>
+</nav>
+</header>
+<!-- ===== HEADER: END ===== -->
+
+<main class="approved-page legal optin" id="main">
+<header class="hero"><div class="wrap"><p class="eyebrow">Zerva by Divinify</p><h1>Stay Updated on Your Application</h1></div></header>
+<div class="optin-wrap">
+<p class="optin-intro">Zerva is a recruitment platform built and operated by Divinify LLC. Recruiting teams use Zerva to communicate with job applicants via SMS about application status, interview scheduling, and follow-up updates.</p>
+<form id="optInForm" class="optin-card" novalidate>
+<div class="optin-field"><label class="optin-lbl" for="phone">Mobile Phone Number</label><input class="optin-inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
+<div class="optin-check"><input id="smsConsent" name="smsConsent" type="checkbox"><label for="smsConsent">(Optional) I agree to receive SMS text messages from Zerva, operated by Divinify LLC, about my job application, including interview scheduling and updates. Message and data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not a condition of applying or of any purchase.</label></div>
+<p class="optin-links">Privacy Policy: <a href="https://www.divinify.io/privacy-policy">https://www.divinify.io/privacy-policy</a> | Terms of Service: <a href="https://www.divinify.io/terms">https://www.divinify.io/terms</a></p>
+<button class="pill" id="submitBtn" type="submit">Submit</button>
+<p class="optin-confirm" id="confirmation" role="status" hidden></p>
+</form>
+</div>
+</main>
+
+<!-- ===== FOOTER: START ===== -->
+<footer class="ft">
+<div class="ft-grid">
+<div class="ft-brand">
+<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>
+<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>
+<p class="ft-loc">Atlanta, Georgia</p>
+</div>
+<div class="ft-col">
+<p class="ft-h">Contact</p>
+<a href="mailto:info@divinify.io">info@divinify.io</a>
+<a href="./contact.html">Send us a message</a>
+</div>
+<nav class="ft-col" aria-label="Footer">
+<p class="ft-h">Services</p>
+<a href="./services.html#websites">Websites</a>
+<a href="./services.html#software">Software</a>
+<a href="./services.html#software">Dashboards</a>
+<a href="./services.html#automation">Automation</a>
+<a href="./services.html#automation">AI</a>
+<a href="./services.html#content">Video and social content</a>
+</nav>
+<div class="ft-col">
+<p class="ft-h">Follow</p>
+<div class="ft-soc">
+<a href="https://www.instagram.com/divinify.io" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://www.tiktok.com/@divinify.io" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12v-3.2a5.85 5.85 0 0 0-.78-.05A5.8 5.8 0 1 0 15.64 15.4V9.01a7.3 7.3 0 0 0 4.36 1.43V7.3a4.28 4.28 0 0 1-3.4-1.48z"></path></svg></a>
+<a href="https://www.facebook.com/divinify.io" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span class="ft-legal"><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>
+</footer>
+<!-- ===== FOOTER: END ===== -->
+
+</div>
+<script src="./site.js?v=3"></script>
+<script>
+/* This page shows how SMS consent is collected. It sends nothing anywhere: it only shows a confirmation,
+   the same as the page it replaces. */
+(function () {
+  var smsConsent = document.getElementById('smsConsent');
+  var form = document.getElementById('optInForm');
+  var confirmation = document.getElementById('confirmation');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    confirmation.textContent = smsConsent.checked
+      ? 'Thank you. You have been added to receive SMS updates from Zerva. Reply STOP at any time to opt out.'
+      : 'Thank you. Your information has been submitted. You have not opted in to SMS messages.';
+    confirmation.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
