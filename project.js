@@ -102,30 +102,69 @@
   /* ── Case-study body ── */
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-  // One poster-to-player card. `vid` is either a string embed URL or
-  // { url, poster, title } — title shows as a caption, poster overrides the image.
-  function videoCard(p, vid) {
-    var embed = typeof vid === 'string' ? vid : (vid && vid.url) || '';
-    var title = (vid && typeof vid === 'object' && vid.title) || '';
-    var poster = (vid && typeof vid === 'object' && vid.poster) || p.image;
-    var alt = esc(p.name) + (title ? ' — ' + esc(title) : '');
-    var inner =
-      '<img src="' + esc(poster) + '" alt="' + alt + '" decoding="async">' +
+  // A direct video file (ours, on the media address) rather than an embed page (Vimeo).
+  function isFile(url) { return /\.(mp4|m4v|webm)(\?.*)?$/i.test(url || ''); }
+
+  function posterInner(poster, alt) {
+    return '<img src="' + esc(poster) + '" alt="' + alt + '" decoding="async">' +
       '<span class="shade" aria-hidden="true"></span>' +
       '<span class="play-btn">' + PLAY + '</span>' +
       '<span class="note">▶ Watch the film</span>';
-    var card = embed
-      // Embed-ready: clicking swaps the poster for the player.
-      ? '<div class="pd-video" role="button" tabindex="0" data-embed="' + esc(embed) + '" aria-label="Play ' + alt + '">' + inner + '</div>'
-      // No embed yet → open the live film in a new tab.
-      : '<a class="pd-video" href="' + esc(p.liveUrl || '#') + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(p.name) + '">' + inner + '</a>';
-    return card + (title ? '<div class="pd-video-cap">' + esc(title) + '</div>' : '');
   }
 
-  // Every film for a project — a `videos` array yields one card each,
-  // otherwise the single `video` (or a link-out poster when none is set).
+  // One poster-to-player card. `vid` is either a string URL or
+  // { url, poster, title, vertical } — title shows as a caption, poster overrides the image.
+  // A URL ending in .mp4 plays in our own player; anything else loads as an embed.
+  function videoCard(p, vid, noCaption) {
+    var embed = typeof vid === 'string' ? vid : (vid && vid.url) || '';
+    var title = (vid && typeof vid === 'object' && vid.title) || '';
+    var poster = (vid && typeof vid === 'object' && vid.poster) || p.poster || p.image;
+    var vertical = !!((vid && typeof vid === 'object' && vid.vertical) || p.vertical);
+    var alt = esc(p.name) + (title ? ': ' + esc(title) : '');
+    var cls = 'pd-video' + (vertical ? ' is-vertical' : '');
+    var inner = posterInner(poster, alt);
+    var card = embed
+      // Ready to play: clicking swaps the poster for the player.
+      ? '<div class="' + cls + '" role="button" tabindex="0" data-embed="' + esc(embed) + '"' +
+          (isFile(embed) ? ' data-file="1" data-poster="' + esc(poster) + '"' : '') +
+          ' aria-label="Play ' + alt + '">' + inner + '</div>'
+      // No video yet: show the poster on its own.
+      : '<div class="' + cls + ' is-still">' + '<img src="' + esc(poster) + '" alt="' + alt + '" decoding="async"></div>';
+    return card + (title && !noCaption ? '<div class="pd-video-cap">' + esc(title) + '</div>' : '');
+  }
+
+  // Several short vertical films: one player beside a list to pick from.
+  function isReel(list) {
+    return list.length >= 3 && list.every(function (v) {
+      return v && typeof v === 'object' && v.vertical && isFile(v.url);
+    });
+  }
+  var COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  function reelHTML(p, list) {
+    var items = list.map(function (v, i) {
+      return '<li><button type="button" class="pd-reel-item' + (i === 0 ? ' is-current' : '') + '" data-reel-i="' + i + '"' +
+          (i === 0 ? ' aria-current="true"' : '') + '>' +
+        '<span class="pd-reel-th"><img src="' + esc(v.poster) + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="pd-reel-t">' + esc(v.title) + '</span>' +
+        (v.length ? '<span class="pd-reel-len">' + esc(v.length) + '</span>' : '') +
+      '</button></li>';
+    }).join('');
+    return '<div class="pd-wrap pd-video-wrap reveal">' +
+      '<div class="pd-reel" data-reel>' +
+        '<div class="pd-reel-stage">' + videoCard(p, list[0], true) + '</div>' +
+        '<div class="pd-reel-side">' +
+          '<span class="section-tag">' + (COUNT[list.length] || list.length) + ' short films</span>' +
+          '<ol class="pd-reel-list">' + items + '</ol>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Every film for a project — a `videos` array yields one card each
+  // (or the reel layout), otherwise the single `video`.
   function videosHTML(p) {
     var list = (p.videos && p.videos.length) ? p.videos : [p.video || ''];
+    if (isReel(list)) return reelHTML(p, list);
     return list.map(function (v) {
       return '<div class="pd-wrap pd-video-wrap reveal">' + videoCard(p, v) + '</div>';
     }).join('');
@@ -468,7 +507,7 @@
       '<div class="pd-wrap pd-web-shot reveal">' +
         '<div class="pd-browser">' +
           '<div class="pd-browser-bar"><i></i><i></i><i></i><span class="pd-browser-url"></span></div>' +
-          '<div class="pd-browser-shot"><img src="' + esc(p.screenshot) + '" alt="' + esc(p.name) + ' — desktop" loading="lazy" decoding="async"></div>' +
+          '<div class="pd-browser-shot"><img src="' + esc(p.screenshot) + '" alt="' + esc(p.name) + ', desktop" loading="lazy" decoding="async"></div>' +
         '</div>' +
       '</div>';
 
@@ -478,7 +517,7 @@
           '<span class="section-tag">On mobile</span>' +
           '<div class="pd-phones' + (shots.length === 1 ? ' pd-phones--one' : '') + '">' +
             shots.map(function (src) {
-              return '<div class="pd-phone"><img src="' + esc(src) + '" alt="' + esc(p.name) + ' — mobile" loading="lazy" decoding="async"></div>';
+              return '<div class="pd-phone"><img src="' + esc(src) + '" alt="' + esc(p.name) + ', mobile" loading="lazy" decoding="async"></div>';
             }).join('') +
           '</div>' +
         '</section>'
@@ -527,19 +566,100 @@
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 
-  // Click-to-play for embed-ready projects (no-op until a `video` URL is set).
+  // Only one of our videos plays at a time.
+  function pauseOthers(keep) {
+    [].slice.call(document.querySelectorAll('.pd-video video')).forEach(function (v) {
+      if (v !== keep && !v.paused) v.pause();
+    });
+  }
+
+  // Swap a poster for its player. Files play in our own player; anything else loads as an embed.
+  function playCard(el) {
+    if (el.classList.contains('is-playing')) return; // already playing: leave the controls alone
+    var src = el.getAttribute('data-embed');
+    if (!src) return;
+    el.classList.remove('is-error');
+    el.classList.add('is-playing');
+    el.removeAttribute('role');
+    el.removeAttribute('tabindex');
+    if (el.getAttribute('data-file') !== '1') {
+      el.innerHTML = '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      return;
+    }
+    var label = (el.getAttribute('aria-label') || 'Video').replace(/^Play /, '');
+    var poster = el.getAttribute('data-poster') || '';
+    el.innerHTML = '<video controls autoplay playsinline preload="auto" controlslist="nodownload"' +
+      (poster ? ' poster="' + esc(poster) + '"' : '') + ' aria-label="' + esc(label) + '">' +
+      '<source src="' + esc(src) + '" type="video/mp4"></video>';
+    var v = el.querySelector('video');
+    var failed = function () {
+      el.classList.remove('is-playing');
+      el.classList.add('is-error');
+      el.innerHTML = '<div class="pd-video-err"><p>This video did not load.</p>' +
+        '<button type="button" class="pd-video-retry">Try again</button></div>';
+    };
+    v.addEventListener('play', function () { pauseOthers(v); });
+    v.addEventListener('error', failed);
+    v.querySelector('source').addEventListener('error', failed);
+    v.addEventListener('ended', function () {
+      el.dispatchEvent(new CustomEvent('pd:ended', { bubbles: true }));
+    });
+    pauseOthers(v);
+    var started = v.play();
+    if (started && started.catch) started.catch(function () { /* the visible controls still work */ });
+  }
+
   function initVideoEmbed() {
     var els = [].slice.call(document.querySelectorAll('.pd-video[data-embed]'));
     els.forEach(function (el) {
-      var play = function () {
-        var src = el.getAttribute('data-embed');
-        el.innerHTML = '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-      };
-      el.addEventListener('click', play);
+      el.addEventListener('click', function () { playCard(el); });
       el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+        if (e.target !== el) return; // keys pressed inside the player belong to the player
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playCard(el); }
       });
     });
+  }
+
+  // Reel: picking a film from the list loads it in the player and starts it.
+  function initReel(p) {
+    var reel = document.querySelector('[data-reel]');
+    if (!reel || !p || !p.videos) return;
+    var list = p.videos;
+    var stage = reel.querySelector('.pd-video');
+    var items = [].slice.call(reel.querySelectorAll('.pd-reel-item'));
+    var current = 0;
+
+    function show(i, andPlay) {
+      current = i;
+      var v = list[i];
+      var alt = esc(p.name) + ': ' + esc(v.title);
+      items.forEach(function (b, k) {
+        b.classList.toggle('is-current', k === i);
+        if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      stage.classList.remove('is-playing', 'is-error');
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('data-embed', v.url);
+      stage.setAttribute('data-poster', v.poster);
+      stage.setAttribute('aria-label', 'Play ' + p.name + ': ' + v.title);
+      stage.innerHTML = posterInner(v.poster, alt);
+      if (andPlay) {
+        playCard(stage);
+        var r = stage.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < 80 || r.bottom > vh) {
+          var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    items.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i, true); });
+    });
+    // When a film ends, line up the next one. It waits for a press of play.
+    stage.addEventListener('pd:ended', function () { show((current + 1) % list.length, false); });
   }
 
   // Interactive feature tour — clicking a tab cross-fades to its mockup.
@@ -579,11 +699,12 @@
     while (main.firstChild) document.body.appendChild(main.firstChild);
     document.body.insertAdjacentHTML('beforeend', footerHTML());
 
-    if (p && p.name && !document.title) document.title = p.name + ' — Divinify';
+    if (p && p.name && !document.title) document.title = p.name + ' | Divinify';
 
     if (window.initSiteHeader) window.initSiteHeader(); // site.js: mobile menu and Work dropdown
     initReveal();
     initVideoEmbed();
+    initReel(p);
     initWalkthrough();
   }
 

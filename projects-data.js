@@ -4,9 +4,12 @@
 
    Video projects carry extra case-study fields:
      client, location, services[], deliverables[], timeline{}, overview[],
-     testimonial{quote,author}, liveUrl, video (embed URL — empty for now),
+     testimonial{quote,author}, video or videos[] (see the Video Production note below),
      page (clean filename), href (detail page).
 ─────────────────────────────────────────────── */
+/* Where the video files live. To move them, change this one line. */
+var VIDEO_BASE = 'https://divinify-media.zerva.us/video/';
+
 window.PROJECTS = [
   /* ── Software & Web ── */
 
@@ -130,23 +133,25 @@ window.PROJECTS = [
   },
 
   /* ── Video Production ──
-     Thumbnails are currently hot-linked from the old Squarespace CDN.
-     `video` is the embed URL once videos move to Mux/Cloudflare Stream;
-     until then the play button opens `liveUrl`. */
+     Thumbnails live in Assets/video/. Video files live on the media address
+     (VIDEO_BASE above) and play on the page in our own player.
+     `video` is one film; `videos` is several ({ url, poster, title }).
+     Three or more vertical films ({ vertical: true, length }) get the player-and-list layout.
+     A Vimeo player URL still works and loads as an embed. */
   {
     slug: 'swift-running', page: 'swiftrunning', name: 'Swift Running',
     category: 'video', tag: 'Video Production',
     tagline: 'Bold • Explosive • Driven • Performance',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/6ca79d52-d414-4a66-b97d-99cbd86cebd7/19.jpg?format=1500w',
-    href: 'swiftrunning.html', liveUrl: 'https://www.divinify.io/swiftrunning', video: 'https://player.vimeo.com/video/1203879793?autoplay=1', action: 'watch',
-    client: 'Swift Running — performance footwear, built on one promise: Fly Free.',
+    image: 'Assets/video/swift-running.jpg',
+    href: 'swiftrunning.html', video: VIDEO_BASE + 'swift-running-brand-video.mp4', action: 'watch',
+    client: 'Swift Running, a performance footwear brand built on one promise: Fly Free.',
     location: 'United States',
     services: ['Video Production', 'Drone', 'Editing', 'Talent Casting', 'Location Scouting', 'Voiceover', 'Scripting', 'Photography'],
     deliverables: ['Primary brand film', 'Three testimonial films'],
     timeline: { crew: '3', turnaround: '2 weeks', onsite: '16 hrs', post: '20 hrs' },
     overview: [
-      "Swift Running came to us with a name, a motto — Fly Free — and the ambition to put their story on screen for the first time. We built the brand's debut film end to end: shaping the narrative, casting the runners, scouting locations, and crafting a look defined by precision and pure athletic focus.",
-      "A tight crew captured product detail, lifestyle motion, and drone visuals, then shaped it in the edit into a hero brand film and three testimonial pieces — fast, free, and built to move."
+      "Swift Running came to us with a name, a motto (Fly Free) and no film yet. We made their first one. We wrote the story, cast the runners, scouted the locations and shot it with a clean, athletic look.",
+      "A small crew filmed product detail, runners in motion and drone footage. From that we cut one main brand film and three testimonial films."
     ],
     testimonial: null
   },
@@ -154,16 +159,16 @@ window.PROJECTS = [
     slug: 'sole-play', page: 'soleplay', name: 'Sole Play',
     category: 'video', tag: 'Video Production',
     tagline: 'Cultural • Unified • Edgy • Fashion',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/aa9fa90c-732f-4181-9277-a83533cf37eb/DSC04868.jpg?format=1500w',
-    href: 'soleplay.html', liveUrl: 'https://www.divinify.io/soleplay', video: 'https://player.vimeo.com/video/1203884103?autoplay=1', action: 'watch',
-    client: 'Sole Play ATL — an Atlanta streetwear boutique blending exclusive footwear, gaming, and community.',
+    image: 'Assets/video/sole-play.jpg',
+    href: 'soleplay.html', video: VIDEO_BASE + 'sole-play-teaser.mp4', action: 'watch',
+    client: 'Sole Play ATL, an Atlanta streetwear boutique that mixes exclusive footwear, gaming and community.',
     location: 'Atlanta, Georgia',
     services: ['Video Production', 'Lighting', 'Photography', 'Editing', 'Talent Coordination', 'Location Scouting', 'Crew Sourcing', 'Conceptualization'],
     deliverables: ['Launch campaign film', 'Photography set'],
     timeline: { crew: '4', turnaround: '2 weeks', onsite: '8 hrs', post: '16 hrs' },
     overview: [
-      "Sole Play ATL lives at the intersection of sneaker culture, gaming, and community — so a standard product video was never going to cut it. We tied a sneaker release directly to Atlanta's gaming scene, celebrating the misfits and creative rebels who keep the city's culture moving.",
-      "From concept and location scouting to lighting, interviews, audio, photography, and the final edit, our four-person crew handled the full build over two weeks. The work didn't just look good — it pulled people in, lifted the brand, and turned attention into sales."
+      "Sole Play ATL sells sneakers, hosts gamers and brings people together, so a plain product video wouldn't fit. We tied a sneaker release to Atlanta's gaming scene and put the misfits and creatives who make up that scene on camera.",
+      "Our four-person crew handled all of it over two weeks: concept, location scouting, lighting, interviews, audio, photography and the edit. The campaign drew people in and turned attention into sales."
     ],
     testimonial: null
   },
@@ -171,20 +176,20 @@ window.PROJECTS = [
     slug: 'transcend-roofing', page: 'transcendroofing', name: 'Transcend Roofing',
     category: 'video', tag: 'Video Production',
     tagline: 'Creative • Original • Trendy • Strategic',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/d58e3207-5109-4b76-bdc5-4ac97d26e6d9/Screenshot+2025-05-29+at+1.43.39%E2%80%AFPM.png?format=1000w',
-    href: 'transcendroofing.html', liveUrl: 'https://www.divinify.io/transcendroofing', action: 'watch',
+    image: 'Assets/video/transcend-roofing.jpg',
+    href: 'transcendroofing.html', action: 'watch',
     videos: [
-      { url: 'https://player.vimeo.com/video/1203881587?autoplay=1', poster: 'https://vumbnail.com/1203881587.jpg', title: 'Transcend Roofing Trip Hype Recap' },
-      { url: 'https://player.vimeo.com/video/1203883374?autoplay=1', poster: 'https://vumbnail.com/1203883374.jpg', title: 'Team Meeting Recap' }
+      { url: VIDEO_BASE + 'transcend-roofing-trip-recap.mp4', poster: 'Assets/video/clips/transcend-roofing-trip-recap.jpg', title: 'Transcend Roofing Trip Hype Recap' },
+      { url: 'https://player.vimeo.com/video/1203883374?autoplay=1', poster: 'https://vumbnail.com/1203883374.jpg', title: 'Team Meeting Recap', vertical: true }
     ],
-    client: 'Transcend Roofing Systems — a faith-based roofing company serving greater Atlanta from Cumming, GA.',
+    client: 'Transcend Roofing Systems, a faith-based roofing company serving greater Atlanta from Cumming, GA.',
     location: 'Cumming, Georgia',
     services: ['Video Production', 'Photography', 'Editing', 'Audio', 'Drone', 'Conceptualization'],
-    deliverables: ['Branded brand films', 'Social-first reels'],
+    deliverables: ['Brand films', 'Social-first reels'],
     timeline: null,
     overview: [
-      "Roofing content has a reputation for being forgettable. Transcend Roofing wanted the opposite — a presence that actually stops the scroll. We built a consistent content system pairing high-impact brand films with trending, social-first reels, all aligned to who they are.",
-      "The goal was twofold: elevate the brand and generate real leads. By treating a roofing company like a brand worth watching, the work broke the mold of traditional industry content and gave Transcend a digital presence that matches the quality of their builds."
+      "Most roofing content is easy to scroll past. Transcend Roofing wanted people to stop and watch. We set up a steady content plan for them: polished brand films alongside short reels built on current trends, all true to who they are.",
+      "The work had two jobs: raise the brand and bring in real leads. We treated a roofing company like a brand people want to watch, and gave Transcend an online presence that matches the quality of their work."
     ],
     testimonial: null
   },
@@ -192,16 +197,25 @@ window.PROJECTS = [
     slug: 'capital-development', page: 'capitaldevelopment', name: 'Capital Development',
     category: 'video', tag: 'Video Production',
     tagline: 'Strategic • Professional • Consistent • Coordinated',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/7b7e5aec-6955-4982-8f70-2e872167aebc/DSC01761.jpg?format=1500w',
-    href: 'capitaldevelopment.html', liveUrl: 'https://www.divinify.io/capitaldevelopment', video: '', action: 'watch',
-    client: 'Capital Development — a builder delivering high-quality residential and commercial projects.',
+    image: 'Assets/video/capital-development.jpg',
+    href: 'capitaldevelopment.html', action: 'watch',
+    videos: [
+      { url: VIDEO_BASE + 'capital-development-kitchen-reveal.mp4', poster: 'Assets/video/clips/capital-development-kitchen-reveal.jpg', title: 'Kitchen reveal', length: '0:20', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-bathroom-reveal.mp4', poster: 'Assets/video/clips/capital-development-bathroom-reveal.jpg', title: 'Bathroom reveal', length: '0:29', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-steel-beam-install.mp4', poster: 'Assets/video/clips/capital-development-steel-beam-install.jpg', title: 'Steel beam install', length: '1:29', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-home-exterior.mp4', poster: 'Assets/video/clips/capital-development-home-exterior.jpg', title: 'Home exterior', length: '0:14', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-commercial-interior.mp4', poster: 'Assets/video/clips/capital-development-commercial-interior.jpg', title: 'Commercial interior', length: '0:17', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-bathroom-feature-tour.mp4', poster: 'Assets/video/clips/capital-development-bathroom-feature-tour.jpg', title: 'Bathroom feature tour', length: '0:47', vertical: true },
+      { url: VIDEO_BASE + 'capital-development-concrete-work.mp4', poster: 'Assets/video/clips/capital-development-concrete-work.jpg', title: 'Concrete work on site', length: '0:32', vertical: true }
+    ],
+    client: 'Capital Development, a builder of high-quality residential and commercial projects.',
     location: 'Atlanta, Georgia',
     services: ['Video Production', 'Photography', 'Editing', 'Drone', 'Social Media', 'Conceptualization'],
     deliverables: ['Ongoing branded content', 'Project showcase films'],
     timeline: null,
     overview: [
-      "Built on a long-term partnership, this work goes well beyond standard construction content. Capital Development builds at a high level — and the visuals had to carry that same weight.",
-      "We highlighted their craftsmanship while injecting energy, style, and presence, creating content designed to be impossible to ignore. Strategic, planned imagery that separates them from competitors and reinforces the brand every time it shows up."
+      "This is a long-term partnership. Capital Development builds at a high level, and the content has to hold up to the work.",
+      "We show the craftsmanship up close and give it energy and style, so the content gets noticed. Every piece is planned ahead to set them apart from other builders and keep the brand consistent wherever it shows up."
     ],
     testimonial: null
   },
@@ -209,16 +223,16 @@ window.PROJECTS = [
     slug: 'project-vegas', page: 'projectvegas', name: 'Project Vegas',
     category: 'video', tag: 'Video Production',
     tagline: 'Adventurous • Bold • Hype • Passionate',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/78f13cc9-546f-4968-a4db-38efa6d4d297/Screenshot+2025-05-02+at+10.30.05%E2%80%AFAM.jpg?format=1500w',
-    href: 'projectvegas.html', liveUrl: 'https://www.divinify.io/projectvegas', video: 'https://player.vimeo.com/video/1203882556?autoplay=1', action: 'watch',
-    client: 'Divinify — an in-house passion project.',
+    image: 'Assets/video/project-vegas.jpg',
+    href: 'projectvegas.html', video: 'https://player.vimeo.com/video/1203882556?autoplay=1', action: 'watch',
+    client: 'Divinify. An in-house passion project.',
     location: 'Open desert',
     services: ['Video Production', 'Drone', 'FPV Drone', 'Photography', 'Editing', 'Location Scouting', 'Conceptualization'],
     deliverables: ['Cinematic short film'],
     timeline: { crew: '3', turnaround: '3 weeks', onsite: '4 hrs', post: '18 hrs' },
     overview: [
-      "Project Vegas was born from pure energy — a visual time capsule of adventure, diversity, and friendship. No script and no forced narrative; just real moments captured as they happened across the open desert.",
-      "A three-person crew layered cinema, drone, and FPV to bottle the feeling of the trip — fast, free, and alive. Eighteen hours in the edit turned four hours on the ground into a permanent memory worth rewatching. FPV by MemeFPV."
+      "Project Vegas is a record of one trip: adventure, a diverse group of friends and a lot of energy. There was no script and no storyline. We filmed real moments as they happened across the open desert.",
+      "A three-person crew shot it with cinema cameras, a drone and an FPV drone. Four hours on the ground became eighteen hours in the edit, and a film worth rewatching. FPV by MemeFPV."
     ],
     testimonial: null
   },
@@ -226,20 +240,20 @@ window.PROJECTS = [
     slug: 'south-forsyth-1', page: 'southforsyth1', name: 'South Forsyth',
     category: 'video', tag: 'Video Production',
     tagline: 'Hype • Dominant • Confident • Victorious',
-    image: 'https://images.squarespace-cdn.com/content/680842714352b025d2afe3ab/8a9d83fe-3613-4fcf-8dcc-61bf6a82ae14/Screenshot+2025-05-01+at+8.18.28%E2%80%AFPM.jpg?content-type=image%2Fjpeg',
-    href: 'southforsyth1.html', liveUrl: 'https://www.divinify.io/southforsyth1', action: 'watch',
+    image: 'Assets/video/south-forsyth-1.jpg',
+    href: 'southforsyth1.html', action: 'watch',
     videos: [
       { url: 'https://player.vimeo.com/video/1203883564?autoplay=1', poster: 'https://vumbnail.com/1203883564.jpg', title: 'South Game (3.22.24)' },
       { url: 'https://player.vimeo.com/video/1203883876?autoplay=1', poster: 'https://vumbnail.com/1203883876.jpg', title: 'Varsity Hype Video' }
     ],
-    client: 'South Forsyth Soccer (War Eagles) — a GHSA Class 7A program in Cumming, GA.',
+    client: 'South Forsyth Soccer (War Eagles), a GHSA Class 7A program in Cumming, GA.',
     location: 'Cumming, Georgia',
     services: ['Video Production', 'Lighting', 'Team Coordination', 'Editing', 'Conceptualization'],
     deliverables: ['Pre-season hype film', 'Championship-run film', 'Boys JV edit'],
     timeline: null,
     overview: [
-      "South Forsyth Soccer is a state-championship program, and their content needed to feel like it. We built a jumbotron-ready Pre-Season Media Day hype piece designed to project pride, intimidation, and home-field edge — cinematic lighting, tight team coordination, and high-energy editing that turned a media day into a statement.",
-      "We came back to capture their run at a regional title through chaotic rain, raw effort, and real emotion — a cinematic story about grit and pride from start to finish. Each project also carried a short, sharp cut tailored for the boys' JV team, so the next group up gets the same big-stage treatment."
+      "South Forsyth Soccer is a state-championship program, and their content needed to look the part. For Pre-Season Media Day we made a hype film built for the stadium jumbotron, with cinematic lighting, tight team coordination and fast editing. It was made to show pride and give the team a home-field edge.",
+      "We came back to film their run at a regional title, through heavy rain and a lot of emotion. Each project also came with a short cut for the boys' JV team, so the next group up gets the same treatment."
     ],
     testimonial: { quote: 'Carter and Merritt have been such a huge blessing. They created quality videos that rival professional teams.', author: 'South Forsyth Soccer' }
   },
@@ -247,16 +261,16 @@ window.PROJECTS = [
     slug: 'jambos-donates', page: 'jambosdonates', name: 'Jambos Donates',
     category: 'video', tag: 'Video Production',
     tagline: 'Impactful • Uplifting • Heartfelt • Community',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/07d44eaa-2b58-4bc3-ab6e-726cf0b16cb6/Screenshot+2025-05-02+at+11.09.32%E2%80%AFAM.png?format=1500w',
-    href: 'jambosdonates.html', liveUrl: 'https://www.divinify.io/jambosdonates', video: '', action: 'watch',
-    client: 'Jambos Donates — a Buford, GA nonprofit giving new pajamas to children entering foster care.',
+    image: 'Assets/video/jambos-donates.jpg',
+    href: 'jambosdonates.html', video: VIDEO_BASE + 'jambos-golf-fundraiser.mp4', action: 'watch',
+    client: 'Jambos Donates, a Buford, GA nonprofit that gives new pajamas to children entering foster care.',
     location: 'Buford, Georgia',
     services: ['Conceptualization', 'Drone', 'Video Production', 'Editing'],
     deliverables: ['Golf tournament recap film'],
     timeline: null,
     overview: [
-      "Jambos Donates gives brand-new pajamas to kids entering foster care — so every piece of content has to carry both energy and heart. For their golf tournament, we built a cinematic recap that captured the day's momentum and the cause behind it.",
-      "Intentional storytelling, vibrant visuals, and emotional pacing turned the event into a promotional asset that shows the community impact — and makes the next one easier to fill."
+      "Jambos Donates gives brand-new pajamas to kids entering foster care, so their content needs both energy and heart. For their golf tournament we made a recap film that shows the fun of the day and the cause behind it.",
+      "The film gives them something to promote with. It shows what the event does for the community, which makes the next tournament easier to fill."
     ],
     testimonial: { quote: 'We love working with Divinify! They do excellent work, and they truly care about our organization.', author: 'Jambos Donates' }
   },
@@ -264,16 +278,16 @@ window.PROJECTS = [
     slug: 'twisted-cycle', page: 'twistedcycle', name: 'Twisted Cycle',
     category: 'video', tag: 'Video Production',
     tagline: 'Relentless • Empowering • Explosive • Transformative',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/c8f8bded-4786-4f06-a840-fc1002cf753d/Screenshot+2025-05-02+at+11.13.50%E2%80%AFAM.png?format=1500w',
-    href: 'twistedcycle.html', liveUrl: 'https://www.divinify.io/twistedcycle', video: '', action: 'watch',
-    client: 'Twisted Cycle — an indoor cycling, HIIT, and strength studio across Georgia and Alabama.',
+    image: 'Assets/video/twisted-cycle.jpg',
+    href: 'twistedcycle.html', video: VIDEO_BASE + 'twisted-cycle.mp4', action: 'watch',
+    client: 'Twisted Cycle, an indoor cycling, HIIT and strength studio with locations across Georgia and Alabama.',
     location: 'Georgia & Alabama',
     services: ['Video Production', 'Audio', 'Editing', 'Conceptualization'],
     deliverables: ['Brand campaign film', 'Auburn location social cut'],
     timeline: null,
     overview: [
-      "Twisted Cycle is diverse, driven, and unapologetically bold — but their content didn't show it. In a crowded fitness market, they needed video that captured the intensity and inclusivity of the room well enough to convert new members.",
-      "We handled it start to finish — creative planning, filming, and editing — capturing high-energy workouts and real community, plus a social-tailored cut for their Auburn, Alabama location."
+      "Twisted Cycle is diverse, driven and bold, but their content didn't show it. In a crowded fitness market they needed video that shows how intense and how welcoming the room is, well enough to bring in new members.",
+      "We handled the creative planning, filming and editing. The film captures hard workouts and a real community, and we made a separate social cut for their Auburn, Alabama location."
     ],
     testimonial: null
   },
@@ -281,16 +295,16 @@ window.PROJECTS = [
     slug: 'jah-and-nez', page: 'jahandnez', name: 'Jah & Nez',
     category: 'video', tag: 'Video Production',
     tagline: 'Timeless • Romantic • Elegant • Emotional',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/cbc88189-15ff-4ed8-bd77-2a5b1b466136/Screenshot+2025-05-02+at+11.28.01%E2%80%AFAM.png?format=1500w',
-    href: 'jahandnez.html', liveUrl: 'https://www.divinify.io/jahandnez', video: '', action: 'watch',
-    client: 'Jah & Nez — a couple ready to remember the best day of their lives.',
+    image: 'Assets/video/jah-and-nez.jpg',
+    href: 'jahandnez.html', video: VIDEO_BASE + 'jah-and-nez-wedding-film.mp4', action: 'watch',
+    client: 'Jah & Nez, a couple who wanted to remember the best day of their lives.',
     location: 'Georgia',
     services: ['Video Production', 'Lighting', 'Team Coordination', 'Editing', 'Conceptualization'],
     deliverables: ['Wedding film'],
     timeline: null,
     overview: [
-      "From the tears to the dance floor, Jah & Nez's wedding film captures the full arc of the day. Thoughtful pre-production made sure nothing important slipped by, and that every frame felt as intentional as the moment it held.",
-      "Cinematic capture and a careful edit turned a single day into something timeless — equal parts emotional and alive, made to be revisited for years."
+      "Jah & Nez's wedding film follows the whole day, from the tears to the dance floor. We planned ahead with them so nothing important was missed.",
+      "We filmed it with a cinematic look and took our time in the edit. The result is emotional and full of life, and made to be watched again for years."
     ],
     testimonial: null
   },
@@ -298,16 +312,16 @@ window.PROJECTS = [
     slug: 'divinify', page: 'divinify', name: 'Divinify Clothing',
     category: 'video', tag: 'Video Production',
     tagline: 'Seamless • Earthy • Aesthetic • Fashion',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/15e16bbd-bc33-4142-9059-ef1603f6cd42/fall+drop+pic.jpeg?format=1500w',
-    href: 'divinify.html', liveUrl: 'https://www.divinify.io/divinify', video: '', action: 'watch',
-    client: 'Divinify Clothing — our in-house apparel brand.',
+    image: 'Assets/video/divinify.jpg',
+    href: 'divinify.html', video: VIDEO_BASE + 'divinify-fall-drop.mp4', poster: 'Assets/video/clips/divinify-fall-drop.jpg', action: 'watch',
+    client: 'Divinify Clothing, our in-house apparel brand.',
     location: 'Georgia',
     services: ['Video Production', 'Editing', 'Team Coordination', 'Conceptualization'],
     deliverables: ['Seasonal drop film'],
     timeline: null,
     overview: [
-      "A spontaneous fall drop became a chance to show what we'd do for our own brand. The brief was clear: elevate a product launch beyond a marketing push — calm, cinematic, and intentional.",
-      "We delivered a story-driven film with a clear visual identity — purposeful pacing, seasonal texture, and elevated motion — that drove a quick wave of engagement and sales in a short window."
+      "A last-minute fall drop gave us a chance to show what we'd do for our own brand. We wanted the launch to feel calm, cinematic and intentional, not like an ad.",
+      "The film tells a short story with a clear look: unhurried pacing, fall textures and smooth motion. It brought a quick wave of engagement and sales in a short window."
     ],
     testimonial: null
   },
@@ -315,17 +329,17 @@ window.PROJECTS = [
     slug: 'eden-smoothies', page: 'edensmoothies', name: 'Eden Smoothies',
     category: 'video', tag: 'Video Production',
     tagline: 'Vibey • Tropical • Dynamic • Colorful',
-    image: 'https://images.squarespace-cdn.com/content/v1/680842714352b025d2afe3ab/e28c9496-fed7-4e0d-b8aa-09c5c886a317/Screenshot+2025-05-02+at+11.40.45%E2%80%AFAM.png?format=1500w',
-    href: 'edensmoothies.html', liveUrl: 'https://www.divinify.io/edensmoothies', video: '', action: 'watch',
-    client: 'Eden Smoothies — a Georgia smoothie & juice bar (Atlanta, Marietta, Woodstock) serving 100% whole-food smoothies, bowls, and juices.',
+    image: 'Assets/video/eden-smoothies.jpg',
+    href: 'edensmoothies.html', video: VIDEO_BASE + 'eden-smoothies-promo.mp4', action: 'watch',
+    client: 'Eden Smoothies, a Georgia smoothie and juice bar (Atlanta, Marietta, Woodstock) serving 100% whole-food smoothies, bowls and juices.',
     location: 'Atlanta · Marietta · Woodstock, GA',
     services: ['Video Production', 'Lighting', 'Team Coordination', 'Editing', 'Conceptualization'],
     deliverables: ['Brand personality film', 'Social content set'],
     timeline: null,
     overview: [
-      "Eden Smoothies is fresh, tropical, and playful — and the content needed to taste like that. We captured the brand's personality, the in-store experience, and the full product lineup in entertaining, social-ready pieces.",
-      "The work reflects their modern, whole-food identity and gives them a library of content built to engage their audience and pull people through the door."
+      "Eden Smoothies is fresh, tropical and playful, and the content needed to feel the same. We filmed the brand's personality, the in-store experience and the full menu in fun pieces made for social media.",
+      "The work fits their modern, whole-food identity and gives them a library of content to keep their audience engaged and bring people through the door."
     ],
-    testimonial: { quote: 'They captured the essence of our brand — professional and creative throughout.', author: 'Eden Smoothies' }
+    testimonial: { quote: 'They captured the essence of our brand. Professional and creative throughout.', author: 'Eden Smoothies' }
   }
 ];
