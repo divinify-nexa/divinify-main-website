@@ -1,8 +1,11 @@
-// The GoHighLevel "Inbound Webhook" URL for the contact form workflow. Paste it between the quotes.
-const CONTACT_ENDPOINT = '';
+// Where the contact form is sent. "/api/contact" is this site's own relay (api/contact.js), which
+// passes the message on to GoHighLevel. The GoHighLevel address itself is kept in Vercel
+// (environment variable GHL_WEBHOOK_URL), never in this file, because this file is public.
+const CONTACT_ENDPOINT = '/api/contact';
 
 /* Divinify 2027: contact form.
-   - CONTACT_ENDPOINT set: POST the fields as JSON to GoHighLevel. Success is shown only after a 2xx response.
+   - CONTACT_ENDPOINT set: POST the fields as JSON to the relay. Success is shown only after a 2xx response,
+     and the relay answers 2xx only after GoHighLevel has accepted the message.
    - CONTACT_ENDPOINT empty: open the visitor's email app with the message filled in.
    The form never claims a message was sent unless the endpoint confirmed it.
    Every field is sent as plain text (no lists), because GoHighLevel cannot map lists to contact fields.
