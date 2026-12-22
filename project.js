@@ -109,7 +109,7 @@
     return '<img src="' + esc(poster) + '" alt="' + alt + '" decoding="async">' +
       '<span class="shade" aria-hidden="true"></span>' +
       '<span class="play-btn">' + PLAY + '</span>' +
-      '<span class="note">▶ Watch the film</span>';
+      '<span class="note">Watch the film</span>';
   }
 
   // One poster-to-player card. `vid` is either a string URL or
@@ -149,11 +149,11 @@
         (v.length ? '<span class="pd-reel-len">' + esc(v.length) + '</span>' : '') +
       '</button></li>';
     }).join('');
-    return '<div class="pd-wrap pd-video-wrap reveal">' +
+    return '<div class="wrap vp-video">' +
       '<div class="pd-reel" data-reel>' +
         '<div class="pd-reel-stage">' + videoCard(p, list[0], true) + '</div>' +
         '<div class="pd-reel-side">' +
-          '<span class="section-tag">' + (COUNT[list.length] || list.length) + ' short films</span>' +
+          '<p class="eyebrow">' + (COUNT[list.length] || list.length) + ' short films</p>' +
           '<ol class="pd-reel-list">' + items + '</ol>' +
         '</div>' +
       '</div>' +
@@ -166,7 +166,7 @@
     var list = (p.videos && p.videos.length) ? p.videos : [p.video || ''];
     if (isReel(list)) return reelHTML(p, list);
     return list.map(function (v) {
-      return '<div class="pd-wrap pd-video-wrap reveal">' + videoCard(p, v) + '</div>';
+      return '<div class="wrap vp-video">' + videoCard(p, v) + '</div>';
     }).join('');
   }
 
@@ -175,57 +175,65 @@
     return '<div><span class="pd-cred-label">' + label + '</span>' + valueHTML + '</div>';
   }
 
+  // Video project page. Uses the same shared look as the rest of the site
+  // (approved-pages.css); its own styles are in project-video.css.
+  function vpCol(label, valueHTML) {
+    if (!valueHTML) return '';
+    return '<div class="vp-col"><p class="eyebrow">' + label + '</p>' + valueHTML + '</div>';
+  }
+
+  function videoCtaHTML() {
+    return '<section class="cta rule"><div class="wrap">' +
+      '<p class="eyebrow">Let\'s talk</p>' +
+      '<h2>Want work that looks like this?</h2>' +
+      '<p class="lead">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
+      '<a class="pill" href="./contact.html?interest=content">Start a conversation</a>' +
+      '</div></section>';
+  }
+
   function bodyHTML(p) {
     var overview = (p.overview || []).map(function (para) {
       return '<p>' + esc(para) + '</p>';
     }).join('');
 
     var client = p.client
-      ? '<div class="pd-cred-val">' + esc(p.client) + '</div>'
+      ? '<p class="vp-val">' + esc(p.client) + '</p>'
       : '';
 
     var deliverables = (p.deliverables && p.deliverables.length)
-      ? '<ul class="pd-checks">' + p.deliverables.map(function (d) {
-          return '<li>' + CHECK + esc(d) + '</li>';
+      ? '<ul class="vp-checks">' + p.deliverables.map(function (d) {
+          return '<li>' + CHECK + '<span>' + esc(d) + '</span></li>';
         }).join('') + '</ul>'
       : '';
 
     var services = (p.services && p.services.length)
-      ? '<div class="pd-tags">' + p.services.map(function (s) {
-          return '<span class="pd-tag">' + esc(s) + '</span>';
-        }).join('') + '</div>'
+      ? '<ul class="vp-tags">' + p.services.map(function (s) {
+          return '<li>' + esc(s) + '</li>';
+        }).join('') + '</ul>'
       : '';
 
     // Order: Client / Deliverables / What we did
     var credits =
-      creditCol('Client', client) +
-      creditCol('Deliverables', deliverables) +
-      creditCol('What we did', services);
+      vpCol('Client', client) +
+      vpCol('Deliverables', deliverables) +
+      vpCol('What we did', services);
 
     return '' +
-      '<main>' +
-        '<div class="pd-wrap pd-top">' +
-          '<a class="pd-back" href="work-video.html">' + ARROW_LEFT + ' Video Work</a>' +
-        '</div>' +
-        '<section class="pd-hero">' +
-          '<div class="pd-hero-glow" aria-hidden="true"></div>' +
-          '<div class="pd-wrap">' +
-            '<div class="pd-hero-inner reveal">' +
-              '<span class="section-tag">Video Production</span>' +
-              '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
-              '<div class="pd-tagline">' + esc(p.tagline || '') + '</div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
+      '<main class="approved-page vp">' +
+        '<header class="hero"><div class="wrap">' +
+          '<div class="vp-top"><a class="vp-back" href="./work-video.html">' + ARROW_LEFT + '<span>Video production</span></a></div>' +
+          '<p class="eyebrow">Video production</p>' +
+          '<h1>' + esc(p.name) + '</h1>' +
+          (p.tagline ? '<p class="lead">' + esc(p.tagline) + '</p>' : '') +
+        '</div></header>' +
         videosHTML(p) +
-        '<section class="pd-wrap pd-overview reveal">' +
-          '<span class="section-tag">Overview</span>' + overview +
-        '</section>' +
-        '<section class="pd-wrap reveal">' +
-          '<div class="pd-credits">' + credits + '</div>' +
-        '</section>' +
-        '<div class="pd-foot-space"></div>' +
-        ctaHTML() +
+        '<section class="section vp-overview"><div class="wrap"><div class="vp-ov">' +
+          '<p class="eyebrow">Overview</p>' + overview +
+        '</div></div></section>' +
+        '<section class="section rule vp-credits-sec"><div class="wrap">' +
+          '<div class="vp-credits">' + credits + '</div>' +
+        '</div></section>' +
+        videoCtaHTML() +
       '</main>';
   }
 

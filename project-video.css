@@ -1,0 +1,105 @@
+/* Video project pages (swiftrunning.html, capitaldevelopment.html and the rest).
+   Uses the shared approved-pages.css look: same font, colours, headings and buttons as the rest of the site.
+   Rendered by project.js from projects-data.js. Classes starting with pd- are also hooks for the player script. */
+
+/* Back link and hero */
+.vp .vp-top{margin-bottom:30px;text-align:left}
+.vp .vp-back{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s,gap .3s var(--ease)}
+.vp .vp-back:hover{color:var(--champ);gap:13px}
+.vp .vp-back svg{display:block;width:15px;height:15px}
+.vp .hero{padding:28px 0 0}
+.vp .hero h1{font-size:clamp(40px,5.8vw,84px)}
+.vp .hero .lead{margin-top:22px;text-wrap:balance}
+
+/* Film card: a cover image that becomes the player */
+.vp .vp-video{margin-top:58px}
+.vp .vp-video + .vp-video{margin-top:46px}
+.vp .pd-video{display:block;position:relative;width:100%;aspect-ratio:16 / 9;border:1px solid #2a251d;border-radius:18px;background:#0b0a08;overflow:hidden;cursor:pointer;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:border-color .3s}
+.vp .pd-video:hover{border-color:#5a4a30}
+.vp .pd-video:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.vp .pd-video img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.vp .pd-video:hover img{transform:scale(1.03)}
+.vp .pd-video .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
+.vp .pd-video .play-btn{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:linear-gradient(135deg,#F5C842,#E8960A);box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .3s var(--ease)}
+.vp .pd-video .play-btn svg{display:block;width:32px;height:32px;margin-left:4px;fill:#000}
+.vp .pd-video:hover .play-btn{transform:scale(1.07)}
+.vp .pd-video .note{position:absolute;z-index:2;left:20px;bottom:18px;padding:8px 14px;border:1px solid #3a3329;border-radius:100px;background:rgba(0,0,0,.6);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);pointer-events:none}
+.vp .pd-video iframe,.vp .pd-video video{display:block;width:100%;height:100%;border:0;background:#000}
+.vp .pd-video video{object-fit:contain}
+.vp .pd-video.is-playing,.vp .pd-video.is-still{cursor:default}
+.vp .pd-video.is-playing:hover,.vp .pd-video.is-still:hover{border-color:#2a251d}
+.vp .pd-video.is-still:hover img{transform:none}
+.vp .pd-video-cap{margin-top:16px;font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* A single vertical film: same card, phone-shaped, centred */
+.vp .pd-video.is-vertical{aspect-ratio:9 / 16;width:min(100%,346px);margin-left:auto;margin-right:auto}
+.vp .pd-video.is-vertical + .pd-video-cap{text-align:center}
+
+/* Could not load */
+.vp .pd-video-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.vp .pd-video-err p{font-size:18px;color:var(--ink)}
+.vp .pd-video-retry{border:0;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 25px;border-radius:100px;background:linear-gradient(135deg,#F5C842,#E8960A);color:#000;font-weight:650;font-size:14px;transition:opacity .2s,transform .3s}
+.vp .pd-video-retry:hover{opacity:.87;transform:translateY(-2px)}
+
+/* Several short vertical films: one player, one list to pick from */
+.vp .pd-reel{display:grid;grid-template-columns:346px minmax(0,1fr);gap:52px;align-items:stretch}
+.vp .pd-reel-stage{min-width:0}
+.vp .pd-reel-stage .pd-video.is-vertical{width:100%}
+.vp .pd-reel-side{display:flex;flex-direction:column;min-width:0}
+.vp .pd-reel-side .eyebrow{margin:4px 0 16px}
+.vp .pd-reel-list{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-auto-rows:minmax(72px,1fr);border-top:1px solid var(--line)}
+.vp .pd-reel-list li{display:flex;border-bottom:1px solid var(--line)}
+.vp .pd-reel-item{flex:1;min-width:0;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:18px;padding:4px 18px 4px 14px;border:0;border-left:2px solid transparent;background:none;color:#D2CABD;text-align:left;transition:color .25s,background-color .25s,border-color .25s}
+.vp .pd-reel-item:hover{color:var(--ink);background:#0b0a08}
+.vp .pd-reel-item.is-current{color:var(--ink);background:#14110d;border-left-color:var(--gold)}
+.vp .pd-reel-item:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.vp .pd-reel-th{width:36px;aspect-ratio:9 / 16;border:1px solid #332d23;border-radius:6px;background:#0f0d0a;overflow:hidden}
+.vp .pd-reel-th img{display:block;width:100%;height:100%;object-fit:cover}
+.vp .pd-reel-t{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.015em;overflow-wrap:anywhere}
+.vp .pd-reel-len{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.vp .pd-reel-item.is-current .pd-reel-len{color:var(--gold)}
+
+/* Overview */
+.vp .vp-overview{padding:88px 0 76px;text-align:center}
+.vp .vp-ov{max-width:700px;margin:auto}
+.vp .vp-ov .eyebrow{margin-bottom:22px}
+.vp .vp-ov p:not(.eyebrow){font-size:18px;line-height:1.7;color:#D2CABD}
+.vp .vp-ov p:not(.eyebrow) + p{margin-top:18px}
+
+/* Client, deliverables, what we did */
+.vp .vp-credits{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.25fr);gap:52px}
+.vp .vp-col .eyebrow{margin-bottom:18px}
+.vp .vp-val{font-size:16px;line-height:1.65;color:#D2CABD}
+.vp .vp-checks,.vp .vp-tags{list-style:none;margin:0;padding:0}
+.vp .vp-checks li{display:flex;align-items:flex-start;gap:11px;font-size:16px;line-height:1.5;color:#D2CABD}
+.vp .vp-checks li + li{margin-top:11px}
+.vp .vp-checks svg{flex:0 0 auto;width:16px;height:16px;margin-top:4px;color:var(--gold)}
+.vp .vp-tags{display:flex;flex-wrap:wrap;gap:8px}
+.vp .vp-tags li{padding:8px 14px;border:1px solid #2a251d;border-radius:100px;background:#0b0a08;font-size:14px;line-height:1.3;color:var(--muted)}
+
+/* Closing call to action: heading, one line, button */
+.vp .cta h2{margin:14px 0 0}
+.vp .cta .lead{margin:18px auto 30px}
+
+@media(prefers-reduced-motion:reduce){
+.vp .vp-back,.vp .pd-video,.vp .pd-video img,.vp .pd-video .play-btn,.vp .pd-reel-item,.vp .pd-video-retry{transition:none}
+.vp .pd-video:hover img,.vp .pd-video:hover .play-btn,.vp .pd-video-retry:hover{transform:none}
+}
+@media(max-width:880px){
+.vp .pd-reel{grid-template-columns:minmax(0,1fr);gap:28px}
+.vp .pd-reel-stage .pd-video.is-vertical{width:min(100%,330px,calc(68vh * .5625))}
+.vp .pd-reel-list{grid-auto-rows:minmax(72px,auto)}
+.vp .vp-credits{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media(max-width:720px){
+.vp .vp-top{margin-bottom:22px}
+.vp .hero{padding-top:16px}
+.vp .vp-video{margin-top:40px}
+.vp .vp-video + .vp-video{margin-top:34px}
+.vp .vp-overview{padding:60px 0 52px}
+.vp .vp-ov p:not(.eyebrow){font-size:17px}
+.vp .pd-video .play-btn{width:68px;height:68px;margin:-34px 0 0 -34px}
+.vp .pd-video .play-btn svg{width:26px;height:26px}
+.vp .pd-video .note{left:14px;bottom:14px}
+.vp .pd-reel-t{font-size:17px}
+}
