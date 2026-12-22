@@ -184,7 +184,7 @@
 
   function videoCtaHTML() {
     return '<section class="cta rule"><div class="wrap">' +
-      '<p class="eyebrow">Let\'s talk</p>' +
+      '<p class="eyebrow">Let’s talk</p>' +
       '<h2>Want work that looks like this?</h2>' +
       '<p class="lead">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
       '<a class="pill" href="./contact.html?interest=content">Start a conversation</a>' +
