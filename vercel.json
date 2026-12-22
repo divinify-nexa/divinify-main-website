@@ -142,6 +142,11 @@
       "source": "/portfolio",
       "destination": "/work-video",
       "permanent": true
+    },
+    {
+      "source": "/southforsyth2",
+      "destination": "/southforsyth1",
+      "permanent": true
     }
   ]
 }
