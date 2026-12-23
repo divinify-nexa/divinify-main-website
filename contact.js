@@ -91,7 +91,7 @@ const CONTACT_ENDPOINT = '/api/contact';
     });
   });
 
-  // contact.html?interest=websites|software|automation|video|social preselects a tile.
+  // contact?interest=websites|software|automation|video|social preselects a tile.
   // "content" is the older name still used by links on the site; it means video.
   var wanted = (new URLSearchParams(window.location.search).get('interest') || '').toLowerCase();
   if (wanted === 'content') wanted = 'video';

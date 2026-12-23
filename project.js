@@ -21,10 +21,10 @@
 
   /* ── Work categories (back link + current page in the header) ── */
   var WORK = {
-    website:  { page: 'work-websites.html', label: 'Websites',                       back: 'Websites',        tagLabel: 'Websites' },
-    software: { page: 'work-software.html', label: 'Software &amp; Dashboards',      back: 'Software &amp; Dashboards', tagLabel: 'Software & Dashboards' },
-    ai:       { page: 'work-ai.html',       label: 'Automation &amp; AI',            back: 'Automation &amp; AI', tagLabel: 'Automation & AI' },
-    video:    { page: 'work-video.html',    label: 'Video Production',               back: 'Video Work',      tagLabel: 'Video Production' }
+    website:  { page: 'work-websites', label: 'Websites',                       back: 'Websites',        tagLabel: 'Websites' },
+    software: { page: 'work-software', label: 'Software &amp; Dashboards',      back: 'Software &amp; Dashboards', tagLabel: 'Software & Dashboards' },
+    ai:       { page: 'work-ai',       label: 'Automation &amp; AI',            back: 'Automation &amp; AI', tagLabel: 'Automation & AI' },
+    video:    { page: 'work-video',    label: 'Video Production',               back: 'Video Work',      tagLabel: 'Video Production' }
   };
 
   /* ── Shared header and footer (same markup as index.html; styles in header-footer.css) ── */
@@ -35,9 +35,9 @@
     }
     return '' +
       '<header class="hd">' +
-      '<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
+      '<a class="logo" href="./" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
       '<nav class="hd-nav" aria-label="Main">' +
-      '<a class="hd-l" href="./services.html">Services</a>' +
+      '<a class="hd-l" href="./services">Services</a>' +
       '<div class="hd-dd" data-dd="1">' +
       '<button type="button" class="hd-l hd-ddb is-current" aria-haspopup="true" aria-expanded="false">Work<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
       '<div class="hd-menu">' +
@@ -47,18 +47,18 @@
       sub('video', 'Video production') +
       '</div>' +
       '</div>' +
-      '<a class="hd-l" href="./about.html">About</a>' +
+      '<a class="hd-l" href="./about">About</a>' +
       '</nav>' +
       '<div class="hdr-r">' +
       '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav" data-menu-btn><svg aria-hidden="true" viewBox="0 0 20 20" class="ic20"><path class="mi-open" d="M3 7h14M3 13h14" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path><path class="mi-close" d="M5 5l10 10M15 5 5 15" fill="none" stroke="#EDE7DA" stroke-width="1.6" stroke-linecap="round"></path></svg></button>' +
-      '<a class="hd-cta" href="./contact.html">Contact us</a>' +
+      '<a class="hd-cta" href="./contact">Contact us</a>' +
       '</div>' +
       '<nav class="mnav" id="mnav" aria-label="Menu">' +
-      '<a href="./services.html">Services</a>' +
+      '<a href="./services">Services</a>' +
       '<p class="mnav-lbl is-current" id="mnav-work">Work</p>' +
       '<div class="mnav-sub" role="group" aria-labelledby="mnav-work">' + sub('website', 'Websites') + sub('software', 'Software and dashboards') + sub('ai', 'Automation and AI') + sub('video', 'Video production') + '</div>' +
-      '<a href="./about.html">About</a>' +
-      '<a class="hd-cta mnav-cta" href="./contact.html">Contact us</a>' +
+      '<a href="./about">About</a>' +
+      '<a class="hd-cta mnav-cta" href="./contact">Contact us</a>' +
       '</nav>' +
       '</header>';
   }
@@ -68,23 +68,23 @@
       '<footer class="ft">' +
       '<div class="ft-grid">' +
       '<div class="ft-brand">' +
-      '<a class="logo" href="./index.html" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
+      '<a class="logo" href="./" aria-label="Divinify home"><img src="./Assets/divinify-logo-white-trim.png" alt="Divinify" width="154" height="22"></a>' +
       '<p class="ft-tag">Websites, software, automation and AI. Built, connected and looked after by one team.</p>' +
       '<p class="ft-loc">Atlanta, Georgia</p>' +
       '</div>' +
       '<div class="ft-col">' +
       '<p class="ft-h">Contact</p>' +
       '<a href="mailto:info@divinify.io">info@divinify.io</a>' +
-      '<a href="./contact.html">Send us a message</a>' +
+      '<a href="./contact">Send us a message</a>' +
       '</div>' +
       '<nav class="ft-col" aria-label="Footer">' +
       '<p class="ft-h">Services</p>' +
-      '<a href="./services.html#websites">Websites</a>' +
-      '<a href="./services.html#software">Software</a>' +
-      '<a href="./services.html#software">Dashboards</a>' +
-      '<a href="./services.html#automation">Automation</a>' +
-      '<a href="./services.html#automation">AI</a>' +
-      '<a href="./services.html#content">Video and social content</a>' +
+      '<a href="./services#websites">Websites</a>' +
+      '<a href="./services#software">Software</a>' +
+      '<a href="./services#software">Dashboards</a>' +
+      '<a href="./services#automation">Automation</a>' +
+      '<a href="./services#automation">AI</a>' +
+      '<a href="./services#content">Video and social content</a>' +
       '</nav>' +
       '<div class="ft-col">' +
       '<p class="ft-h">Follow</p>' +
@@ -95,7 +95,7 @@
       '</div>' +
       '</div>' +
       '</div>' +
-      '<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span class="ft-legal"><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>' +
+      '<div class="ft-bot"><span>© 2027 Divinify, LLC. Seek Excellence.</span><span class="ft-legal"><a href="./privacy-policy">Privacy Policy</a><a href="./terms">Terms of Service</a></span><span>1954 Airport Rd, Unit 990, Atlanta, GA 30341</span></div>' +
       '</footer>';
   }
 
@@ -187,7 +187,7 @@
       '<p class="eyebrow">Let’s talk</p>' +
       '<h2>Want work that looks like this?</h2>' +
       '<p class="lead">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
-      '<a class="pill" href="./contact.html?interest=content">Start a conversation</a>' +
+      '<a class="pill" href="./contact?interest=content">Start a conversation</a>' +
       '</div></section>';
   }
 
@@ -221,7 +221,7 @@
     return '' +
       '<main class="approved-page vp">' +
         '<header class="hero"><div class="wrap">' +
-          '<div class="vp-top"><a class="vp-back" href="./work-video.html">' + ARROW_LEFT + '<span>Video production</span></a></div>' +
+          '<div class="vp-top"><a class="vp-back" href="./work-video">' + ARROW_LEFT + '<span>Video production</span></a></div>' +
           '<p class="eyebrow">Video production</p>' +
           '<h1>' + esc(p.name) + '</h1>' +
           (p.tagline ? '<p class="lead">' + esc(p.tagline) + '</p>' : '') +
@@ -472,14 +472,14 @@
           '<span class="section-tag reveal">Let\'s talk</span>' +
           '<h2 class="section-h2 reveal reveal-d1">Want work that<br>looks like this?</h2>' +
           '<p class="sub reveal reveal-d2">Tell us what you\'re building toward and we\'ll tell you how we\'d shoot it.</p>' +
-          '<a href="contact.html" class="btn-primary reveal reveal-d3">Start a conversation</a>' +
+          '<a href="contact" class="btn-primary reveal reveal-d3">Start a conversation</a>' +
         '</div>' +
       '</section>';
   }
 
   function notFoundHTML(slug) {
     return '<main><div class="pd-wrap pd-top">' +
-      '<a class="pd-back" href="work-video.html">' + ARROW_LEFT + ' Video Work</a>' +
+      '<a class="pd-back" href="work-video">' + ARROW_LEFT + ' Video Work</a>' +
       '</div><section class="pd-hero"><div class="pd-wrap"><div class="pd-hero-inner">' +
       '<h1 class="pd-title">Project not found</h1>' +
       '<div class="pd-tagline">No project matches "' + esc(slug) + '"</div>' +
@@ -534,7 +534,7 @@
     return '' +
       '<main>' +
         '<div class="pd-wrap pd-top">' +
-          '<a class="pd-back" href="work-websites.html">' + ARROW_LEFT + ' Websites</a>' +
+          '<a class="pd-back" href="work-websites">' + ARROW_LEFT + ' Websites</a>' +
         '</div>' +
         '<section class="pd-hero">' +
           '<div class="pd-hero-glow" aria-hidden="true"></div>' +
@@ -694,6 +694,10 @@
   }
 
   function init() {
+    // Pages carry a plain-text copy of the project for search engines and for visitors without scripts.
+    // The full page replaces it.
+    var plain = document.getElementById('static-project');
+    if (plain) plain.parentNode.removeChild(plain);
     var slug = document.body.getAttribute('data-project');
     var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
 

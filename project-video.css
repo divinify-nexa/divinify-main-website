@@ -103,3 +103,12 @@
 .vp .pd-video .note{left:14px;bottom:14px}
 .vp .pd-reel-t{font-size:17px}
 }
+
+/* Plain-text copy of a project, in the page itself. Shown only when scripts are off: each page hides it
+   with a one-line style in its head when scripts are on, and project.js then removes it. */
+.static-project{width:min(760px,calc(100% - 48px));margin:0 auto;padding:120px 0 96px;font-size:17px;line-height:1.7;color:#d6cfc2}
+.static-project h1{margin:18px 0 20px;font-size:clamp(32px,5vw,56px);line-height:1.05;color:var(--ink)}
+.static-project h2{margin:32px 0 10px;font-size:22px;color:var(--ink)}
+.static-project p{margin:0 0 16px}
+.static-project ul{margin:0 0 16px;padding-left:22px}
+.static-project a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
