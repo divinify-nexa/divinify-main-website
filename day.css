@@ -129,6 +129,9 @@ button.dp-btn{flex:1;min-height:54px;padding:0 16px;font-size:16.5px}
 button.dp-main{order:-1;flex:none;width:100%;min-height:56px}
 .dp-hr{font-size:12.5px}
 }
+/* Phones: before a day is chosen, the controls are hidden but still hold their space under the
+   text (so nothing jumps when the day starts). Sit the text in the middle of what is left. */
+@media(max-width:620px){.dp-idle{transform:translateY(46px)}}
 @media(max-width:380px){
 .dp-what{min-height:90px}
 .dp-list{min-height:232px}

@@ -57,3 +57,19 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSiteHeader);
   else initSiteHeader();
 })();
+
+/* Sections that are off screen pause their CSS animations (.is-out in header-footer.css), so the
+   phone is only ever animating what is in front of the visitor. A section this never sees (a browser
+   without IntersectionObserver, or one added to the page after it has loaded) is simply never paused. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('is-out', !e.isIntersecting); });
+  }, { rootMargin: '160px 0px' });
+  // Watching the same section twice is harmless, so this runs once the page is read and again once
+  // it has loaded, which picks up the sections project.js draws.
+  function watch() { document.querySelectorAll('section').forEach(function (s) { io.observe(s); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+  window.addEventListener('load', watch);
+})();
