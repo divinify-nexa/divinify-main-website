@@ -16,7 +16,8 @@
   var rp;
 
   /* What makes this cheap:
-     - Elements are looked up once, not on every frame.
+     - Elements are looked up once, not on every frame. Their sizes are kept too, and taken again
+       whenever one of them changes size (for example when the font arrives).
      - Values are written on the small elements that use them. Writing a CSS variable on a whole section
        makes the browser re-check every element inside it, on every frame.
      - A section is only animated while it is on screen, the thread ring rests once it has caught up
@@ -115,6 +116,16 @@
 
   measure();
   applyLite();
+  /* Sizes are kept between frames, so they have to be taken again whenever they change. The usual
+     case is a first visit: the page is measured before the Archivo font has arrived, and the headline
+     and sections grow once it does. */
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(measure);
+    lights.forEach(function (L) { if (L.el) ro.observe(L.el); });
+    if (lit) ro.observe(lit);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener('load', measure);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
