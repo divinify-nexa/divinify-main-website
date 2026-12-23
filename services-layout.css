@@ -23,3 +23,39 @@
 .services-new .svc-title:hover,.services-new .svc-title:focus-visible{color:var(--champ)}
 .services-new .svc-title:hover .svc-circ,.services-new .svc-title:focus-visible .svc-circ{background:var(--grad);border-color:transparent;color:#17120a;transform:translateX(5px)}
 .services-new .svc-title:active .svc-circ{transform:translateX(2px)}
+
+/* ── Common questions ─────────────────────────────────────────────────────────────────────────
+   Plain <details> elements: they open and close without any script, and every answer is in the
+   page's code whether it is open or not, so search engines and AI assistants can read them all. */
+.services-new .faq{padding:84px 0 92px}
+.services-new .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(40px,6vw,96px);align-items:start}
+.services-new .faq-head{position:sticky;top:112px}
+.services-new .faq-head h2{font-size:clamp(32px,3.6vw,48px);margin:16px 0 0}
+.services-new .faq-note{margin-top:22px;color:var(--muted);font-size:16px;line-height:1.55}
+.services-new .faq-note a{color:var(--gold);border-bottom:1px solid #695134;padding-bottom:3px;transition:color .2s,border-color .2s}
+.services-new .faq-note a:hover{color:var(--champ);border-color:var(--champ)}
+.services-new .faq-list{border-top:1px solid var(--line);min-width:0}
+.services-new .faq-item{border-bottom:1px solid var(--line)}
+.services-new .faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 4px;cursor:pointer;transition:color .2s}
+.services-new .faq-item summary::-webkit-details-marker{display:none}
+.services-new .faq-item h3{font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.018em;line-height:1.3;color:var(--ink);transition:color .2s}
+.services-new .faq-item summary:hover h3,.services-new .faq-item[open] h3{color:var(--champ)}
+.services-new .faq-item summary:focus-visible{outline-offset:-2px;border-radius:6px}
+.services-new .faq-mark{position:relative;flex:none;width:30px;height:30px;border:1px solid #4a3c27;border-radius:50%;color:var(--gold);transition:border-color .25s,background-color .25s,transform .35s var(--ease)}
+.services-new .faq-mark::before,.services-new .faq-mark::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease)}
+.services-new .faq-mark::after{transform:rotate(90deg)}
+.services-new .faq-item[open] .faq-mark{border-color:var(--gold);background:rgba(217,173,103,.08)}
+.services-new .faq-item[open] .faq-mark::after{transform:rotate(0deg)}
+.services-new .faq-item summary:hover .faq-mark{border-color:var(--gold)}
+.services-new .faq-a{padding:0 64px 28px 4px}
+.services-new .faq-a p{color:#c4bdb0;font-size:17px;line-height:1.65;max-width:62ch;text-wrap:pretty}
+.services-new .faq-item[open] .faq-a{animation:faq-in .4s var(--ease)}
+@keyframes faq-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.services-new .faq-item[open] .faq-a{animation:none}.services-new .faq-mark,.services-new .faq-mark::before,.services-new .faq-mark::after{transition:none}}
+@media(max-width:900px){
+.services-new .faq{padding:64px 0 70px}
+.services-new .faq-grid{grid-template-columns:1fr;gap:30px}
+.services-new .faq-head{position:static}
+.services-new .faq-item summary{padding:22px 0;gap:18px}
+.services-new .faq-a{padding:0 0 26px}
+}
