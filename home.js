@@ -91,10 +91,13 @@
         else if (!reduce) st = 45 * Math.sin(t * 0.09);
         dial.t += (base - dial.t) * 0.03;
         dial.s += (st - dial.s) * 0.05;
-        // Same angles the stylesheet derives from --turn, written straight onto the three rings.
-        if (r1) r1.style.transform = 'rotate(' + dial.t.toFixed(2) + 'deg)';
-        if (r2) r2.style.transform = 'rotate(' + (27 - dial.t).toFixed(2) + 'deg)';
-        if (r3) r3.style.transform = 'rotate(' + (dial.t * 1.5).toFixed(2) + 'deg)';
+        // The stylesheet used to work these three angles out from --turn. They are written straight
+        // onto the rings now, as the very same calc() expressions with the same two-decimal number,
+        // so the browser does the same arithmetic and every ring lands exactly where it did before.
+        var turn = dial.t.toFixed(2);
+        if (r1) r1.style.transform = 'rotate(calc(' + turn + '*1deg))';
+        if (r2) r2.style.transform = 'rotate(calc(27deg - ' + turn + '*1deg))';
+        if (r3) r3.style.transform = 'rotate(calc(' + turn + '*1.5deg))';
         if (face) face.style.setProperty('--sheen', dial.s.toFixed(2));
       }
     }
